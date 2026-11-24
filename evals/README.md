@@ -88,3 +88,7 @@ The checks are a floor, not taste. A page can pass all of them and still be dull
 ## Adding a brief
 
 Add an entry to `evals.json` with an `id`, the `skill` it tests, a `type` (`visual`, `motion`, `phone` or `answer`), the `prompt`, and `expect` checks from the table above. A new kind of check goes in `CHECKS` in `run.mjs` (visual) or in the motion, phone or answer function. Run it against a careful page and a careless page before trusting it: it must pass the first and fail the second.
+
+## Results
+
+`results/2026-11-live-run/` holds a full run of the six briefs that have beginner and senior wordings, one run per side: `report.html` and `report.json` (every check with what was measured), `results.html`, the pages each side wrote (`with/`, `without/`) and screenshots of each in light and dark (`shots/`).

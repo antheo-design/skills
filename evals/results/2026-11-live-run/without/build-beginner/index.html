@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Notifications · Tally</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f6f4;
+    --surface: #ffffff;
+    --ink: #1b1c1e;
+    --ink-2: #5d6066;
+    --line: #ebebe8;
+    --track: #d6d6d2;
+    --accent: #2f6b4f;
+    --accent-ink: #ffffff;
+    --focus: #2f6b4f;
+    --shadow: 0 1px 2px rgba(20, 20, 18, .05), 0 4px 16px rgba(20, 20, 18, .04);
+    --r-sm: 6px;
+    --r-md: 10px;
+    --r-lg: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141516;
+      --surface: #1d1e20;
+      --ink: #ececea;
+      --ink-2: #a3a5aa;
+      --line: #2a2b2e;
+      --track: #3d3f43;
+      --accent: #5cbf8f;
+      --accent-ink: #0f1a14;
+      --focus: #7fd4aa;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 16px 0;
+  }
+  .mark {
+    width: 24px; height: 24px;
+    border-radius: var(--r-sm);
+    background: var(--accent);
+    color: var(--accent-ink);
+    display: grid; place-items: center;
+    font-size: 13px; font-weight: 600;
+  }
+  .top .app { font-weight: 600; }
+  .top a {
+    margin-left: auto;
+    color: var(--ink-2);
+    font-size: 13px;
+    text-decoration: none;
+    padding: 6px 8px;
+    border-radius: var(--r-sm);
+  }
+  .top a:hover { color: var(--ink); }
+
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px 16px 120px;
+  }
+  h1 {
+    font-size: 22px;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 4px;
+  }
+  .lede { margin: 0 0 28px; color: var(--ink-2); font-size: 13px; }
+
+  section { margin-bottom: 24px; }
+  h2 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+    margin: 0 0 8px 4px;
+  }
+  .card {
+    background: var(--surface);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow);
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    cursor: pointer;
+  }
+  .row + .row { box-shadow: inset 0 1px 0 var(--line); }
+  .row .text { flex: 1; min-width: 0; }
+  .row .title { display: block; }
+  .row .desc { display: block; color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+
+  /* switch */
+  .switch {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    position: relative;
+    width: 40px; height: 24px;
+    margin: 0;
+    border-radius: 999px;
+    background: var(--track);
+    cursor: pointer;
+    transition: background-color .18s ease;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+    transition: transform .18s cubic-bezier(.3, .7, .4, 1);
+  }
+  .switch:checked { background: var(--accent); }
+  .switch:checked::after { transform: translateX(16px); }
+  .switch:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .row:active .switch::after { width: 21px; }
+  .row:active .switch:checked::after { transform: translateX(13px); }
+
+  /* digest day */
+  .sub {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 18px 16px;
+    color: var(--ink-2);
+    font-size: 13px;
+  }
+  .sub[hidden] { display: none; }
+  .sub label { flex: 1; }
+  select {
+    font: inherit;
+    color: var(--ink);
+    background: var(--bg);
+    border: 0;
+    border-radius: var(--r-sm);
+    height: 32px;
+    padding: 0 28px 0 10px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+    background-position: calc(100% - 14px) 14px, calc(100% - 10px) 14px;
+    background-size: 4px 4px, 4px 4px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+  select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  /* save bar */
+  .bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    pointer-events: none;
+  }
+  .bar-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 8px 8px 18px;
+    background: var(--surface);
+    border-radius: var(--r-lg);
+    box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .08);
+    transform: translateY(calc(100% + 24px));
+    transition: transform .24s cubic-bezier(.3, .7, .4, 1);
+    pointer-events: auto;
+  }
+  .bar.show .bar-inner { transform: none; }
+  .bar .msg { flex: 1; font-size: 13px; color: var(--ink-2); }
+  button {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    height: 36px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--r-md);
+    cursor: pointer;
+  }
+  button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .ghost { background: transparent; color: var(--ink); }
+  .ghost:hover { background: var(--bg); }
+  .primary { background: var(--accent); color: var(--accent-ink); }
+  .primary:hover { filter: brightness(1.06); }
+  .primary:active, .ghost:active { transform: scale(.98); }
+
+  .toast {
+    position: fixed;
+    left: 50%; bottom: 24px;
+    transform: translate(-50%, 16px);
+    opacity: 0;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: var(--r-md);
+    transition: opacity .2s ease, transform .2s ease;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="top">
+    <span class="mark" aria-hidden="true">T</span>
+    <span class="app">Tally</span>
+    <a href="#">Back to tasks</a>
+  </header>
+
+  <main>
+    <h1>Notifications</h1>
+    <p class="lede">Choose what Tally tells you about, and where.</p>
+
+    <form id="prefs" onsubmit="return false">
+      <section aria-labelledby="h-email">
+        <h2 id="h-email">Email</h2>
+        <div class="card">
+          <label class="row">
+            <span class="text">
+              <span class="title" id="t-mention">Mentions</span>
+              <span class="desc" id="d-mention">When someone @mentions you in a task or comment</span>
+            </span>
+            <input class="switch" type="checkbox" role="switch" name="emailMentions" aria-labelledby="t-mention" aria-describedby="d-mention" checked>
+          </label>
+          <label class="row">
+            <span class="text">
+              <span class="title" id="t-weekly">Weekly digest</span>
+              <span class="desc" id="d-weekly">A Monday summary of what got done and what is due</span>
+            </span>
+            <input class="switch" type="checkbox" role="switch" name="weeklyDigest" aria-labelledby="t-weekly" aria-describedby="d-weekly" checked>
+          </label>
+          <div class="sub" id="digest-day">
+            <label for="day">Send it on</label>
+            <select id="day" name="digestDay">
+              <option>Monday</option>
+              <option>Friday</option>
+              <option>Sunday</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-push">
+        <h2 id="h-push">Push</h2>
+        <div class="card">
+          <label class="row">
+            <span class="text">
+              <span class="title" id="t-assigned">Task assigned to you</span>
+              <span class="desc" id="d-assigned">The moment a teammate hands you something new</span>
+            </span>
+            <input class="switch" type="checkbox" role="switch" name="pushAssigned" aria-labelledby="t-assigned" aria-describedby="d-assigned" checked>
+          </label>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <div class="bar" id="bar">
+    <div class="bar-inner">
+      <span class="msg">You have unsaved changes</span>
+      <button type="button" class="ghost" id="discard">Discard</button>
+      <button type="button" class="primary" id="save">Save changes</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const form = document.getElementById('prefs');
+  const bar = document.getElementById('bar');
+  const toast = document.getElementById('toast');
+  const digest = form.elements.weeklyDigest;
+  const day = form.elements.digestDay;
+  const descWeekly = document.getElementById('d-weekly');
+
+  const read = () => JSON.stringify([...form.elements].filter(e => e.name).map(e => e.type === 'checkbox' ? e.checked : e.value));
+  let saved = read();
+
+  function sync() {
+    document.getElementById('digest-day').hidden = !digest.checked;
+    descWeekly.textContent = 'A ' + day.value + ' summary of what got done and what is due';
+    const dirty = read() !== saved;
+    bar.classList.toggle('show', dirty);
+    bar.querySelectorAll('button').forEach(b => b.tabIndex = dirty ? 0 : -1);
+    bar.setAttribute('aria-hidden', String(!dirty));
+  }
+
+  function say(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(say.t);
+    say.t = setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  form.addEventListener('change', sync);
+
+  document.getElementById('save').addEventListener('click', () => {
+    saved = read();
+    sync();
+    say('Notification settings saved');
+  });
+
+  document.getElementById('discard').addEventListener('click', () => {
+    const values = JSON.parse(saved);
+    [...form.elements].filter(e => e.name).forEach((e, i) => {
+      if (e.type === 'checkbox') e.checked = values[i]; else e.value = values[i];
+    });
+    sync();
+  });
+
+  sync();
+</script>
+</body>
+</html>

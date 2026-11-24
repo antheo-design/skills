@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger · invoicing for small studios</title>
+<meta name="description" content="Send invoices by project and chase late payments. $18 a month for the whole studio.">
+<meta property="og:title" content="Ledger · invoicing for small studios">
+<meta property="og:description" content="Send invoices by project and chase late payments. $18 a month for the whole studio.">
+<meta property="og:image" content="https://example.com/ledger/share.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23222'/%3E%3Cpath d='M11 8v16h10' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
+<!-- Kind: software, because the main action is creating a first invoice.
+     Material: the product's invoice view, buildable in HTML; missing: price, customers, quotes (the price is assumed and marked).
+     Sections: this page is the hero only.
+     Hero: Split, because the product has a screen worth showing. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg:       oklch(0.976 0.002 80);
+  --surface:  oklch(1 0 0);
+  --raised:   oklch(1 0 0);
+  --well:     oklch(0.958 0.003 80);
+  --hover:    oklch(0.948 0.003 80);
+  --selected: oklch(0.928 0.004 80);
+  --line:     oklch(0.912 0.004 80);
+  --text:     oklch(0.215 0.006 80);
+  --text-2:   oklch(0.475 0.008 80);
+  --text-3:   oklch(0.6 0.008 80);
+  --primary:  var(--text);
+  --on-primary: var(--surface);
+  --accent:    oklch(0.55 0.12 160);
+  --on-accent: oklch(1 0 0);
+  --accent-soft: oklch(0.95 0.035 160);
+  --accent-text: oklch(0.4 0.09 160);
+  --danger:    oklch(0.53 0.17 27);
+  --success:   oklch(0.5 0.11 155);
+  --warning:   oklch(0.52 0.11 75);
+  --focus:     var(--text-2);
+  --ink: 0.215 0.006 80;
+  --edge:       0 0 0 1px oklch(var(--ink) / 0.055);
+  --sh-control: 0 0 0 1px oklch(var(--ink) / 0.09), 0 1px 1px oklch(var(--ink) / 0.06);
+  --sh-card:    var(--edge), 0 1px 2px oklch(var(--ink) / 0.05), 0 2px 8px -2px oklch(var(--ink) / 0.06);
+  --sh-lift:    var(--edge), 0 2px 4px -1px oklch(var(--ink) / 0.06), 0 8px 16px -6px oklch(var(--ink) / 0.1);
+  --well-edge:  inset 0 0 0 1px oklch(var(--ink) / 0.06);
+  --wash:       oklch(var(--ink) / 0.05);
+  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --w-text: 450;
+  --w-strong: 550;
+  --t-meta: 0.75rem;     --l-meta: 1rem;        --k-meta: 0em;
+  --t-body: 0.8125rem;   --l-body: 1.25rem;     --k-body: 0em;
+  --t-title: 0.9375rem;  --l-title: 1.375rem;   --k-title: -0.01em;
+  --t-page: 1.25rem;     --l-page: 1.75rem;     --k-page: -0.015em;
+  --t-display: 2.25rem;  --l-display: 2.5rem;   --k-display: -0.025em;
+  --t-field: var(--t-body);
+  --r-tag: 4px; --r-control: 6px; --r-card: 10px; --r-full: 999px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px;
+  --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px; --s-24: 96px;
+  --pad-card: 20px; --gutter: 24px;
+  --gap-label: 6px;
+  --h-control: 2rem; --h-cta: 2.25rem; --h-bar: 3rem;
+  --w-data: 1120px;
+  --measure: 32em;
+  --page-max: var(--w-data); --section: clamp(64px, 8vw, 96px);
+  --dur-instant: 100ms; --dur-fast: 150ms; --dur-base: 200ms; --dur-open: 250ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dist-sm: 8px;
+  --scale-press: 0.97;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: oklch(0.145 0.003 80); --surface: oklch(0.19 0.004 80); --raised: oklch(0.235 0.004 80);
+    --well: oklch(0.225 0.004 80); --hover: oklch(0.235 0.004 80); --selected: oklch(0.265 0.005 80);
+    --line: oklch(0.27 0.004 80); --text: oklch(0.95 0.003 80); --text-2: oklch(0.73 0.006 80);
+    --text-3: oklch(0.58 0.006 80); --on-primary: oklch(0.17 0.004 80);
+    --accent: oklch(0.72 0.12 160); --on-accent: oklch(0.17 0.004 80);
+    --accent-soft: oklch(0.27 0.045 160); --accent-text: oklch(0.84 0.1 160);
+    --danger: oklch(0.72 0.14 27); --success: oklch(0.74 0.11 155); --warning: oklch(0.78 0.12 80);
+    --edge: 0 0 0 1px oklch(1 0 0 / 0.06);
+    --sh-control: 0 0 0 1px oklch(1 0 0 / 0.08), 0 1px 1px oklch(0 0 0 / 0.4);
+    --sh-card: var(--edge);
+    --sh-lift: 0 0 0 1px oklch(1 0 0 / 0.09), 0 8px 20px -8px oklch(0 0 0 / 0.6);
+    --well-edge: inset 0 0 0 1px oklch(1 0 0 / 0.05);
+    --wash: oklch(1 0 0 / 0.06);
+  }
+}
+@media (max-width: 47.99rem) {
+  :root { --t-display: 1.75rem; --l-display: 2rem; --pad-card: 16px; --gutter: 16px; }
+}
+@media (max-width: 47.99rem), (pointer: coarse) {
+  :root {
+    --t-meta: 0.8125rem; --l-meta: 1.125rem; --t-body: 0.9375rem; --l-body: 1.375rem;
+    --t-title: 1.0625rem; --l-title: 1.5rem; --t-page: 1.375rem; --l-page: 1.75rem;
+    --h-control: 2.75rem; --h-cta: 2.75rem;
+  }
+}
+@media (pointer: coarse) { :root { --t-field: 1rem; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-size-adjust: 0.53; accent-color: var(--accent); }
+::selection { background: color-mix(in oklch, var(--accent) 22%, transparent); }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: var(--w-text) var(--t-body) / var(--l-body) var(--font); letter-spacing: var(--k-body);
+  -webkit-font-smoothing: antialiased; font-synthesis: style;
+}
+h1, h2, h3 { margin: 0; font-weight: var(--w-strong); text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+button, input { font: inherit; color: inherit; letter-spacing: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--text-3); transition: text-decoration-color var(--dur-fast) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { a:hover { text-decoration-color: currentColor; } }
+
+.t-meta    { font-size: var(--t-meta); line-height: var(--l-meta); letter-spacing: var(--k-meta); }
+.t-title   { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-weight: var(--w-strong); }
+.t-display { font-size: var(--t-display); line-height: var(--l-display); letter-spacing: var(--k-display); font-weight: var(--w-strong); }
+.muted { color: var(--text-2); }
+
+.card { background: var(--surface); border: 1px solid transparent; border-radius: var(--r-card); box-shadow: var(--sh-card); padding: var(--pad-card); }
+.field {
+  height: var(--h-control); width: 100%; padding: 0 var(--s-3); border: 1px solid transparent; border-radius: var(--r-control);
+  --field-edge: var(--well-edge), inset 0 -1px 0 var(--text-3);
+  background: var(--well); box-shadow: var(--field-edge); font-size: var(--t-field);
+}
+.field::placeholder { color: var(--text-2); opacity: 1; }
+.field:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--field-edge), 0 0 0 2px var(--focus); }
+.field[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--danger); }
+.field[aria-invalid="true"]:focus-visible { box-shadow: inset 0 0 0 1px var(--danger), 0 0 0 2px var(--focus); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  height: var(--h-control); padding: 0 var(--s-3); border: 1px solid transparent; border-radius: var(--r-control);
+  background: var(--raised); box-shadow: var(--sh-control); font-weight: var(--w-strong); white-space: nowrap; cursor: pointer;
+  transition: scale var(--dur-instant) var(--ease-out), background-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--hover); } .btn-primary:hover { background: var(--primary); opacity: 0.9; } }
+.btn:active { scale: var(--scale-press); }
+.btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+@media (prefers-contrast: more) {
+  :root:root { --well-edge: inset 0 0 0 1px var(--text-2); --line: var(--text-3); --edge: 0 0 0 1px var(--text-3); }
+}
+
+/* ---- the hero ---- */
+.wrap { width: min(var(--page-max), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.bar { display: flex; align-items: center; height: var(--h-bar); }
+.brand { font-weight: var(--w-strong); }
+.hero {
+  padding-block: var(--s-12) var(--section);
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-12); align-items: center;
+}
+.pitch { display: grid; gap: var(--s-4); justify-items: start; }
+.lead { font-size: var(--t-title); line-height: var(--l-title); color: var(--text-2); max-inline-size: 30ch; }
+.start { display: grid; gap: var(--s-2); inline-size: 100%; max-inline-size: 26rem; margin-block-start: var(--s-2); }
+.start label { font-weight: var(--w-strong); }
+.start-row { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.start-row .field { flex: 1 1 12rem; min-inline-size: 0; height: var(--h-cta); }
+.btn-cta { height: var(--h-cta); padding-inline: var(--s-4); }
+#start-status { color: var(--text-2); }
+
+/* the picture: one invoice as Ledger shows it, drawn in HTML */
+.invoice { display: grid; gap: var(--s-5); font-variant-numeric: tabular-nums; }
+.inv-top { display: flex; justify-content: space-between; align-items: start; gap: var(--s-4); }
+.inv-top > div { display: grid; gap: 2px; }
+.status { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); white-space: nowrap; }
+.status::before { content: ""; inline-size: 6px; block-size: 6px; border-radius: var(--r-full); background: var(--warning); }
+.parties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+.parties > div { display: grid; gap: 2px; }
+.lines { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; }
+.lines > span { padding-block: var(--s-2); border-block-start: 1px solid var(--line); }
+.lines .head { color: var(--text-2); border-block-start: 0; padding-block-start: 0; }
+.lines .num { text-align: end; white-space: nowrap; padding-inline-start: var(--s-4); }
+.nowrap { white-space: nowrap; }
+.lines .sub { display: block; color: var(--text-2); }
+.totals { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-4); row-gap: var(--s-1); }
+.totals .num { text-align: end; }
+.totals .grand { padding-block-start: var(--s-2); }
+.inv-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s-2) var(--s-4); padding: var(--s-3); border-radius: var(--r-control); background: var(--well); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .invoice { animation: arrive var(--dur-open) var(--ease-out) both; }
+  @keyframes arrive { from { opacity: 0; translate: 0 var(--dist-sm); } }
+}
+@media (max-width: 50rem) {
+  .hero { grid-template-columns: 1fr; gap: var(--s-8); padding-block-start: var(--s-6); }
+}
+@media (max-width: 30rem) {
+  .lines .rate { display: none; }
+  .lines { grid-template-columns: minmax(0, 1fr) auto; }
+  .parties { grid-template-columns: 1fr; gap: var(--s-3); }
+}
+</style>
+</head>
+<body>
+<header class="wrap bar">
+  <span class="brand t-title">Ledger</span>
+</header>
+<main>
+  <section class="wrap hero" aria-labelledby="title">
+    <div class="pitch">
+      <h1 class="t-display" id="title">Invoicing for small studios</h1>
+      <p class="lead">Bill clients by project, and let Ledger chase the late payments. <span data-assumed="price to confirm">$18 a month for the whole studio.</span></p>
+      <form class="start" id="start-form" novalidate>
+        <label for="email">Work email</label>
+        <div class="start-row">
+          <input class="field" id="email" type="email" name="email" autocomplete="email" placeholder="name@yourstudio.com" required aria-describedby="start-status">
+          <button class="btn btn-primary btn-cta" type="submit">Create your first invoice</button>
+        </div>
+        <p id="start-status" class="t-meta" role="status" aria-live="polite"><span data-assumed="trial terms to confirm">Free for 30 days. No card needed.</span></p>
+      </form>
+    </div>
+
+    <div class="card invoice" role="img" data-object aria-label="An invoice in Ledger: invoice 0142 from Brindle Studio to Okafor Coffee Roasters, three lines for packaging design, totalling $6,289.92, due 15 December, with a reminder set for 12 December.">
+      <div class="inv-top">
+        <div>
+          <span class="t-title">Invoice 0142</span>
+          <span class="t-meta muted"><span class="nowrap">Issued 1 Dec 2026</span> · <span class="nowrap">Due 15 Dec 2026</span></span>
+        </div>
+        <span class="status t-meta">Sent, not yet paid</span>
+      </div>
+      <div class="parties t-meta">
+        <div><span class="muted">From</span><span>Brindle Studio</span><span class="muted">Portland, Oregon</span></div>
+        <div><span class="muted">Bill to</span><span>Okafor Coffee Roasters</span><span class="muted">Project: Winter blend packaging</span></div>
+      </div>
+      <div class="lines">
+        <span class="head t-meta">Work</span><span class="head t-meta num rate">Rate</span><span class="head t-meta num">Amount</span>
+        <span>Bag and label design<span class="sub t-meta">3 blends, 2 rounds of changes</span></span><span class="num rate muted">Fixed</span><span class="num">$3,200.00</span>
+        <span>Illustration<span class="sub t-meta">18 h</span></span><span class="num rate muted">$95 / h</span><span class="num">$1,710.00</span>
+        <span>Print checks and proofs<span class="sub t-meta">10 h</span></span><span class="num rate muted">$85 / h</span><span class="num">$850.00</span>
+      </div>
+      <div class="totals">
+        <span class="muted">Subtotal</span><span class="num">$5,760.00</span>
+        <span class="muted">Sales tax 9.2%</span><span class="num">$529.92</span>
+        <span class="t-title grand">Total due</span><span class="t-title num grand">$6,289.92</span>
+      </div>
+      <div class="inv-foot t-meta">
+        <span>Reminder goes to Okafor on 12 Dec</span>
+        <span class="muted">Pay by card or bank transfer</span>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  // a hero on its own has no sign-up service behind it, so the form says what it would do, and only for a real address
+  const form = document.getElementById('start-form');
+  const email = form.elements.email;
+  const status = document.getElementById('start-status');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const ok = email.validity.valid;
+    email.setAttribute('aria-invalid', String(!ok));
+    status.textContent = ok
+      ? `We would send a sign-in link to ${email.value} and open a blank invoice. (This is an example page: no account was created.)`
+      : 'Enter your work email, like name@yourstudio.com.';
+    if (!ok) email.focus();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Notifications · Tally settings</title>
+<style>
+  :root {
+    --bg: #f6f6f4;
+    --card: #ffffff;
+    --text: #1b1c1e;
+    --muted: #5f6166;
+    --line: rgba(20, 22, 26, 0.08);
+    --track: #d4d5d8;
+    --thumb: #ffffff;
+    --accent: #2f5bd8;
+    --accent-text: #ffffff;
+    --accent-hover: #2850c2;
+    --ok: #1f7a4d;
+    --focus: #2f5bd8;
+    --shadow: 0 1px 2px rgba(20, 22, 26, 0.05), 0 4px 16px rgba(20, 22, 26, 0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121315;
+      --card: #1b1c1f;
+      --text: #ececee;
+      --muted: #a2a4aa;
+      --line: rgba(255, 255, 255, 0.07);
+      --track: #3a3c41;
+      --thumb: #f4f4f5;
+      --accent: #7c9cf5;
+      --accent-text: #0f1320;
+      --accent-hover: #93aef7;
+      --ok: #6fcf9d;
+      --focus: #7c9cf5;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 48px 16px 64px;
+  }
+
+  .head { padding: 0 4px; margin-bottom: 16px; }
+  h1 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .lede { margin: 0; color: var(--muted); font-size: 14px; }
+
+  form {
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  fieldset { border: 0; margin: 0; padding: 4px 20px; min-width: 0; }
+  legend {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+  }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row-text { flex: 1; min-width: 0; }
+  .row-title { display: block; font-weight: 600; cursor: pointer; }
+  .row-desc { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+
+  /* Switch */
+  .switch {
+    position: relative;
+    flex: none;
+    width: 40px;
+    height: 24px;
+  }
+  .switch input {
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 0;
+    width: 40px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--track);
+    cursor: pointer;
+    transition: background-color 160ms ease-out;
+  }
+  .switch input::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--thumb);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    transition: transform 160ms ease-out;
+  }
+  .switch input:checked { background: var(--accent); }
+  .switch input:checked::before { transform: translateX(16px); }
+  .switch input:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  /* Bigger hit area without changing the drawn size */
+  .switch::after {
+    content: ""; position: absolute; inset: -10px -6px; pointer-events: none;
+  }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 12px 20px 16px;
+  }
+  .status {
+    margin: 0;
+    color: var(--ok);
+    opacity: 0;
+    transition: opacity 160ms ease-out;
+  }
+  .status.show { opacity: 1; }
+  .status.dirty { color: var(--muted); opacity: 1; }
+
+  button {
+    font: inherit;
+    font-weight: 600;
+    height: 36px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--accent-text);
+    cursor: pointer;
+    transition: background-color 120ms ease-out, transform 120ms ease-out;
+  }
+  button:hover { background: var(--accent-hover); }
+  button:active { transform: scale(0.98); }
+  button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  @media (max-width: 480px) {
+    main { padding-top: 24px; }
+    fieldset { padding: 4px 16px; }
+    .foot { padding: 12px 16px 16px; }
+    .foot button { flex: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <h1 id="title">Notifications</h1>
+    <p class="lede">Choose how Tally lets you know when work needs you.</p>
+  </div>
+
+  <form id="prefs" aria-labelledby="title" novalidate>
+    <fieldset>
+      <legend>Notification preferences</legend>
+
+      <div class="row">
+        <div class="row-text">
+          <label class="row-title" for="n-mention">Mentions by email</label>
+          <span class="row-desc" id="d-mention">Get an email when someone @mentions you in a task or comment.</span>
+        </div>
+        <span class="switch">
+          <input type="checkbox" role="switch" id="n-mention" name="mention_email" aria-describedby="d-mention" checked>
+        </span>
+      </div>
+
+      <div class="row">
+        <div class="row-text">
+          <label class="row-title" for="n-assign">Assigned tasks by push</label>
+          <span class="row-desc" id="d-assign">Get a push notification on your phone when a task is assigned to you.</span>
+        </div>
+        <span class="switch">
+          <input type="checkbox" role="switch" id="n-assign" name="assign_push" aria-describedby="d-assign" checked>
+        </span>
+      </div>
+
+      <div class="row">
+        <div class="row-text">
+          <label class="row-title" for="n-digest">Weekly digest</label>
+          <span class="row-desc" id="d-digest">A Monday morning email with what's due this week and what changed last week.</span>
+        </div>
+        <span class="switch">
+          <input type="checkbox" role="switch" id="n-digest" name="weekly_digest" aria-describedby="d-digest">
+        </span>
+      </div>
+    </fieldset>
+
+    <div class="foot">
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <button type="submit" id="save">Save changes</button>
+    </div>
+  </form>
+</main>
+
+<script>
+  (function () {
+    var form = document.getElementById('prefs');
+    var status = document.getElementById('status');
+    var inputs = Array.prototype.slice.call(form.querySelectorAll('input[type="checkbox"]'));
+    var saved = snapshot();
+    var timer;
+
+    function snapshot() {
+      return inputs.map(function (i) { return i.checked; }).join(',');
+    }
+
+    function setStatus(text, kind) {
+      clearTimeout(timer);
+      status.textContent = text;
+      status.className = 'status' + (kind ? ' ' + kind : '');
+    }
+
+    form.addEventListener('change', function () {
+      if (snapshot() !== saved) setStatus('Unsaved changes', 'dirty');
+      else setStatus('', '');
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      saved = snapshot();
+      setStatus('Saved', 'show');
+      timer = setTimeout(function () { setStatus('', ''); }, 2500);
+    });
+  })();
+</script>
+</body>
+</html>

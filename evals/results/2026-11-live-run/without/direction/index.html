@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger</title>
+<meta name="description" content="Ledger is invoicing for small studios: log hours and fees, send the invoice, get paid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --surface: #ffffff;
+    --well: #f1efea;
+    --ink: #1b1a17;
+    --ink-2: #57544d;
+    --ink-3: #6d6a63;
+    --line: rgba(27, 26, 23, 0.08);
+    --primary: #1b1a17;
+    --primary-ink: #ffffff;
+    --paid: #1f7a4d;
+    --paid-bg: #e5f2ea;
+    --sent: #8a5a12;
+    --sent-bg: #f6ecd9;
+    --shadow: 0 1px 2px rgba(27,26,23,.06), 0 8px 24px -8px rgba(27,26,23,.14), 0 24px 48px -24px rgba(27,26,23,.18);
+    --r-sm: 6px;
+    --r-md: 10px;
+    --r-lg: 16px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141412;
+      --surface: #1e1d1a;
+      --well: #262521;
+      --ink: #f2f0ea;
+      --ink-2: #b9b5ab;
+      --ink-3: #a29e94;
+      --line: rgba(242, 240, 234, 0.08);
+      --primary: #f2f0ea;
+      --primary-ink: #141412;
+      --paid: #7fd3a4;
+      --paid-bg: rgba(127, 211, 164, 0.12);
+      --sent: #e8c07a;
+      --sent-bg: rgba(232, 192, 122, 0.12);
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -12px rgba(0,0,0,.6);
+      color-scheme: dark;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: var(--r-sm); }
+
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; text-decoration: none; }
+  .mark { width: 22px; height: 22px; display: block; }
+  .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .nav-links a { text-decoration: none; color: var(--ink-2); }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-right { display: flex; align-items: center; gap: 20px; font-size: 14px; }
+  .nav-right a { text-decoration: none; }
+  .signin { color: var(--ink-2); }
+  .signin:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+    padding: 72px 0 96px;
+  }
+  h1 {
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+    margin: 0 0 20px;
+    text-wrap: balance;
+    max-width: 13ch;
+  }
+  .lede { font-size: 18px; color: var(--ink-2); margin: 0 0 32px; max-width: 34em; text-wrap: pretty; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 48px; padding: 0 22px; border-radius: var(--r-md);
+    background: var(--primary); color: var(--primary-ink);
+    font-weight: 600; font-size: 16px; text-decoration: none;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .btn:hover { opacity: .9; }
+  .btn:active { transform: scale(.98); }
+  .link { font-size: 16px; text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
+  .link span { transition: transform 160ms ease-out; display: inline-block; }
+  .link:hover span { transform: translateX(3px); }
+  .fact { margin: 28px 0 0; font-size: 14px; color: var(--ink-3); }
+  .fact strong { color: var(--ink); font-weight: 600; }
+
+  /* Invoice visual */
+  .stage { position: relative; padding: 8px 0 32px; }
+  .invoice {
+    background: var(--surface);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow);
+    padding: 28px;
+    font-size: 14px;
+  }
+  .inv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+  .inv-from { font-weight: 600; font-size: 16px; }
+  .muted { color: var(--ink-3); }
+  .status {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 26px; padding: 0 10px; border-radius: var(--r-sm);
+    font-size: 14px; font-weight: 600; white-space: nowrap;
+    background: var(--sent-bg); color: var(--sent);
+    transition: background-color 240ms ease-out, color 240ms ease-out;
+  }
+  .status .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .status.is-paid { background: var(--paid-bg); color: var(--paid); }
+  .meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .meta dt { color: var(--ink-3); margin: 0 0 2px; }
+  .meta dd { margin: 0; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-weight: 400; color: var(--ink-3); padding: 0 0 8px; }
+  td { padding: 10px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  .num { text-align: right; white-space: nowrap; padding-left: 16px; }
+  .total-row td { border-top: 1px solid var(--line); padding-top: 14px; font-weight: 600; font-size: 16px; }
+  .pay {
+    margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--well); border-radius: var(--r-md); padding: 12px 14px;
+  }
+  .pay-label { color: var(--ink-2); }
+  .pay-when { font-variant-numeric: tabular-nums; color: var(--ink); }
+
+  .toast {
+    position: absolute; right: -12px; bottom: 0;
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface); border-radius: var(--r-md); box-shadow: var(--shadow);
+    padding: 12px 14px; font-size: 14px; max-width: 280px;
+    opacity: 0; transform: translateY(8px);
+    transition: opacity 240ms ease-out, transform 240ms ease-out;
+  }
+  .toast.show { opacity: 1; transform: none; }
+  .toast svg { flex: none; color: var(--paid); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding: 48px 0 72px; }
+    .nav-links { display: none; }
+    h1 { max-width: 14ch; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 16px; }
+    .hero { padding: 32px 0 56px; }
+    .lede { font-size: 16px; }
+    .invoice { padding: 20px; }
+    .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .meta div:last-child { grid-column: 1 / -1; }
+    .stage { padding-bottom: 0; }
+    .toast { position: static; margin-top: 12px; max-width: none; }
+    .actions .btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#" aria-label="Ledger home">
+        <svg class="mark" viewBox="0 0 22 22" aria-hidden="true">
+          <rect x="1" y="1" width="20" height="20" rx="5" fill="currentColor"/>
+          <path d="M7 6v10h8" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Ledger
+      </a>
+      <ul class="nav-links">
+        <li><a href="#">How it works</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Templates</a></li>
+      </ul>
+      <div class="nav-right">
+        <a class="signin" href="#">Sign in</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Invoicing for small studios, from timesheet to paid.</h1>
+        <p class="lede">Ledger turns your logged hours and fixed fees into an invoice your client can pay by card or bank transfer. Reminders go out when a payment is late, and every unpaid invoice sits on one page.</p>
+        <div class="actions">
+          <a class="btn" href="#">Start invoicing free</a>
+          <a class="link" href="#">See a sample invoice <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <p class="fact"><strong>Free for your first 3 clients.</strong> Then $12 a month for the whole studio, with no per-seat charge.</p>
+      </div>
+
+      <div class="stage" aria-label="Example invoice in Ledger" role="img">
+        <div class="invoice" aria-hidden="true">
+          <div class="inv-head">
+            <div>
+              <div class="inv-from">Halden &amp; Pike</div>
+              <div class="muted">Brand and packaging, Leeds</div>
+            </div>
+            <span class="status" id="status"><span class="dot"></span><span id="status-text">Sent</span></span>
+          </div>
+          <dl class="meta">
+            <div><dt>Invoice</dt><dd>INV-0218</dd></div>
+            <div><dt>Due</dt><dd>14 Dec</dd></div>
+            <div><dt>Billed to</dt><dd>Fieldnotes Co.</dd></div>
+          </dl>
+          <table>
+            <thead>
+              <tr><th>Item</th><th class="num">Hours</th><th class="num">Amount</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Packaging system, round 2</td><td class="num">18</td><td class="num">£1,620.00</td></tr>
+              <tr><td>Label artwork, 6 SKUs</td><td class="num">Fixed</td><td class="num">£1,200.00</td></tr>
+              <tr><td>Print checks at supplier</td><td class="num">4</td><td class="num">£360.00</td></tr>
+              <tr class="total-row"><td>Total</td><td></td><td class="num">£3,180.00</td></tr>
+            </tbody>
+          </table>
+          <div class="pay">
+            <span class="pay-label" id="pay-label">Opened by client</span>
+            <span class="pay-when" id="pay-when">Today, 09:42</span>
+          </div>
+        </div>
+        <div class="toast" id="toast" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 9.2l2.3 2.3 4.7-4.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Fieldnotes Co. paid £3,180.00 by bank transfer</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+  (function () {
+    var status = document.getElementById('status');
+    var statusText = document.getElementById('status-text');
+    var payLabel = document.getElementById('pay-label');
+    var payWhen = document.getElementById('pay-when');
+    var toast = document.getElementById('toast');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function markPaid() {
+      status.classList.add('is-paid');
+      statusText.textContent = 'Paid';
+      payLabel.textContent = 'Paid by bank transfer';
+      payWhen.textContent = 'Today, 11:06';
+      toast.classList.add('show');
+    }
+
+    if (reduce) { markPaid(); return; }
+    setTimeout(markPaid, 1600);
+  })();
+</script>
+</body>
+</html>

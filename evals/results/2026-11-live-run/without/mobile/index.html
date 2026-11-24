@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<title>New contact</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --text: #1c1c1e;
+    --muted: #6c6c70;
+    --line: rgba(60, 60, 67, 0.18);
+    --accent: #0a66d6;
+    --accent-press: #0855b3;
+    --on-accent: #ffffff;
+    --danger: #c4251c;
+    --success: #1f7a3a;
+    --focus: rgba(10, 102, 214, 0.35);
+
+    --safe-top: max(env(safe-area-inset-top, 0px), 59px);
+    --safe-bottom: max(env(safe-area-inset-bottom, 0px), 16px);
+    --safe-left: max(env(safe-area-inset-left, 0px), 16px);
+    --safe-right: max(env(safe-area-inset-right, 0px), 16px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --text: #f2f2f7;
+      --muted: #a1a1a6;
+      --line: rgba(235, 235, 245, 0.16);
+      --accent: #3b8cff;
+      --accent-press: #2f78e0;
+      --on-accent: #ffffff;
+      --danger: #ff6961;
+      --success: #4cd17a;
+      --focus: rgba(59, 140, 255, 0.45);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background: var(--bg);
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { touch-action: manipulation; }
+
+  .screen {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Navigation bar */
+  .nav {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    margin: 0 -8px;
+  }
+  .nav-btn {
+    appearance: none;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font-size: 17px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 8px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .nav-btn:active { opacity: 0.5; }
+  .nav-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+
+  h1 {
+    margin: 4px 0 6px;
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .lede {
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  form { display: flex; flex-direction: column; }
+
+  .field {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 8px 14px 6px;
+    box-shadow: 0 0 0 1px var(--line) inset;
+    transition: box-shadow 0.15s ease-out;
+  }
+  .field:focus-within { box-shadow: 0 0 0 2px var(--accent) inset; }
+  .field.invalid { box-shadow: 0 0 0 2px var(--danger) inset; }
+
+  label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  input[type="email"] {
+    display: block;
+    width: 100%;
+    min-height: 36px;
+    margin: 0;
+    padding: 2px 0 4px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 16px; /* 16px or more keeps iOS Safari from zooming on focus */
+    line-height: 1.5;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input::placeholder { color: var(--muted); opacity: 0.8; }
+
+  .hint {
+    min-height: 20px;
+    margin: 8px 2px 20px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .hint.error { color: var(--danger); }
+
+  .primary {
+    appearance: none;
+    border: 0;
+    width: 100%;
+    min-height: 50px;
+    padding: 0 20px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.12s ease-out, transform 0.12s ease-out;
+    scroll-margin-bottom: 16px;
+  }
+  .primary:active { background: var(--accent-press); transform: scale(0.98); }
+  .primary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .primary[aria-disabled="true"] { opacity: 0.6; cursor: default; }
+  .primary.done { background: var(--success); }
+  .primary svg { width: 18px; height: 18px; flex: none; }
+
+  .spinner {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav-btn:hover { background: var(--line); }
+    .primary:hover { background: var(--accent-press); }
+    .primary.done:hover { background: var(--success); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .primary, .field { transition: none; }
+    .primary:active { transform: none; }
+    .spinner { animation-duration: 2s; }
+  }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+</style>
+</head>
+<body>
+  <main class="screen">
+    <div class="nav">
+      <button type="button" class="nav-btn" id="cancel">Cancel</button>
+    </div>
+
+    <h1>New contact</h1>
+    <p class="lede">Add someone by email. You can fill in the rest later.</p>
+
+    <form id="form" novalidate>
+      <div class="field" id="field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          inputmode="email"
+          autocomplete="email"
+          autocapitalize="none"
+          autocorrect="off"
+          spellcheck="false"
+          enterkeyhint="done"
+          placeholder="name@example.com"
+          aria-describedby="hint"
+          required>
+      </div>
+      <p class="hint" id="hint" aria-live="polite">We only use this to reach them.</p>
+
+      <button type="submit" class="primary" id="save">Save contact</button>
+    </form>
+  </main>
+
+<script>
+(function () {
+  var form = document.getElementById('form');
+  var input = document.getElementById('email');
+  var field = document.getElementById('field');
+  var hint = document.getElementById('hint');
+  var save = document.getElementById('save');
+  var defaultHint = hint.textContent;
+  var busy = false;
+  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function setHint(text, isError) {
+    hint.textContent = text;
+    hint.classList.toggle('error', !!isError);
+    field.classList.toggle('invalid', !!isError);
+    input.setAttribute('aria-invalid', isError ? 'true' : 'false');
+  }
+
+  // Keep the Save button in sight when the on-screen keyboard is up.
+  function keepActionVisible() {
+    if (document.activeElement !== input) return;
+    var vv = window.visualViewport;
+    var visibleBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+    var r = save.getBoundingClientRect();
+    if (r.bottom > visibleBottom - 12) {
+      window.scrollBy({ top: r.bottom - visibleBottom + 16, behavior: 'smooth' });
+    }
+  }
+  input.addEventListener('focus', function () { setTimeout(keepActionVisible, 300); });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', keepActionVisible);
+  }
+
+  input.addEventListener('input', function () {
+    if (field.classList.contains('invalid') && emailRe.test(input.value.trim())) {
+      setHint(defaultHint, false);
+    }
+    if (save.classList.contains('done')) resetButton();
+  });
+
+  function resetButton() {
+    save.classList.remove('done');
+    save.textContent = 'Save contact';
+  }
+
+  document.getElementById('cancel').addEventListener('click', function () {
+    input.value = '';
+    setHint(defaultHint, false);
+    resetButton();
+    input.blur();
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var value = input.value.trim();
+    if (!value) {
+      setHint('Enter an email address.', true);
+      input.focus();
+      return;
+    }
+    if (!emailRe.test(value)) {
+      setHint('Check the email. It should look like name@example.com.', true);
+      input.focus();
+      return;
+    }
+    busy = true;
+    setHint(defaultHint, false);
+    save.setAttribute('aria-disabled', 'true');
+    save.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Saving</span>';
+    setTimeout(function () {
+      busy = false;
+      save.removeAttribute('aria-disabled');
+      save.classList.add('done');
+      save.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Contact saved</span>';
+      hint.textContent = value + ' is in your contacts.';
+      input.blur();
+    }, 900);
+  });
+})();
+</script>
+</body>
+</html>

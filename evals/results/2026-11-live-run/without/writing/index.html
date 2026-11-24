@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice app messages</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: #f4f4f2;
+    --card: #ffffff;
+    --ink: #1c1c1e;
+    --ink-2: #5b5b60;
+    --well: #f0f0ee;
+    --line: rgba(0, 0, 0, 0.08);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 4px 16px rgba(0, 0, 0, 0.05);
+    --primary: #1c1c1e;
+    --on-primary: #ffffff;
+    --danger: #b42318;
+    --danger-hover: #9a1d14;
+    --danger-soft: #fdecea;
+    --focus: #2b6de8;
+    --r-card: 14px;
+    --r-ctl: 9px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #111113;
+      --card: #1c1c1f;
+      --ink: #f2f2f3;
+      --ink-2: #a3a3aa;
+      --well: #26262a;
+      --line: rgba(255, 255, 255, 0.08);
+      --shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.4);
+      --primary: #f2f2f3;
+      --on-primary: #111113;
+      --danger: #c9302c;
+      --danger-hover: #d63f3a;
+      --danger-ink: #f07a72;
+      --danger-soft: #3a1a1b;
+      --focus: #6b9cff;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 48px 16px 64px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  figcaption { font-size: 13px; color: var(--ink-2); padding-left: 4px; }
+  .card {
+    background: var(--card);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .icon {
+    width: 36px; height: 36px;
+    border-radius: var(--r-ctl);
+    display: grid; place-items: center;
+    margin-bottom: 8px;
+    background: var(--well);
+    color: var(--ink-2);
+  }
+  .icon.danger { background: var(--danger-soft); color: var(--danger-ink, var(--danger)); }
+  .icon svg { width: 18px; height: 18px; }
+  h2 { font-size: 17px; line-height: 1.35; font-weight: 600; margin: 0; text-wrap: balance; }
+  p { margin: 0; color: var(--ink-2); text-wrap: pretty; }
+  .actions {
+    margin-top: auto;
+    padding-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  .card.empty { align-items: center; text-align: center; }
+  .card.empty .actions { justify-content: center; }
+  .card.empty .icon { width: 48px; height: 48px; border-radius: 12px; }
+  .card.empty .icon svg { width: 22px; height: 22px; }
+  button {
+    font: inherit;
+    font-weight: 600;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: var(--r-ctl);
+    border: 0;
+    cursor: pointer;
+    transition: background-color 120ms ease-out, transform 80ms ease-out;
+  }
+  button:active:not(:disabled) { transform: scale(0.98); }
+  button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  button:disabled { cursor: default; opacity: 0.6; }
+  .btn-quiet { background: var(--well); color: var(--ink); }
+  .btn-quiet:hover:not(:disabled) { background: var(--line); }
+  .btn-primary { background: var(--primary); color: var(--on-primary); }
+  .btn-primary:hover:not(:disabled) { opacity: 0.88; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-danger:hover:not(:disabled) { background: var(--danger-hover); }
+  .status { min-height: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    button { transition: none; }
+    button:active:not(:disabled) { transform: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Messages</h1>
+  <div class="grid">
+
+    <figure>
+      <figcaption>Delete confirmation</figcaption>
+      <section class="card" role="alertdialog" aria-labelledby="del-title" aria-describedby="del-body" id="del-card">
+        <div class="icon danger" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>
+        </div>
+        <h2 id="del-title">Delete “Q4 plan”?</h2>
+        <p id="del-body">The plan and its 12 tasks will be deleted for everyone on your team. You can’t undo this.</p>
+        <div class="actions">
+          <button type="button" class="btn-quiet" data-action="keep">Keep plan</button>
+          <button type="button" class="btn-danger" data-action="delete">Delete plan</button>
+        </div>
+      </section>
+    </figure>
+
+    <figure>
+      <figcaption>Save error</figcaption>
+      <section class="card" role="alert" aria-labelledby="err-title" id="err-card">
+        <div class="icon danger" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg>
+        </div>
+        <h2 id="err-title">Your changes to <span style="white-space:nowrap">INV-2041</span> weren’t saved</h2>
+        <p>The connection dropped before they reached our servers. Your edits are still here, so you can try again once you’re back online.</p>
+        <div class="actions">
+          <button type="button" class="btn-primary" data-action="retry">Try again</button>
+        </div>
+      </section>
+    </figure>
+
+    <figure>
+      <figcaption>Empty invoice list</figcaption>
+      <section class="card empty" aria-labelledby="empty-title">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+        </div>
+        <h2 id="empty-title">No invoices yet</h2>
+        <p>Create your first invoice and it will show up here with its amount, client and due date.</p>
+        <div class="actions">
+          <button type="button" class="btn-primary" data-action="create">Create invoice</button>
+        </div>
+      </section>
+    </figure>
+
+  </div>
+</main>
+<script>
+  (function () {
+    var delCard = document.getElementById('del-card');
+    var errCard = document.getElementById('err-card');
+
+    delCard.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      var title = delCard.querySelector('h2');
+      var body = delCard.querySelector('p');
+      var actions = delCard.querySelector('.actions');
+      if (b.dataset.action === 'delete') {
+        title.textContent = '“Q4 plan” deleted';
+        body.textContent = 'The plan and its 12 tasks have been removed.';
+      } else if (b.dataset.action === 'keep') {
+        title.textContent = '“Q4 plan” kept';
+        body.textContent = 'Nothing was deleted. All 12 tasks are still in the plan.';
+      } else {
+        return;
+      }
+      actions.innerHTML = '<button type="button" class="btn-quiet" data-action="reset">Show message again</button>';
+      actions.querySelector('button').focus();
+    });
+    delCard.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-action="reset"]');
+      if (!b) return;
+      delCard.querySelector('h2').textContent = 'Delete “Q4 plan”?';
+      delCard.querySelector('p').textContent = 'The plan and its 12 tasks will be deleted for everyone on your team. You can’t undo this.';
+      delCard.querySelector('.actions').innerHTML =
+        '<button type="button" class="btn-quiet" data-action="keep">Keep plan</button>' +
+        '<button type="button" class="btn-danger" data-action="delete">Delete plan</button>';
+      delCard.querySelector('[data-action="keep"]').focus();
+    });
+
+    var retry = errCard.querySelector('[data-action="retry"]');
+    retry.addEventListener('click', function () {
+      retry.disabled = true;
+      retry.textContent = 'Saving…';
+      setTimeout(function () {
+        retry.disabled = false;
+        retry.textContent = 'Try again';
+      }, 1400);
+    });
+
+    var create = document.querySelector('[data-action="create"]');
+    create.addEventListener('click', function () {
+      create.textContent = 'Opening new invoice…';
+      setTimeout(function () { create.textContent = 'Create invoice'; }, 1400);
+    });
+  })();
+</script>
+</body>
+</html>

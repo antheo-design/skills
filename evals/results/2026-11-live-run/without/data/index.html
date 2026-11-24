@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clients by amount</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f6f4;
+    --surface: #ffffff;
+    --text: #1b1b1f;
+    --muted: #5f5f68;
+    --rule: #ececea;
+    --hover: #f8f8f6;
+    --up: #17663a;
+    --down: #b3261e;
+    --focus: #2b59c3;
+    --shadow: 0 1px 2px rgba(20, 20, 30, .06), 0 4px 16px rgba(20, 20, 30, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113;
+      --surface: #1b1b1e;
+      --text: #ededf0;
+      --muted: #a2a2ab;
+      --rule: #2a2a2e;
+      --hover: #222226;
+      --up: #5fd08c;
+      --down: #ff8a80;
+      --focus: #8fb0ff;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 14px/1.45 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 48px 16px;
+  }
+  .card {
+    background: var(--surface);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 20px 8px 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  caption {
+    text-align: left;
+    padding: 0 12px 16px;
+  }
+  caption strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  caption span {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  thead th {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    border-bottom: 1px solid var(--rule);
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  th.num, td.num { text-align: right; }
+  tbody th { font-weight: 400; }
+  tbody tr + tr > * { border-top: 1px solid var(--rule); }
+  tbody tr:hover > * { background: var(--hover); }
+  tfoot > tr > * {
+    border-top: 1px solid var(--rule);
+    font-weight: 600;
+  }
+  .sort {
+    all: unset;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 36px;
+    border-radius: 6px;
+    color: inherit;
+  }
+  .sort:hover { color: var(--text); }
+  .sort:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  th[aria-sort] .sort { color: var(--text); }
+  .arrow { width: 10px; height: 10px; opacity: 0; }
+  th[aria-sort] .arrow { opacity: 1; }
+  th[aria-sort="ascending"] .arrow { transform: rotate(180deg); }
+  .up { color: var(--up); }
+  .down { color: var(--down); }
+  .flat { color: var(--muted); }
+  .note {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 12px 4px 0;
+  }
+  @media (max-width: 420px) {
+    main { padding: 24px 12px; }
+    th, td { padding-left: 8px; padding-right: 8px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <table id="clients">
+      <caption>
+        <strong>Clients</strong>
+        <span>Amount billed in November, with change since October</span>
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col" data-key="name">
+            <button class="sort" type="button">Client
+              <svg class="arrow" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 8 1.5 3.5h7z" fill="currentColor"/></svg>
+            </button>
+          </th>
+          <th scope="col" class="num" data-key="amount" aria-sort="descending">
+            <button class="sort" type="button">
+              <svg class="arrow" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 8 1.5 3.5h7z" fill="currentColor"/></svg>
+              Amount</button>
+          </th>
+          <th scope="col" class="num" data-key="change">
+            <button class="sort" type="button">
+              <svg class="arrow" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 8 1.5 3.5h7z" fill="currentColor"/></svg>
+              Change</button>
+          </th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">Total</th>
+          <td class="num" id="total"></td>
+          <td class="num"></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+  <p class="note" id="status" aria-live="polite">Sorted by amount, largest first.</p>
+</main>
+
+<script>
+  const clients = [
+    { name: "Fieldnotes Co.", amount: 4800, change: 12.4 },
+    { name: "Halden & Sons", amount: 1250, change: -3.1 },
+    { name: "Orbit Labs", amount: 23900.5, change: 8 },
+    { name: "Mori Studio", amount: 640, change: 0 }
+  ];
+
+  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const pct = (v) => {
+    const abs = Math.abs(v).toFixed(1) + "%";
+    if (v > 0) return { text: "+" + abs, cls: "up", label: "up " + abs };
+    if (v < 0) return { text: "−" + abs, cls: "down", label: "down " + abs };
+    return { text: abs, cls: "flat", label: "no change" };
+  };
+
+  const table = document.getElementById("clients");
+  const tbody = table.querySelector("tbody");
+  const status = document.getElementById("status");
+  const labels = { name: "client", amount: "amount", change: "change" };
+  let sort = { key: "amount", dir: "descending" };
+
+  function render() {
+    const rows = [...clients].sort((a, b) => {
+      const r = sort.key === "name" ? a.name.localeCompare(b.name) : a[sort.key] - b[sort.key];
+      return sort.dir === "ascending" ? r : -r;
+    });
+    tbody.innerHTML = "";
+    for (const c of rows) {
+      const p = pct(c.change);
+      const tr = document.createElement("tr");
+      const name = document.createElement("th");
+      name.scope = "row";
+      name.textContent = c.name;
+      const amt = document.createElement("td");
+      amt.className = "num";
+      amt.textContent = money.format(c.amount);
+      const chg = document.createElement("td");
+      chg.className = "num " + p.cls;
+      chg.textContent = p.text;
+      tr.append(name, amt, chg);
+      tbody.append(tr);
+    }
+    table.querySelectorAll("thead th").forEach((th) => {
+      if (th.dataset.key === sort.key) th.setAttribute("aria-sort", sort.dir);
+      else th.removeAttribute("aria-sort");
+    });
+    const order = sort.key === "name"
+      ? (sort.dir === "ascending" ? "A to Z" : "Z to A")
+      : (sort.dir === "descending" ? "largest first" : "smallest first");
+    status.textContent = "Sorted by " + labels[sort.key] + ", " + order + ".";
+  }
+
+  document.getElementById("total").textContent =
+    money.format(clients.reduce((s, c) => s + c.amount, 0));
+
+  table.querySelectorAll("thead th").forEach((th) => {
+    th.querySelector("button").addEventListener("click", () => {
+      const key = th.dataset.key;
+      if (sort.key === key) sort.dir = sort.dir === "descending" ? "ascending" : "descending";
+      else sort = { key, dir: key === "name" ? "ascending" : "descending" };
+      render();
+    });
+  });
+
+  render();
+</script>
+</body>
+</html>

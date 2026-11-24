@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete, save and empty messages · Invoices</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --ground: #f4f4f2;
+    --card: #ffffff;
+    --well: #f0f0ed;
+    --ink: #1b1b19;
+    --ink-2: #5d5d58;
+    --ink-3: #6e6e68;
+    --danger: #b42318;
+    --danger-icon: #b42318;
+    --danger-ink: #ffffff;
+    --danger-soft: #fdecea;
+    --primary: #1b1b19;
+    --primary-ink: #ffffff;
+    --secondary: #ebebe7;
+    --secondary-hover: #e1e1dc;
+    --focus: #2f5bd3;
+    --shadow: 0 1px 2px rgb(20 20 18 / 0.06), 0 4px 16px rgb(20 20 18 / 0.06);
+    --r-card: 14px;
+    --r-control: 8px;
+    --r-icon: 10px;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #121211;
+      --card: #1c1c1a;
+      --well: #262624;
+      --ink: #efefea;
+      --ink-2: #b4b4ad;
+      --ink-3: #a3a39c;
+      --danger: #d13438;
+      --danger-icon: #ff7b72;
+      --danger-ink: #ffffff;
+      --danger-soft: #3a1d1c;
+      --primary: #efefea;
+      --primary-ink: #141413;
+      --secondary: #2c2c29;
+      --secondary-hover: #363632;
+      --focus: #7aa2ff;
+      --shadow: 0 0 0 1px rgb(255 255 255 / 0.05), 0 8px 24px rgb(0 0 0 / 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 14px/1.5 var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 48px 24px 64px;
+  }
+  h1 {
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 600;
+    margin: 0 0 4px;
+    text-wrap: balance;
+  }
+  .lede {
+    margin: 0 0 32px;
+    color: var(--ink-2);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(256px, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+  .specimen {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .kind {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin: 0 0 0 2px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    min-height: 212px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r-icon);
+    display: grid;
+    place-items: center;
+    background: var(--well);
+    color: var(--ink-2);
+    margin-bottom: 14px;
+    flex: none;
+  }
+  .icon.danger { background: var(--danger-soft); color: var(--danger-icon); }
+  .icon svg { width: 18px; height: 18px; }
+  .card h2 {
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 600;
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .card p {
+    margin: 0;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 20px;
+  }
+  .actions.end { justify-content: flex-end; }
+  button {
+    font: 600 14px/1 var(--font);
+    height: 36px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--r-control);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 120ms ease-out, transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  button:active { transform: scale(0.98); }
+  button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  button[aria-busy="true"] { cursor: progress; opacity: 0.75; }
+  .btn-primary { background: var(--primary); color: var(--primary-ink); }
+  .btn-primary:hover { opacity: 0.9; }
+  .btn-danger { background: var(--danger); color: var(--danger-ink); }
+  .btn-danger:hover { opacity: 0.9; }
+  .btn-secondary { background: var(--secondary); color: var(--ink); }
+  .btn-secondary:hover { background: var(--secondary-hover); }
+  .btn-quiet {
+    background: transparent;
+    color: var(--ink-2);
+    padding: 0 6px;
+    margin-left: -6px;
+    font-weight: 400;
+  }
+  .btn-quiet:hover { color: var(--ink); }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    button { transition: none; }
+    button:active { transform: none; }
+  }
+  @media (max-width: 480px) {
+    main { padding: 32px 16px 48px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Messages for plans and invoices</h1>
+  <p class="lede">A delete confirmation, a failed save and a first-run empty state.</p>
+
+  <div class="grid">
+
+    <!-- Confirmation: irreversible, so it asks first and names the loss -->
+    <section class="specimen" aria-labelledby="confirm-title">
+      <p class="kind">Confirmation</p>
+      <div class="card" role="alertdialog" aria-modal="false" aria-labelledby="confirm-title" aria-describedby="confirm-body" id="confirm">
+        <div data-state="ask">
+          <div class="icon danger" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>
+          </div>
+          <h2 id="confirm-title">Delete “Q4 plan”?</h2>
+          <p id="confirm-body">Its 12 tasks are deleted too. This cannot be undone.</p>
+        </div>
+        <div data-state="deleted" hidden>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </div>
+          <h2>Plan deleted</h2>
+          <p>“Q4 plan” and its 12 tasks are gone.</p>
+        </div>
+        <div data-state="kept" hidden>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </div>
+          <h2>Plan kept</h2>
+          <p>“Q4 plan” and its 12 tasks are unchanged.</p>
+        </div>
+        <div class="actions end" data-state="ask">
+          <button type="button" class="btn-secondary" id="keep-plan">Keep plan</button>
+          <button type="button" class="btn-danger" id="delete-plan">Delete plan</button>
+        </div>
+        <div class="actions" data-state="deleted kept" hidden>
+          <button type="button" class="btn-quiet" data-reset="confirm">Show message again</button>
+        </div>
+        <p class="sr-status" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+      </div>
+    </section>
+
+    <!-- Error: what happened, what is safe, how to recover -->
+    <section class="specimen" aria-labelledby="error-title">
+      <p class="kind">Save failed</p>
+      <div class="card" id="error">
+        <div data-state="ask">
+          <div class="icon danger" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <h2 id="error-title">Invoice not saved</h2>
+          <p>The connection dropped before your edits were saved. They are still here: check your connection, then try again.</p>
+        </div>
+        <div data-state="saved" hidden>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </div>
+          <h2>Invoice saved</h2>
+          <p>Your edits are saved.</p>
+        </div>
+        <div class="actions" data-state="ask">
+          <button type="button" class="btn-primary" id="retry-save">Try again</button>
+        </div>
+        <div class="actions" data-state="saved" hidden>
+          <button type="button" class="btn-quiet" data-reset="error">Show message again</button>
+        </div>
+        <p class="sr-status" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+      </div>
+    </section>
+
+    <!-- Empty state, first use: what goes here, one action -->
+    <section class="specimen" aria-labelledby="empty-title">
+      <p class="kind">Empty state</p>
+      <div class="card" id="empty">
+        <div data-state="ask">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg>
+          </div>
+          <h2 id="empty-title">No invoices yet</h2>
+          <p>Invoices you create and send show up here.</p>
+        </div>
+        <div data-state="created" hidden>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </div>
+          <h2>Draft invoice created</h2>
+          <p>Add a client and line items, then send it.</p>
+        </div>
+        <div class="actions" data-state="ask">
+          <button type="button" class="btn-primary" id="create-invoice">Create invoice</button>
+        </div>
+        <div class="actions" data-state="created" hidden>
+          <button type="button" class="btn-quiet" data-reset="empty">Show message again</button>
+        </div>
+        <p class="sr-status" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+  // Each card swaps between its states. Labels move in step: action, then -ing, then past tense.
+  const show = (card, state) => {
+    card.querySelectorAll('[data-state]').forEach((el) => {
+      el.hidden = !el.dataset.state.split(' ').includes(state);
+    });
+  };
+  const announce = (card, message) => {
+    card.querySelector('.sr-status').textContent = message;
+  };
+
+  const run = (button, busyLabel, delay, done) => {
+    const restLabel = button.textContent;
+    button.textContent = busyLabel;
+    button.setAttribute('aria-busy', 'true');
+    setTimeout(() => {
+      button.textContent = restLabel;
+      button.removeAttribute('aria-busy');
+      done();
+    }, delay);
+  };
+
+  const confirmCard = document.getElementById('confirm');
+  const errorCard = document.getElementById('error');
+  const emptyCard = document.getElementById('empty');
+
+  document.getElementById('delete-plan').addEventListener('click', (e) => {
+    if (e.currentTarget.hasAttribute('aria-busy')) return;
+    run(e.currentTarget, 'Deleting…', 900, () => {
+      show(confirmCard, 'deleted');
+      announce(confirmCard, 'Q4 plan and its 12 tasks deleted.');
+      confirmCard.querySelector('[data-reset]').focus();
+    });
+  });
+  document.getElementById('keep-plan').addEventListener('click', () => {
+    show(confirmCard, 'kept');
+    announce(confirmCard, 'Q4 plan kept.');
+    confirmCard.querySelector('[data-reset]').focus();
+  });
+  document.getElementById('retry-save').addEventListener('click', (e) => {
+    if (e.currentTarget.hasAttribute('aria-busy')) return;
+    run(e.currentTarget, 'Saving…', 900, () => {
+      show(errorCard, 'saved');
+      announce(errorCard, 'Invoice saved.');
+      errorCard.querySelector('[data-reset]').focus();
+    });
+  });
+  document.getElementById('create-invoice').addEventListener('click', (e) => {
+    if (e.currentTarget.hasAttribute('aria-busy')) return;
+    run(e.currentTarget, 'Creating…', 700, () => {
+      show(emptyCard, 'created');
+      announce(emptyCard, 'Draft invoice created.');
+      emptyCard.querySelector('[data-reset]').focus();
+    });
+  });
+
+  document.querySelectorAll('[data-reset]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const card = document.getElementById(button.dataset.reset);
+      show(card, 'ask');
+      announce(card, '');
+      // Safe choice takes focus first on the destructive question
+      const first = card.id === 'confirm' ? document.getElementById('keep-plan') : card.querySelector('[data-state="ask"] button');
+      first.focus();
+    });
+  });
+</script>
+</body>
+</html>
