@@ -126,9 +126,9 @@ Each with its limits; `references/rules.md` has each one whole, with its edge ca
     No decorative icon in a primary button; a spinner and a done check are states (antheo-components).
 20. **Count before done.** In the 1280px screenshots, light and dark: text sizes, weights, corners, accent things,
     tags, hairlines, each within these limits, and the main task on the first screen. A score is not a look.
-21. **Arm the gate, and pass it.** At the start, `gate.mjs arm <page> --copy <source>` (`--preset studio`, `editorial`
+21. **Arm the gate, and pass it.** At the start, `antheo gate arm <page> --copy <source>` (`--preset studio`, `editorial`
     or `playful` for a look, `none` for the project's own system, `--landing` for a landing page, `--ref` for
-    references); before done, `gate.mjs check` says PASS, or DONE, UNRESOLVED told to the person (antheo-review
+    references); before done, `antheo gate check` says PASS, or DONE, UNRESOLVED told to the person (antheo-review
     `references/gate.md`). When exploring a throwaway sketch or early direction, skip the gate until the person picks
     one to keep, then arm it before calling the build done. A PASS is the floor.
 
@@ -186,6 +186,8 @@ person: make it, then record it with **antheo-system** (`design/taste.md`). Habi
 
 ## Files
 
+- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+  `gate` is `node <antheo-review>/scripts/gate.mjs`
 - `references/quiet.css` the block; `references/looks.md` and `references/looks/` the other three looks and a page each
 - `references/rules.md` the rules in full; `references/aim-higher.md` the ten steps; `references/people.md` depth by person
 - `references/from-design.md`, `references/variants.md`, `references/stacks.md` (React, Vue, Tailwind, shadcn, templates)

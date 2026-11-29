@@ -59,7 +59,7 @@ and Chrome or Edge, or `npx playwright install chromium`.
 Every checking tool also runs straight from GitHub, with nothing to install:
 
 ```sh
-npx github:antheo-design/skills check http://localhost:3000/settings   # the page check
+npx github:antheo-design/skills page http://localhost:3000/settings    # the page check
 npx github:antheo-design/skills gate arm http://localhost:3000 --copy src
 npx github:antheo-design/skills gate check                             # PASS, or what to fix
 npx github:antheo-design/skills init --agents                          # the style block, and the gate rule in AGENTS.md

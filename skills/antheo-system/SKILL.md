@@ -39,7 +39,7 @@ gone. Can't reproduce it: say so and ask for the steps, the width and the theme.
 ## Extract
 
 ```bash
-node <this-skill>/scripts/audit-values.mjs src --json design/audit.json
+antheo values src --json design/audit.json
 ```
 
 It lists every hard-coded colour (hex, every colour function, named colours), font size, line height, spacing
@@ -51,7 +51,7 @@ merge into one group. A form it cannot convert is counted and marked "not compar
 
 | Kind | Becomes |
 |---|---|
-| Colours | grouped by role (page, surfaces, borders, text default, muted and subtle, accent, status); the most used value in each group is the token; regenerate the set with antheo-tokens (`tokens.mjs --brand <the accent found>`) and keep the generated ramp unless the brand needs an exact value |
+| Colours | grouped by role (page, surfaces, borders, text default, muted and subtle, accent, status); the most used value in each group is the token; regenerate the set with antheo-tokens (`antheo tokens --brand <the accent found>`) and keep the generated ramp unless the brand needs an exact value |
 | Type | the most used sizes become the scale; the rest snap to it |
 | Spacing | snapped to the 4px scale and named by role (`--gap-label`, `--gap-field`, `--pad-card`) |
 | Radii, shadows, motion, layers | 4 to 5 radii, 4 elevations, the motion durations, 6 named layers (`--z-base`, `--z-sticky`, `--z-dropdown`, `--z-overlay`, `--z-modal`, `--z-toast`) |
@@ -63,7 +63,7 @@ person: usually the accent, the radius character and which button wins.
 ## Map by role, then by value
 
 ```bash
-node <this-skill>/scripts/audit-values.mjs src --tokens src/styles/tokens.css --json design/audit.json
+antheo values src --tokens src/styles/tokens.css --json design/audit.json
 ```
 
 | Class | Means | Do |
@@ -91,14 +91,14 @@ missing tokens", and list the three largest gaps instead of mapping row by row.
 
 ## Migrate without visible change
 
-**Baseline before the first edit.** Capture each screen read-only and keep it: `check-page.mjs <url> --shots
+**Baseline before the first edit.** Capture each screen read-only and keep it: `antheo page <url> --shots
 design/baseline/<screen>` (phone, 1280 and widest, light and dark) and the role and name of every control
-(antheo-access `a11y-probe.mjs <url> --no-triggers --json`). Capture twice and diff the two at `--max 0`: a baseline
+(`antheo probe <url> --no-triggers --json`). Capture twice and diff the two at `--max 0`: a baseline
 that differs from itself proves nothing. From then on "no visible change" is a diff against that folder, never a
 claim. Commands, file names and the comparison: `references/baseline.md`.
 
-1. **Exact swaps:** shots of the key screens before and after with `antheo-review/scripts/check-page.mjs --shots`,
-   then `node <antheo-review>/scripts/pixdiff.mjs before after --max 0 --out diffs`. Any changed pixel is a mistake
+1. **Exact swaps:** shots of the key screens before and after with `antheo page --shots`,
+   then `antheo pixdiff before after --max 0 --out diffs`. Any changed pixel is a mistake
    or a swap that was not really exact.
 2. **Close swaps:** one kind at a time (colours, spacing, radii), same diff with `--tolerance 2 to 4` for antialiasing,
    each swap classified with the table below.
@@ -110,7 +110,7 @@ claim. Commands, file names and the comparison: `references/baseline.md`.
    moved first. For a form or anything that writes, the request sent for the same input is identical before and
    after, date and number formats included.
 4. **Strays:** one decision each, recorded in `design/system.md`.
-5. **Lock it:** store the audit as the baseline; CI runs `audit-values.mjs src --tokens <the token file>
+5. **Lock it:** store the audit as the baseline; CI runs `antheo values src --tokens <the token file>
    --baseline design/audit.json --fail-on-increase`, which exits 1 when any kind of raw value goes up. When counts drop, store the new baseline.
    A check counts only once it has been seen failing: for the ratchet and every lint rule or script added, plant
    one violation, see it caught (exit 1), remove it (`references/baseline.md`).
@@ -199,6 +199,10 @@ every change has an owner, and adoption is measured by the screens moved, not th
 
 ## Files
 
+- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+  `values` is `node <this-skill>/scripts/audit-values.mjs`, `tokens` is `node <antheo-tokens>/scripts/tokens.mjs`,
+  `page` is `node <antheo-review>/scripts/check-page.mjs`, `probe` is `node <antheo-access>/scripts/a11y-probe.mjs`,
+  `pixdiff` is `node <antheo-review>/scripts/pixdiff.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `scripts/audit-values.mjs`: finds hard-coded values, merges close colours, maps light and dark literals to the
   tokens of their theme (exact, close, stray), `--baseline <audit.json> --fail-on-increase` for CI

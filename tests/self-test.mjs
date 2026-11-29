@@ -89,6 +89,35 @@ test('every file a skill points to exists', () => {
   return out;
 });
 
+// the commands the skills tell an agent to run: each one is in the CLI, the renamed `check` is never taught, every
+// SKILL.md that runs one says what it is and names its script for running with no network, and that script exists
+test('every antheo command a skill names is in the CLI, with its offline script named and present', () => {
+  const out = [];
+  const cli = read(path.resolve(here, '..', 'bin', 'antheo.mjs'));
+  const tools = cli.slice(cli.indexOf('const TOOLS = {'), cli.indexOf('};', cli.indexOf('const TOOLS = {')));
+  const known = new Set([...tools.matchAll(/^ {2}'?([a-z-]+)'?: \['([\w-]+\/scripts\/[\w.-]+\.mjs)'/gm)].map((m) => m[1]));
+  for (const c of ['init', 'doctor', 'help', 'self-test']) known.add(c);
+  if (known.size < 20) out.push(`read only ${known.size} commands from bin/antheo.mjs: has the TOOLS table changed shape?`);
+  const all = new Set(files.map(rel));
+  for (const f of docs.filter((d) => d.endsWith('.md'))) {
+    const text = read(f);
+    const skill = rel(f).split('/')[0];
+    const used = new Set([...text.matchAll(/`antheo ([a-z][a-z-]*)|^antheo ([a-z][a-z-]*)/gm)].map((m) => m[1] ?? m[2]));
+    for (const c of used) if (!known.has(c)) out.push(`${rel(f)} runs "antheo ${c}", which the CLI doesn't have`);
+    for (const m of text.matchAll(/node <([a-z-]+)>\/scripts\/([\w.-]+\.mjs)/g)) {
+      const owner = m[1] === 'this-skill' ? skill : m[1];
+      if (!all.has(`${owner}/scripts/${m[2]}`)) out.push(`${rel(f)} names ${owner}/scripts/${m[2]}, which doesn't exist`);
+    }
+    if (f.endsWith('SKILL.md') && [...used].some((c) => known.has(c) && !['init', 'doctor', 'help', 'self-test'].includes(c))) {
+      const lines = text.match(/^- `antheo <command>` is `npx github:antheo-design\/skills <command>`; with no network,/gm) ?? [];
+      if (lines.length !== 1) out.push(`${skill}: ${lines.length} lines saying what antheo commands are and how to run them offline (want exactly 1)`);
+      for (const m of text.matchAll(/`([a-z-]+)` is `antheo /g)) out.push(`${skill}: the offline script for "${m[1]}" is another antheo command, not a node script`);
+      for (const c of used) if (known.has(c) && !text.includes(`\`${c}\` is \`node <`)) out.push(`${skill}: runs "antheo ${c}" with no offline script named for it`);
+    }
+  }
+  return out;
+});
+
 /* ---------------- drift ---------------- */
 
 // two vocabularies: the style block (quiet.css: --text, --focus) that every build uses, and the tokens skill's full

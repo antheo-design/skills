@@ -29,7 +29,7 @@ Read them first (with **antheo-system** in an existing app). Generate only when 
 Most products need only three changes to the block, and one command makes them and measures the result:
 
 ```bash
-node <this-skill>/scripts/block.mjs --accent "#c2412d" --neutral cool --font "Inter" --out ./src/styles/quiet.css
+antheo block --accent "#c2412d" --neutral cool --font "Inter" --out ./src/styles/quiet.css
 ```
 
 | Flag | What it changes | Rule |
@@ -52,7 +52,7 @@ values into a class by hand.
 ## A full token set, from five lines
 
 ```bash
-node <this-skill>/scripts/tokens.mjs --brand "#c2412d" --name "Spoke & Chain" --out ./src/styles/tokens
+antheo tokens --brand "#c2412d" --name "Spoke & Chain" --out ./src/styles/tokens
 ```
 
 Pass `--register expressive` only for a Brand page the person asked for (antheo-direction); every other screen is
@@ -129,6 +129,8 @@ and is named by its role, and it still reads from the shared scale.
 
 ## Files
 
+- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+  `block` is `node <this-skill>/scripts/block.mjs`, `tokens` is `node <this-skill>/scripts/tokens.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `scripts/block.mjs`: the style block, rebranded and measured (no dependencies)
 - `scripts/tokens.mjs`: the full generator (no dependencies)

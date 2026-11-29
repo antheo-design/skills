@@ -148,9 +148,9 @@ A screenshot of the resting state says nothing about how a thing moves, and ever
 film each motion you made and look at the frames before calling it done:
 
 ```
-node <antheo-motion>/scripts/filmstrip.mjs <url> --clip ".tuner" --click ".preset" --duration 600   # needs a browser; without one, antheo-review references/no-browser.md
-node <antheo-motion>/scripts/filmstrip.mjs <url> --clip ".sheet" --drag ".handle" --by 0,240 --duration 900
-node <antheo-motion>/scripts/filmstrip.mjs <url> --clip ".like" --press ".like button" --hold 500 --duration 1200
+antheo film <url> --clip ".tuner" --click ".preset" --duration 600   # needs a browser; without one, antheo-review references/no-browser.md
+antheo film <url> --clip ".sheet" --drag ".handle" --by 0,240 --duration 900
+antheo film <url> --clip ".like" --press ".like button" --hold 500 --duration 1200
 ```
 
 It slows the page to 0.1× (CSS, Web Animations and the JavaScript clock), does the one thing, and lays 12 frames of
@@ -199,6 +199,8 @@ is a finding whatever the style.
 
 ## Files
 
+- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+  `film` is `node <this-skill>/scripts/filmstrip.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `scripts/filmstrip.mjs`: films one motion at 0.1× into a sheet of frames, with the time under each
 - `references/recipes.md`: the index of 37 copy-ready recipes, one file each in `references/recipes/`, from press and

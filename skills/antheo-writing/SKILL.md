@@ -135,7 +135,7 @@ not per file.
 ## Check it
 
 ```bash
-node <this-skill>/scripts/copy-lint.mjs <file | folder> --json copy.json
+antheo lint <file | folder> --json copy.json
 ```
 
 It checks HTML, JSX, TSX, Vue, Svelte, Astro, Angular templates, server templates (Jinja/Django, ERB, Blade, Twig,
@@ -167,6 +167,8 @@ nothing specific.
 
 ## Files
 
+- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+  `lint` is `node <this-skill>/scripts/copy-lint.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `scripts/copy-lint.mjs`: the copy linter (no dependencies)
 - `references/strings.md`: every string type, with rules, limits and before-and-after pairs

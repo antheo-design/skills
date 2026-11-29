@@ -18,7 +18,7 @@ const ROOT = path.resolve(here, '..');
 const SKILLS = path.join(ROOT, 'skills');
 
 const TOOLS = {
-  check: ['antheo-review/scripts/check-page.mjs', 'check a page at seven widths, light and dark: antheo check http://localhost:3000/settings'],
+  page: ['antheo-review/scripts/check-page.mjs', 'check a page at seven widths, light and dark: antheo page http://localhost:3000/settings'],
   gate: ['antheo-review/scripts/gate.mjs', 'keep the work open until the checks pass: antheo gate arm <url> --copy src, then antheo gate check'],
   probe: ['antheo-access/scripts/a11y-probe.mjs', 'walk a page by keyboard: focus order, traps, dialogs, zoom, forced colours'],
   lint: ['antheo-writing/scripts/copy-lint.mjs', 'weak words, vague buttons and broken plurals in your source: antheo lint src'],
@@ -31,7 +31,15 @@ const TOOLS = {
   motion: ['antheo-motion-audit/scripts/scan-motion.mjs', 'every animation in a codebase, with drift in durations and curves'],
   values: ['antheo-system/scripts/audit-values.mjs', 'every hardcoded value in a codebase, grouped and mapped to tokens'],
   photos: ['antheo-direction/scripts/stand-ins.mjs', 'stand-in photos for a detail, openly licensed and credited: antheo photos search "bread crust"'],
+  pixdiff: ['antheo-review/scripts/pixdiff.mjs', 'two screenshots or folders, pixel by pixel: antheo pixdiff before after --max 0 --out diffs'],
+  latency: ['antheo-review/scripts/latency-probe.mjs', 'how fast presses, drags and play answer, with a slowed CPU: antheo latency <url> --cpu 4'],
+  'block-names': ['antheo-review/scripts/check-block-names.mjs', 'style names a page or project reads and never defines: antheo block-names src'],
+  harness: ['antheo-stress/scripts/harness.mjs', 'every state of a component at every width, from a JSON file: antheo harness card.harness.json'],
+  requests: ['antheo-system/scripts/requests.mjs', 'what a screen sends, captured with nothing sent, and two captures compared: antheo requests capture <url>'],
+  'x-height': ['antheo-type/scripts/x-height.mjs', "a font's x-height for font-size-adjust: antheo x-height \"Inter\""],
 };
+// renamed commands still run, with a note: `check` became `page` so it never reads as @antheo/cli's contract check
+const RENAMED = { check: 'page' };
 
 const [cmd, ...args] = process.argv.slice(2);
 
@@ -117,9 +125,9 @@ async function environment() {
   rows.push([!!browser, browser ? `a browser: ${browser}` : 'a browser', chromium ? 'install Chrome or Edge, or run: npx playwright install chromium' : 'needs Playwright first']);
   for (const [ok, what, fix] of rows) console.log(`${ok ? 'ok     ' : 'MISSING'}  ${what}${ok ? '' : `: ${fix}`}`);
   console.log(`
-Runs now: lint, motion, values, contrast, block, tokens, photos (Node only)${browser
-    ? ', and check, probe, gate, beside, film and inspect'
-    : '. Not yet: check, probe, gate, beside, film, inspect. Until then, review by antheo-review references/no-browser.md, and say the page itself is unchecked'}.
+Runs now: lint, motion, values, contrast, block, tokens, photos, pixdiff, block-names, harness (Node only)${browser
+    ? ', and page, probe, gate, beside, film, inspect, latency, requests and x-height'
+    : '. Not yet: page, probe, gate, beside, film, inspect, latency, requests, x-height. Until then, review by antheo-review references/no-browser.md, and say the page itself is unchecked'}.
 `);
   return !!browser;
 }
@@ -169,6 +177,7 @@ async function doctor() {
 if (!cmd || cmd === 'help' || cmd === '--help' || cmd === '-h') help();
 else if (cmd === 'doctor') await doctor();
 else if (TOOLS[cmd]) run(TOOLS[cmd][0], args);
+else if (RENAMED[cmd]) { console.error(`"${cmd}" is now "${RENAMED[cmd]}"; running that.`); run(TOOLS[RENAMED[cmd]][0], args); }
 else if (cmd === 'init') init(args);
 else if (cmd === 'self-test') {
   const r = spawnSync(process.execPath, [path.join(ROOT, 'tests', 'self-test.mjs'), ...args], { stdio: 'inherit', cwd: process.cwd() });

@@ -9,7 +9,7 @@ A review answers one question, "is it ready?", and backs the answer with evidenc
 which width, and the cheapest fix. The first judgement is the one a person makes in five seconds: is it calm and
 precise, or does it look generated? Clean is counts (few text sizes, two weights, three corner sizes, almost no
 lines or colour), so the review counts them in the Quiet preset. When the project has its own system or the person
-asked for a direction, those counts are not findings (`check-page.mjs --preset none`; antheo-build, "What always
+asked for a direction, those counts are not findings (`antheo page --preset none`; antheo-build, "What always
 holds"). A taste you merely disagree with (a density, a corner size, a voice) is not a finding. The render is the
 evidence; the source code only supports it.
 
@@ -45,7 +45,7 @@ linter (**antheo-writing**), the motion approve-or-block (**antheo-motion-audit*
 ## Run the page check
 
 ```bash
-node <this-skill>/scripts/check-page.mjs <url or .html file> --shots ./shots --json review.json
+antheo page <url or .html file> --shots ./shots --json review.json
 ```
 
 It opens the page at 320, 390, 768, 1024, 1280, 1440 and 1920px in light and dark, plus reduced motion, tabs through
@@ -76,7 +76,7 @@ waivers only for a stated reason. Armed with `--ref`, it also asks for the evide
 copy with `--marketing`. It keeps itself honest: a checker edited after arming, page source that tests for the
 checker (`navigator.webdriver`, a headless user agent), or more than 5 waivers holds the work open, and a pass with
 anything unread says PASS, PARTLY MEASURED. As a Claude Code Stop hook it runs by itself; in Codex or Cursor the
-agent runs `gate.mjs check`. Setup: `references/gate.md`.
+agent runs `antheo gate check`. Setup: `references/gate.md`.
 
 ## Look at the screenshots
 
@@ -217,6 +217,8 @@ check hides: `references/habits.md`.
 
 ## Files
 
+- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+  `page` is `node <this-skill>/scripts/check-page.mjs`, `gate` is `node <this-skill>/scripts/gate.mjs`
 - `scripts/check-page.mjs`: seven widths, two themes; access, layout, craft, consistency, motion, tells, robustness; load
   (LCP, CLS) and page weight; fields, charts, stand-in photos; `--landing`, `--preset <look>`, `--stress`, `--shots`
 - `scripts/gate.mjs`: keeps the work open until the checks pass, and checks itself (`references/gate.md`)

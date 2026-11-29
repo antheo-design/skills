@@ -51,7 +51,7 @@ Each with its limits; `references/rules.md` has each one whole, with its edge ca
 18. **Every state on the same layout,** one made-up person throughout, no placeholder text.
 19. **Icons are few and grey:** 16px, 1.5 stroke, `--text-3`, for navigation, a named icon-only button and list ticks. No decorative icon in a primary button; a spinner and a done check are states (antheo-components).
 20. **Count before done.** In the 1280px screenshots, light and dark: text sizes, weights, corners, accent things, tags, hairlines, each within these limits, and the main task on the first screen.
-21. **Arm the gate, and pass it.** At the start, `gate.mjs arm <page> --copy <source>` (`--preset studio`, `editorial` or `playful` for a look, `none` for the project's own system, `--landing` for a landing page, `--ref` for references); before done, `gate.mjs check` says PASS, or DONE, UNRESOLVED told to the person (antheo-review `references/gate.md`). When exploring a throwaway sketch or early direction, skip the gate until the person picks one to keep, then arm it before calling the build done. A PASS is the floor.
+21. **Arm the gate, and pass it.** At the start, `antheo gate arm <page> --copy <source>` (`--preset studio`, `editorial` or `playful` for a look, `none` for the project's own system, `--landing` for a landing page, `--ref` for references); before done, `antheo gate check` says PASS, or DONE, UNRESOLVED told to the person (antheo-review `references/gate.md`). When exploring a throwaway sketch or early direction, skip the gate until the person picks one to keep, then arm it before calling the build done. A PASS is the floor.
 
 ## The style block (references/quiet.css, comments removed)
 

@@ -73,7 +73,7 @@ detail view). If the cue is missing at any length or count, it is a break.
 ## Run it
 
 ```bash
-node <antheo-review>/scripts/check-page.mjs "<harness>?state=all" --stress --shots ./stress
+antheo page "<harness>?state=all" --stress --shots ./stress
 ```
 
 `--stress` rewrites the live page three ways (every text made long and accented; a 38-letter word and a 58-character
@@ -114,7 +114,7 @@ people always does. Small changes stress only what they touched; a new component
 - [ ] Fixtures entered through props, a loader or a mocked response; the component's files unchanged by the run
 - [ ] Every fixture is pushed through every slot at every real container width
 - [ ] Every disclosure shows its cue; truncated text reaches its full value
-- [ ] `check-page.mjs --stress` run; every screenshot looked at
+- [ ] `antheo page --stress` run; every screenshot looked at
 - [ ] One line per case, every break handed to its owner
 - [ ] The harness removed in one step and the search clean, or moved to the project's stories; the result says which
 - [ ] Reported in antheo-review's format (`references/report.md` there): Block or Approve first, then Seen, Why
@@ -122,6 +122,8 @@ people always does. Small changes stress only what they touched; a new component
 
 ## Files
 
+- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+  `page` is `node <antheo-review>/scripts/check-page.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `references/harness.md`: the state switcher, the variant picker, scenario axes and the full fixtures list
 - `scripts/harness.mjs`: for a component that is only HTML and CSS (Node only, so it runs with no browser; the
@@ -129,4 +131,4 @@ people always does. Small changes stress only what they touched; a new component
 - `references/axes.md`: open when choosing axes, above all for a small change: the cue to run or skip each one
 - `references/data-boundary.md`: open when the component loads, fetches or renders on a server: where fixtures go in
 - `references/teardown.md`: open when building the harness and when done: one-step removal and the searches
-- `antheo-review/scripts/check-page.mjs --stress`: long text, long words, right to left and forced colours, measured
+- `antheo page --stress`: long text, long words, right to left and forced colours, measured

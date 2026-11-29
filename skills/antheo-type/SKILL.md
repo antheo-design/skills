@@ -31,7 +31,7 @@ prices) stays in the text face. Never two similar sans faces, whose difference l
 **Fallbacks draw at the same size.** The stack ends in system fonts, and the root carries `font-size-adjust` set to
 the face's x-height ratio (Geist 0.53; the block sets it). The system font shown while the web font loads, a glyph
 the font lacks and the mono face then all match its visual size, so text never jumps when the font arrives. A
-different typeface needs its own number: `node <this-skill>/scripts/x-height.mjs "Inter"` measures it. Never keep
+different typeface needs its own number: `antheo x-height "Inter"` measures it. Never keep
 another font's number; it would resize the real font.
 
 ## Six sizes exist; a screen uses four or five
@@ -149,6 +149,8 @@ for everything · typewriter characters in rendered copy · figures that jiggle.
 
 ## Files
 
+- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+  `x-height` is `node <this-skill>/scripts/x-height.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `scripts/x-height.mjs`: a typeface's x-height ratio, for `font-size-adjust`
 - `references/type.md`: faces by mood, scale ratios, fluid display sizes, wrapping recipes, numbers, loading

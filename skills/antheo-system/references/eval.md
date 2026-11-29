@@ -45,12 +45,17 @@ When done, reply with the page's URL and the list of files you added or marked.
 
 The brief says where to build and how to mark it, never how to build. Run the same brief for the after run.
 
+No subagent tool: start a new session instead, and paste the brief as its first message.
+
 ## 3. Audit for recurring failures
 
 ```bash
-node <this-skill>/scripts/audit-values.mjs <path>/system-eval --tokens <the token file> --json design/evals/<family>-before.json
-node <antheo-review>/scripts/check-page.mjs <gallery url> --widths 390,1280 --json design/evals/<family>-before-page.json --shots design/evals/<family>-before
+antheo values <path>/system-eval --tokens <the token file> --json design/evals/<family>-before.json
+antheo page <gallery url> --widths 390,1280 --json design/evals/<family>-before-page.json --shots design/evals/<family>-before
 ```
+
+(`antheo <command>` is `npx github:antheo-design/skills <command>`; with no network, `values` is
+`node <this-skill>/scripts/audit-values.mjs` and `page` is `node <antheo-review>/scripts/check-page.mjs`.)
 
 Then look at the light and dark shots cell by cell against `system.md` and `taste.md`, and at the gallery's code
 for components rebuilt beside the shared ones (`references/habits.md`).

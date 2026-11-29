@@ -32,10 +32,10 @@ Unclear: run Find, show it, and ask.
 5. **Answer in the mode's format.**
 
 ```bash
-node <this-skill>/scripts/scan-motion.mjs src                 # summary and flagged lines
-node <this-skill>/scripts/scan-motion.mjs src --json motion.json --all
-node <this-skill>/scripts/scan-motion.mjs src --strict        # exit 1 on any high, for CI
-node <this-skill>/scripts/scan-motion.mjs src --top 5         # a quick cleanup: only the five fixes that matter most
+antheo motion src                 # summary and flagged lines
+antheo motion src --json motion.json --all
+antheo motion src --strict        # exit 1 on any high, for CI
+antheo motion src --top 5         # a quick cleanup: only the five fixes that matter most
 ```
 
 It prints the distinct durations and curves (drift shows as a long tail), files with no reduced-motion handling, each
@@ -130,6 +130,8 @@ list is what a single change improves for the most people.
 
 ## Files
 
+- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+  `motion` is `node <this-skill>/scripts/scan-motion.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `scripts/scan-motion.mjs`: inventories CSS transitions, keyframes, Tailwind motion classes, `element.animate()`
   and Motion props; flags `transition: all`, `scale(0)`, layout properties, long durations, `ease-in`, animated

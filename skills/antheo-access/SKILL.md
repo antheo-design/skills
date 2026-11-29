@@ -113,7 +113,7 @@ extended (2.2.1). Selecting a value never submits or navigates (3.2.2). Help sit
 ## Prove it
 
 ```bash
-node <this-skill>/scripts/a11y-probe.mjs <url or file> --json a11y.json
+antheo probe <url or file> --json a11y.json
 ```
 
 It walks the page by keyboard: focus order, traps, dialogs returning focus, forced colours, text spacing, reflow at
@@ -156,6 +156,8 @@ catch only part of WCAG; a clean probe is never "accessible" on its own.
 
 ## Files
 
+- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+  `probe` is `node <this-skill>/scripts/a11y-probe.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `scripts/a11y-probe.mjs`: drives a page by keyboard and gives a verdict (exit 0 clean, 1 not ready, 3 broken, 4 could not run: nothing was checked)
 - `references/patterns.md`: key maps and markup for 20 widgets; roving tabindex and combobox code

@@ -42,9 +42,9 @@ browser". Method: `references/no-browser.md`.
 ## Measure a live page
 
 ```bash
-node <this-skill>/scripts/inspect.mjs <url> "<selector>"               # layers, styles, animations, media
-node <this-skill>/scripts/inspect.mjs <url> "<selector>" --width 390 --dark
-node <this-skill>/scripts/inspect.mjs --site <home> <list> <detail> <form>   # whole site: the values pages share
+antheo inspect <url> "<selector>"               # layers, styles, animations, media
+antheo inspect <url> "<selector>" --width 390 --dark
+antheo inspect --site <home> <list> <detail> <form>   # whole site: the values pages share
 ```
 
 It reports the element, its pseudo-elements, its children, and its ancestors up to the stacking context it lives
@@ -110,6 +110,8 @@ worked out or guessed. Stop at the depth the question asked for.
 
 ## Files
 
+- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+  `inspect` is `node <this-skill>/scripts/inspect.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `references/whole-site.md`: open when the question is a whole site or app: pages to sample, the eleven parts to report
 - `references/no-browser.md`: open when the page cannot be opened in a browser: what source can and cannot tell

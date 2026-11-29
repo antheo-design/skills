@@ -43,7 +43,7 @@ accent's hue and keep its lightness and chroma, then measure the pairs again.
 | A focus ring | 3:1 against every colour it crosses |
 | Disabled controls, decoration | none, so never put information there |
 
-Check any pair: `node <this-skill>/scripts/contrast.mjs "#6b6b6b" "#ffffff"` (it takes hex and `oklch()`).
+Check any pair: `antheo contrast "#6b6b6b" "#ffffff"` (it takes hex and `oklch()`).
 
 **The Quiet field passes with one line.** A field told apart only by a faint fill needs 3:1 against what is beside
 it (W3C's own example for 1.4.11), and the well's fill is about 1.1:1. So the block's `.field` carries a single
@@ -150,6 +150,8 @@ on a coloured or dark panel · state by colour alone · a theme half applied · 
 
 ## Files
 
+- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+  `contrast` is `node <this-skill>/scripts/contrast.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `scripts/contrast.mjs`: the ratio (and APCA) for any two colours, hex or `oklch()`
 - `references/color.md`: how the generator builds the palette in OKLCH, contrast as hierarchy bands, dark mode in detail
