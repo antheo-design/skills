@@ -123,3 +123,17 @@ Add an entry to `evals.json` with an `id`, the `skill` it tests, a `type` (`visu
 ## Results
 
 `results/2026-11-live-run/` holds a full run of the six briefs that have beginner and senior wordings, one run per side: `report.html` and `report.json` (every check with what was measured), `results.html`, the pages each side wrote (`with/`, `without/`) and screenshots of each in light and dark (`shots/`). It was run before the briefs were hidden from the agents, so both sides could read the checks; treat it as a record, not a score.
+
+## Rounds
+
+One line per round: the change, each model's tuning score before and after (mean, with the spread between runs), and
+whether it was kept. Briefs: build-beginner, regress-profile, regress-members, the skill side only, two runs per model.
+
+| Date | Change | Sonnet | Haiku | Result |
+|---|---|---|---|---|
+| 2026-11-29 | grader: colours reported as `oklch()` were read as rgb (white counted as a filled button); round avatars counted as tags | baseline 94.7 (92.9 to 96.4) | baseline 98.2 (96.4 to 100) | grader fixed; no skill failure recurred |
+| 2026-11-29 | antheo-build trimmed 195 to 187 lines (two prose sections folded into pointers) | 92.9 (92.9 to 92.9) | 94.7 (92.9 to 96.4) | reverted: Haiku fell below its spread |
+| 2026-11-29 | rule 10: a `<select>` takes `.field`, never `.btn` (a role picker dressed as a button has no visible edge) | 94.7 (92.9 to 96.4) | 98.2 (96.4 to 100) | reverted: no rise; the select still appeared in 1 of 4 members pages, as at baseline |
+
+Next: none of the agents ran the gate, which catches that select; one said it needs the network. Put the gate's
+offline command in rule 21 itself, and measure whether agents run it.

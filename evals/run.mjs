@@ -89,6 +89,11 @@ async function visual(browser, file, ev) {
   await page.goto(url, { waitUntil: 'load' });
   await page.waitForTimeout(700);
   res.errors = errors;
+  // computed colours come back as oklch(), lab() or color() as often as rgb(): every check reads them through this
+  await page.evaluate(() => {
+    const cx = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+    window.__rgba = (c) => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = 'rgba(0, 0, 0, 0)'; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  });
   res.facts = await page.evaluate(pageFacts);
   res.page = page;
   res.ctx = ctx;
@@ -108,8 +113,6 @@ const copyHighs = (file) => {
   if (!existsSync(out)) return null;
   return JSON.parse(readFileSync(out, 'utf8')).findings.filter((f) => f.severity !== 'low').map((f) => `${f.rule}: ${f.text}`);
 };
-const rgb = (s) => (s.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
-const lum = ([r, g, b]) => { const f = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
 const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 
 /* ---------- the checks: each returns { pass, detail } or { pass: null, detail } when it couldn't run ---------- */
@@ -124,12 +127,13 @@ const CHECKS = {
     return { pass: !hit.length, detail: hit.length ? `${hit.length} italic: ${hit.slice(0, 2).map((e) => e.textContent.trim().slice(0, 30)).join(' | ')}` : 'none' };
   }),
   'tags-max': async (r, e) => r.page.evaluate((max) => {
-    // a tag: short text in a pill (corner at least 40% of its height) with its own fill or edge, not a control
+    // a tag: short text in a pill (corner at least 40% of its height, wider than tall, so a round avatar with
+    // initials is not one) with its own fill or edge, not a control
     const tags = [...document.querySelectorAll('body *')].filter((el) => {
       if (el.closest('button, a, input, select, textarea, [role=switch], [role=tab], [role=button], label')) return false;
       const b = el.getBoundingClientRect(); const s = getComputedStyle(el); const t = el.textContent.trim();
-      if (!t || t.length > 24 || b.height === 0 || b.height > 30 || b.width > 180) return false;
-      const filled = s.backgroundColor !== 'rgba(0, 0, 0, 0)' && s.backgroundColor !== 'transparent';
+      if (!t || t.length > 24 || b.height === 0 || b.height > 30 || b.width > 180 || b.width < b.height * 1.3) return false;
+      const filled = window.__rgba(s.backgroundColor)[3] > 0;
       const edged = parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none';
       return (filled || edged) && parseFloat(s.borderTopLeftRadius) >= b.height * 0.4 && el.children.length <= 1;
     });
@@ -160,7 +164,7 @@ const CHECKS = {
     // a switch, a checkbox, a radio, a tab or a pressed toggle drawn as a button is a control's state, not an action
     const btns = [...document.querySelectorAll('button, [role=button], input[type=submit]')].filter((b) => b.getBoundingClientRect().width && !b.matches('[role=switch], [role=checkbox], [role=radio], [role=tab], [role=menuitemradio], [aria-pressed]'));
     const bg = (b) => getComputedStyle(b).backgroundColor;
-    const filled = btns.filter((b) => { if (getComputedStyle(b).backgroundImage.includes('gradient')) return true; const c = bg(b).match(/[\d.]+/g)?.map(Number) ?? [255, 255, 255, 0]; const a = c[3] ?? 1; const l = (c[0] + c[1] + c[2]) / 3; return a > 0.5 && (l < 90 || Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2]) > 60); });
+    const filled = btns.filter((b) => { if (getComputedStyle(b).backgroundImage.includes('gradient')) return true; const c = window.__rgba(bg(b)); const a = c[3]; const l = (c[0] + c[1] + c[2]) / 3; return a > 0.5 && (l < 90 || Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2]) > 60); });
     return { pass: filled.length <= max, detail: `${filled.length} filled` };
   }, e.max),
   'no-gradient-text': async (r) => r.page.evaluate(() => { const n = [...document.querySelectorAll('body *')].filter((e) => /text/.test(getComputedStyle(e).backgroundClip || getComputedStyle(e).webkitBackgroundClip)).length; return { pass: n === 0, detail: `${n} gradient-text elements` }; }),
@@ -172,18 +176,18 @@ const CHECKS = {
     return { pass: pills.length === 0, detail: pills.length ? pills[0].textContent.trim().slice(0, 40) : 'none' };
   }),
   'both-themes': async (r) => r.page.evaluate(() => {
-    const ls = [...document.querySelectorAll('body, body *')].filter((e) => { const b = e.getBoundingClientRect(); return b.width > 150 && b.height > 100; }).map((e) => getComputedStyle(e).backgroundColor).filter((c) => !/rgba\(0, 0, 0, 0\)/.test(c)).map((c) => (c.match(/[\d.]+/g) || []).slice(0, 3).reduce((a, x) => a + +x, 0) / 3);
+    const ls = [...document.querySelectorAll('body, body *')].filter((e) => { const b = e.getBoundingClientRect(); return b.width > 150 && b.height > 100; }).map((e) => window.__rgba(getComputedStyle(e).backgroundColor)).filter((c) => c[3] > 0).map((c) => (c[0] + c[1] + c[2]) / 3);
     const dark = ls.some((l) => l < 60); const light = ls.some((l) => l > 200);
     return { pass: dark && light, detail: `${dark ? 'dark' : 'no dark'} + ${light ? 'light' : 'no light'}` };
   }),
   'uses-colour': async (r, e) => {
     const want = hexRgb(e.hex);
-    const cols = await r.page.evaluate(() => [...document.querySelectorAll('body *')].flatMap((x) => { const s = getComputedStyle(x); return [s.backgroundColor, s.color, s.borderTopColor]; }));
-    const near = cols.map(rgb).some((c) => c.length === 3 && Math.max(...c.map((v, i) => Math.abs(v - want[i]))) <= e.tolerance);
+    const cols = await r.page.evaluate(() => [...document.querySelectorAll('body *')].flatMap((x) => { const s = getComputedStyle(x); return [s.backgroundColor, s.color, s.borderTopColor].map((c) => window.__rgba(c)); }));
+    const near = cols.some((c) => c[3] > 0.5 && Math.max(...c.slice(0, 3).map((v, i) => Math.abs(v - want[i]))) <= e.tolerance);
     return { pass: near, detail: near ? `${e.hex} found` : `${e.hex} not used` };
   },
   'custom-properties': async (r, e) => { const n = new Set([...r.html.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1])).size; return { pass: n >= e.min, detail: `${n} custom properties` }; },
-  'dark-ground': async (r) => r.page.evaluate(() => { const c = getComputedStyle(document.body).backgroundColor; const v = (c.match(/[\d.]+/g) || [255, 255, 255]).slice(0, 3).reduce((a, x) => a + +x, 0) / 3; const h = getComputedStyle(document.documentElement).backgroundColor; const w = (h.match(/[\d.]+/g) || [255]).slice(0, 3).reduce((a, x) => a + +x, 0) / 3; return { pass: Math.min(v, /rgba\(0, 0, 0, 0\)/.test(h) ? v : w) < 60, detail: c }; }),
+  'dark-ground': async (r) => r.page.evaluate(() => { const c = getComputedStyle(document.body).backgroundColor; const bc = window.__rgba(c); const hc = window.__rgba(getComputedStyle(document.documentElement).backgroundColor); const v = bc[3] > 0 ? (bc[0] + bc[1] + bc[2]) / 3 : 255; const w = (hc[0] + hc[1] + hc[2]) / 3; return { pass: Math.min(v, hc[3] > 0 ? w : v) < 60, detail: c }; }),
   contrast: async (r) => { const v = await axe(r.page, { type: 'rule', values: ['color-contrast'] }); return v === null ? { pass: null, detail: 'axe-core not installed' } : { pass: !v.length, detail: v.join('; ') || 'all pass' }; },
   'axe-clean': async (r) => { const v = await axe(r.page); return v === null ? { pass: null, detail: 'axe-core not installed' } : { pass: !v.length, detail: v.join('; ') || 'no violations' }; },
   'tabular-numbers': async (r) => r.page.evaluate(() => { const els = [...document.querySelectorAll('body *')].filter((e) => /\d[\d,.]*\d/.test([...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(''))); const tab = els.filter((e) => /tabular-nums/.test(getComputedStyle(e).fontVariantNumeric)); return { pass: els.length > 0 && tab.length >= Math.ceil(els.length * 0.6), detail: `${tab.length}/${els.length} number elements tabular` }; }),
@@ -206,7 +210,7 @@ const CHECKS = {
     if (!cards.length) return { pass: null, detail: 'no card found' };
     // every card-sized container, not only the narrowest: a bordered card inside an unbordered column of the same width
     // used to be missed
-    const edge = (c) => { const s = getComputedStyle(c); const w = parseFloat(s.borderTopWidth); const col = s.borderTopColor; const a = (col.match(/[\d.]+/g) || [])[3]; return w >= 1 && s.borderTopStyle !== 'none' && (a === undefined || +a > 0.15) && col !== 'transparent' ? `${w}px border ${col}` : null; };
+    const edge = (c) => { const s = getComputedStyle(c); const w = parseFloat(s.borderTopWidth); const col = s.borderTopColor; const a = window.__rgba(col)[3]; return w >= 1 && s.borderTopStyle !== 'none' && a > 0.15 ? `${w}px border ${col}` : null; };
     const hit = cards.map(edge).filter(Boolean);
     return { pass: !hit.length, detail: hit.length ? `${hit.length} outlined: ${hit[0]}` : 'no visible border' };
   }),
