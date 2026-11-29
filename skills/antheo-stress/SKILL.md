@@ -8,7 +8,8 @@ description: Breaks a component or screen on purpose before anyone else does. It
 A component that has only been seen with its happy-path sample has not been tested. This skill builds a harness that
 shows every state at once, feeds it content shaped like the product at its worst, and writes one line for each case:
 held, or what broke. Fixing what broke belongs to the skill that owns it: overflow and wrapping to **antheo-layout**,
-words to **antheo-writing**, names and focus to **antheo-access**. The ship decision belongs to **antheo-review**.
+words to **antheo-writing**, names and focus to **antheo-access**. The ship decision belongs to **antheo-review**. Testing whether agents follow the design system across 16 to 25
+open-ended variations belongs to **antheo-system** (`references/eval.md`); this skill breaks one component.
 
 **A quick pass on one screen needs less.** Before building a full harness, check three things: a long name with no
 break (the harness's 52-character one), the empty state, and a 390px phone width. Build the full `?state=all` harness below for shared components,

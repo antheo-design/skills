@@ -1,6 +1,6 @@
 ---
 name: antheo-system
-description: Works with an app that already exists. It extracts the design system the app really uses, maps every hard-coded value to a token by role, migrates screen by screen without visible change, documents components from their code, and keeps a record of the person's taste so the next agent starts where the last one stopped. Use for "make our UI consistent", "we hardcode colours everywhere", "extract tokens", "do we actually use our tokens?" (a report that changes nothing), "migrate to the new components", "document this component", "remember that I prefer…", or before building into an existing codebase.
+description: Works with an app that already exists. It extracts the design system the app really uses, maps every hard-coded value to a token by role, migrates screen by screen without visible change, documents components from their code, and keeps a record of the person's taste so the next agent starts where the last one stopped. Use for "make our UI consistent", "we hardcode colours everywhere", "extract tokens", "do we actually use our tokens?" (a report that changes nothing), "migrate to the new components", "document this component", "remember that I prefer…", "do agents follow our design system?", "eval our design system", or before building into an existing codebase.
 ---
 
 # Antheo System
@@ -163,6 +163,13 @@ Scope: whole app        Source: correction on the settings page
 5. The third rule touching the same value changes the token instead, noted in `design/system.md`.
 6. Say which rules you applied in your output.
 
+## Eval the system
+
+Test whether agents follow it on vague prompts, not wait for drift (`references/eval.md`): lock one vague prompt
+for 16 variations of one family, run it in a fresh agent into a throwaway gallery, keep only failures in 3 or more
+cells, fix each in the system (lint or ratchet, `taste.md`, `system.md`, a component prop or token), never in the
+gallery; re-run the same prompt in a new fresh agent and compare; tear the gallery down in one step.
+
 ## What agents get wrong in an existing app
 
 Check each in `references/habits.md` before calling it done: raw palette classes and arbitrary values · invented
@@ -187,6 +194,7 @@ every change has an owner, and adoption is measured by the screens moved, not th
 - [ ] The ratchet runs in CI, and it and every added check has been seen failing once
 - [ ] One screen or component per commit from a logged checkpoint; nothing from the never-list run
 - [ ] Every correction recorded as a scoped rule in the person's words
+- [ ] A system eval, when asked: recurring failures fixed in the system, the re-run at 0 or 1 cells each, the gallery gone
 - [ ] Checked against every habit in `references/habits.md`
 
 ## Files
@@ -203,3 +211,5 @@ every change has an owner, and adoption is measured by the screens moved, not th
 - `references/git.md`: open before the first commit, or when the tree is not as you left it: the never-list
 - uses antheo-review's `check-page.mjs`, `pixdiff.mjs` and `beside.mjs`, and antheo-access's `a11y-probe.mjs`
 - `references/habits.md`: what agents get wrong in an existing app, each with its fix
+- `references/eval.md`: open for a system eval: the locked prompt, the fresh-agent brief, the audit, where each
+  failure is fixed, the before and after table and the teardown
