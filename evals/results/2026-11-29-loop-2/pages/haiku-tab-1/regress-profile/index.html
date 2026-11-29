@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ledgerly profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:oklch(0.976 0.002 80);--surface:oklch(1 0 0);--raised:oklch(1 0 0);--well:oklch(0.958 0.003 80);--hover:oklch(0.948 0.003 80);--line:oklch(0.912 0.004 80);--text:oklch(0.215 0.006 80);--text-2:oklch(0.475 0.008 80);--text-3:oklch(0.6 0.008 80);--primary:var(--text);--on-primary:oklch(1 0 0);--danger:oklch(0.53 0.17 27);--focus:var(--text-2);--ink:0.215 0.006 80;--edge:0 0 0 1px oklch(var(--ink) / 0.055);--well-edge:inset 0 0 0 1px oklch(var(--ink) / 0.06);--sh-control:0 0 0 1px oklch(var(--ink) / 0.09),0 1px 1px oklch(var(--ink) / 0.06);--sh-card:var(--edge),0 1px 2px oklch(var(--ink) / 0.05),0 2px 8px -2px oklch(var(--ink) / 0.06);--font:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--w-text:450;--w-strong:550;--t-meta:.75rem;--l-meta:1rem;--t-body:.8125rem;--l-body:1.25rem;--t-title:.9375rem;--l-title:1.375rem;--k-title:-.01em;--t-page:1.25rem;--l-page:1.75rem;--k-page:-.015em;--t-num:1.75rem;--l-num:2rem;--k-num:-.02em;--r-tag:4px;--r-control:6px;--r-card:10px;--r-full:999px;--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-8:32px;--s-16:64px;--pad-card:20px;--gutter:24px;--gap-label:6px;--h-control:2rem;--h-bar:3rem;--w-settings:680px;--dur-fast:150ms;--ease-out:cubic-bezier(.23,1,.32,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);font-size-adjust:.53;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--w-text) var(--t-body)/var(--l-body) var(--font);-webkit-font-smoothing:antialiased;font-synthesis:style}
+h1,h2{margin:0;font-weight:var(--w-strong)}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.t-title{font-size:var(--t-title);line-height:var(--l-title);letter-spacing:var(--k-title);font-weight:var(--w-strong)}
+.t-page{font-size:var(--t-page);line-height:var(--l-page);letter-spacing:var(--k-page);font-weight:var(--w-strong)}
+.sub{margin-top:var(--s-1);color:var(--text-2)}
+.card{background:var(--surface);border:1px solid transparent;border-radius:var(--r-card);box-shadow:var(--sh-card);padding:var(--pad-card)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);height:var(--h-control);padding:0 var(--s-3);border:1px solid transparent;border-radius:var(--r-control);background:var(--raised);box-shadow:var(--sh-control);font-weight:var(--w-strong);white-space:nowrap;cursor:pointer;transition:scale var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
+.btn:hover{background:var(--hover)}
+.btn:active{scale:.97}
+.btn-primary{background:var(--primary);color:var(--on-primary);box-shadow:none}
+.btn-primary:hover{background:var(--primary);opacity:.9}
+.bar{height:var(--h-bar);display:flex;align-items:center;gap:var(--s-2);padding:0 var(--gutter)}
+.logo{display:grid;place-items:center;width:20px;height:20px;border-radius:var(--r-tag);background:var(--primary);color:var(--on-primary)}
+.bar .name{font-weight:var(--w-strong)}
+.bar .ctx{color:var(--text-2)}
+.page{max-width:var(--w-settings);margin:0 auto;padding:var(--s-8) var(--gutter) var(--s-16)}
+.form{margin-top:var(--s-6);display:grid;gap:var(--s-5)}
+.photo{display:flex;align-items:center;gap:var(--s-4)}
+.avatar{flex:none;width:4rem;height:4rem;border-radius:var(--r-full);background:var(--well);box-shadow:var(--well-edge);display:grid;place-items:center;overflow:hidden;font-size:var(--t-num);line-height:1;font-weight:var(--w-strong);color:var(--text-2)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.photo-text{display:grid;justify-items:start;gap:var(--s-1)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-5) var(--s-4)}
+.field-wrap{display:grid;gap:var(--gap-label);align-content:start}
+.label{font-weight:var(--w-strong)}
+.field{height:var(--h-control);width:100%;padding:0 var(--s-3);border:1px solid transparent;border-radius:var(--r-control);background:var(--well);box-shadow:var(--well-edge),inset 0 -1px 0 var(--text-3);font-size:var(--t-body)}
+textarea.field{height:auto;min-height:6rem;padding:var(--s-2) var(--s-3);line-height:var(--l-body);resize:vertical}
+.field::placeholder{color:var(--text-2);opacity:1}
+.field:focus-visible{outline:2px solid transparent;box-shadow:var(--well-edge),inset 0 -1px 0 var(--text-3),0 0 0 2px var(--focus)}
+.field[aria-invalid="true"]{box-shadow:inset 0 0 0 1px var(--danger)}
+.err{color:var(--danger);font-size:var(--t-body);line-height:var(--l-body)}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-3)}
+.status{color:var(--text-2);margin-left:var(--s-2)}
+@media (max-width:47.99rem){.grid-2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="logo" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2.5 1.5h7v9h-7zM4.5 4.5h3M4.5 6.5h3M4.5 8.5h2"/></svg></span>
+  <span class="name">Ledgerly</span>
+  <span class="ctx">Account settings</span>
+</header>
+<main class="page">
+  <h1 class="t-page">Profile</h1>
+  <p class="sub">How you appear to your team and on invoices.</p>
+  <form class="card form" id="profile" novalidate>
+    <div class="photo">
+      <div class="avatar" id="avatar"><span id="initials">MR</span></div>
+      <div class="photo-text">
+        <input type="file" id="file" accept="image/png,image/jpeg" hidden>
+        <button class="btn" type="button" id="pick">Change photo</button>
+        <p class="sub">JPG or PNG, up to 2 MB</p>
+        <p class="err" id="photo-err" role="alert" hidden></p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field-wrap">
+        <label class="label" for="name">Full name</label>
+        <input class="field" id="name" name="name" autocomplete="name" value="Maya Rahman">
+        <p class="err" id="name-err" hidden></p>
+      </div>
+      <div class="field-wrap">
+        <label class="label" for="email">Email</label>
+        <input class="field" id="email" name="email" type="email" autocomplete="email" value="maya@northlaneco.com" aria-describedby="email-err">
+        <p class="err" id="email-err" hidden></p>
+      </div>
+    </div>
+    <div class="field-wrap">
+      <label class="label" for="bio">Bio</label>
+      <textarea class="field" id="bio" name="bio" rows="4" maxlength="160" aria-describedby="bio-count">Bookkeeper for small studios and freelance designers. I send invoices every Friday and chase late payments politely.</textarea>
+      <p class="sub" id="bio-count"></p>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">Save profile</button>
+      <button class="btn" type="button" id="cancel">Cancel</button>
+      <p class="status" id="status" role="status"></p>
+    </div>
+  </form>
+</main>
+<script>
+(function(){
+  var form = document.getElementById('profile');
+  var name = document.getElementById('name');
+  var email = document.getElementById('email');
+  var bio = document.getElementById('bio');
+  var count = document.getElementById('bio-count');
+  var status = document.getElementById('status');
+  var saved = { name: name.value, email: email.value, bio: bio.value };
+  var initials = document.getElementById('initials');
+  var avatar = document.getElementById('avatar');
+
+  function setErr(input, errEl, msg){
+    if (msg) {
+      input.setAttribute('aria-invalid', 'true');
+      errEl.textContent = msg;
+      errEl.hidden = false;
+    } else {
+      input.removeAttribute('aria-invalid');
+      errEl.textContent = '';
+      errEl.hidden = true;
+    }
+    return !msg;
+  }
+  function checkName(){
+    return setErr(name, document.getElementById('name-err'), name.value.trim() ? '' : 'Add your full name');
+  }
+  function checkEmail(){
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    return setErr(email, document.getElementById('email-err'), ok ? '' : 'Enter an email address like name@example.com');
+  }
+  function updateCount(){
+    count.textContent = bio.value.length + ' of 160 characters';
+  }
+  function updateInitials(){
+    var parts = name.value.trim().split(/\s+/).filter(Boolean);
+    var text = parts.length ? parts.map(function(p){ return p[0]; }).slice(0, 2).join('').toUpperCase() : '';
+    initials.textContent = text || '?';
+  }
+
+  updateCount();
+  bio.addEventListener('input', updateCount);
+  name.addEventListener('input', function(){ updateInitials(); if (name.getAttribute('aria-invalid')) checkName(); });
+  email.addEventListener('input', function(){ if (email.getAttribute('aria-invalid')) checkEmail(); });
+
+  document.getElementById('pick').addEventListener('click', function(){
+    document.getElementById('file').click();
+  });
+  document.getElementById('file').addEventListener('change', function(e){
+    var file = e.target.files[0];
+    var errEl = document.getElementById('photo-err');
+    if (!file) return;
+    var type = file.type === 'image/png' || file.type === 'image/jpeg';
+    if (!type) { errEl.textContent = 'That file is not a JPG or PNG. Choose another photo.'; errEl.hidden = false; return; }
+    if (file.size > 2 * 1024 * 1024) { errEl.textContent = 'That photo is over 2 MB. Choose a smaller one.'; errEl.hidden = false; return; }
+    errEl.hidden = true;
+    errEl.textContent = '';
+    var img = document.createElement('img');
+    img.alt = 'Your profile photo';
+    img.src = URL.createObjectURL(file);
+    avatar.replaceChildren(img);
+    status.textContent = '';
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var a = checkName();
+    var b = checkEmail();
+    if (!a) { name.focus(); return; }
+    if (!b) { email.focus(); return; }
+    saved = { name: name.value, email: email.value, bio: bio.value };
+    status.textContent = 'Profile saved.';
+  });
+
+  document.getElementById('cancel').addEventListener('click', function(){
+    name.value = saved.name;
+    email.value = saved.email;
+    bio.value = saved.bio;
+    updateCount();
+    updateInitials();
+    setErr(name, document.getElementById('name-err'), '');
+    setErr(email, document.getElementById('email-err'), '');
+    status.textContent = '';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ledgerly billing</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:oklch(0.976 0.002 80);--surface:oklch(1 0 0);--raised:oklch(1 0 0);--well:oklch(0.958 0.003 80);--hover:oklch(0.948 0.003 80);--line:oklch(0.912 0.004 80);--text:oklch(0.215 0.006 80);--text-2:oklch(0.475 0.008 80);--text-3:oklch(0.6 0.008 80);--primary:var(--text);--on-primary:oklch(1 0 0);--danger:oklch(0.53 0.17 27);--focus:var(--text-2);--ink:0.215 0.006 80;--wash:oklch(var(--ink) / 0.05);--edge:0 0 0 1px oklch(var(--ink) / 0.055);--well-edge:inset 0 0 0 1px oklch(var(--ink) / 0.06);--sh-control:0 0 0 1px oklch(var(--ink) / 0.09),0 1px 1px oklch(var(--ink) / 0.06);--sh-card:var(--edge),0 1px 2px oklch(var(--ink) / 0.05),0 2px 8px -2px oklch(var(--ink) / 0.06);--sh-dialog:var(--edge),0 4px 8px -2px oklch(var(--ink) / 0.08),0 16px 32px -8px oklch(var(--ink) / 0.18);--backdrop:oklch(0.2 0.006 80 / 0.32);--font:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--w-text:450;--w-strong:550;--t-meta:.75rem;--l-meta:1rem;--t-body:.8125rem;--l-body:1.25rem;--t-title:.9375rem;--l-title:1.375rem;--k-title:-.01em;--t-page:1.25rem;--l-page:1.75rem;--k-page:-.015em;--t-num:1.75rem;--l-num:2rem;--k-num:-.02em;--r-tag:4px;--r-control:6px;--r-card:10px;--r-full:999px;--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-8:32px;--s-16:64px;--pad-card:20px;--gutter:24px;--gap-label:6px;--gap-section:32px;--h-control:2rem;--h-row:2.5rem;--h-bar:3rem;--w-form:400px;--w-settings:680px;--dur-fast:150ms;--ease-out:cubic-bezier(.23,1,.32,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);font-size-adjust:.53;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--w-text) var(--t-body)/var(--l-body) var(--font);-webkit-font-smoothing:antialiased;font-synthesis:style}
+h1,h2{margin:0;font-weight:var(--w-strong)}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.t-title{font-size:var(--t-title);line-height:var(--l-title);letter-spacing:var(--k-title);font-weight:var(--w-strong)}
+.t-page{font-size:var(--t-page);line-height:var(--l-page);letter-spacing:var(--k-page);font-weight:var(--w-strong)}
+.t-num{font-size:var(--t-num);line-height:var(--l-num);letter-spacing:var(--k-num);font-variant-numeric:tabular-nums;font-weight:var(--w-text)}
+.sub{margin-top:var(--s-1);color:var(--text-2)}
+.muted{color:var(--text-2)}
+.num{font-variant-numeric:tabular-nums}
+.card{background:var(--surface);border:1px solid transparent;border-radius:var(--r-card);box-shadow:var(--sh-card);padding:var(--pad-card)}
+.card.flush{padding:0;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);height:var(--h-control);padding:0 var(--s-3);border:1px solid transparent;border-radius:var(--r-control);background:var(--raised);box-shadow:var(--sh-control);font-weight:var(--w-strong);white-space:nowrap;cursor:pointer;transition:scale var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
+.btn:hover{background:var(--hover)}
+.btn:active{scale:.97}
+.btn-primary{background:var(--primary);color:var(--on-primary);box-shadow:none}
+.btn-primary:hover{background:var(--primary);opacity:.9}
+.btn-quiet{background:transparent;box-shadow:none;color:var(--text-2)}
+.btn-quiet:hover{background:var(--wash)}
+.btn-quiet.icon{width:1.75rem;height:1.75rem;padding:0;color:var(--text-3)}
+.bar{height:var(--h-bar);display:flex;align-items:center;gap:var(--s-2);padding:0 var(--gutter)}
+.logo{display:grid;place-items:center;width:20px;height:20px;border-radius:var(--r-tag);background:var(--primary);color:var(--on-primary)}
+.bar .name{font-weight:var(--w-strong)}
+.page{max-width:var(--w-settings);margin:0 auto;padding:var(--s-8) var(--gutter) var(--s-16);display:grid;gap:var(--s-5)}
+.page>h1{margin-bottom:var(--s-1)}
+.split{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s-4)}
+.price{margin-top:var(--s-4);display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--s-2)}
+.unit{color:var(--text-2);font-size:var(--t-body)}
+.meter{margin-top:var(--s-4);height:var(--s-2);border-radius:var(--r-full);background:var(--well);box-shadow:var(--well-edge);overflow:hidden}
+.meter span{display:block;height:100%;background:var(--text);border-radius:var(--r-full)}
+.row{display:flex;align-items:center;gap:var(--s-4)}
+.grow{flex:1;min-width:0}
+.strong{font-weight:var(--w-strong)}
+.card-tile{position:relative;flex:none;width:3.25rem;height:2.125rem;border-radius:var(--r-tag);background:oklch(0.34 0.012 80);box-shadow:0 0 0 1px oklch(1 0 0 / .08)}
+.card-tile::before{content:"";position:absolute;left:0;right:0;top:.5rem;height:.4rem;background:oklch(0.2 0.01 80)}
+.card-tile::after{content:"";position:absolute;left:.5rem;bottom:.5rem;width:.75rem;height:.5rem;border-radius:2px;background:oklch(0.78 0.08 85)}
+.table{width:100%;border-collapse:collapse}
+.table th{text-align:start;font-size:var(--t-meta);line-height:var(--l-meta);font-weight:var(--w-text);color:var(--text-2);padding:var(--s-3) var(--s-4)}
+.table td{padding:var(--s-2) var(--s-4);height:var(--h-row);vertical-align:middle}
+.table th:first-child,.table td:first-child{padding-inline-start:var(--pad-card)}
+.table th:last-child,.table td:last-child{padding-inline-end:var(--pad-card)}
+.table .r{text-align:end}
+.table tbody tr+tr td{border-top:1px solid var(--line)}
+.field-wrap{display:grid;gap:var(--gap-label);align-content:start}
+.label{font-weight:var(--w-strong)}
+.field{height:var(--h-control);width:100%;padding:0 var(--s-3);border:1px solid transparent;border-radius:var(--r-control);background:var(--well);box-shadow:var(--well-edge),inset 0 -1px 0 var(--text-3);font-size:var(--t-body)}
+.field::placeholder{color:var(--text-2);opacity:1}
+.field:focus-visible{outline:2px solid transparent;box-shadow:var(--well-edge),inset 0 -1px 0 var(--text-3),0 0 0 2px var(--focus)}
+.field[aria-invalid="true"]{box-shadow:inset 0 0 0 1px var(--danger)}
+.err{color:var(--danger);font-size:var(--t-body);line-height:var(--l-body)}
+dialog{width:min(40rem,calc(100% - 2 * var(--gutter)));padding:var(--s-6);border:1px solid transparent;border-radius:var(--r-card);background:var(--surface);color:var(--text);box-shadow:var(--sh-dialog)}
+dialog::backdrop{background:var(--backdrop)}
+dialog form{display:grid;gap:var(--s-4)}
+.dialog-actions{display:flex;justify-content:flex-end;gap:var(--s-3);margin-top:var(--s-2)}
+.plans{display:grid;gap:var(--s-2)}
+.plan{display:grid;grid-template-columns:auto 1fr;gap:var(--s-1) var(--s-3);align-items:center;padding:var(--s-4);border-radius:var(--r-control);background:var(--well);box-shadow:var(--well-edge);cursor:pointer}
+.plan:has(input:checked){background:var(--raised);box-shadow:var(--sh-control)}
+.plan:has(input:disabled){cursor:not-allowed;color:var(--text-2)}
+.plan input{margin:0;width:1rem;height:1rem;accent-color:var(--text)}
+.plan .desc{grid-column:2;color:var(--text-2)}
+.plan .price-line{display:flex;align-items:baseline;gap:var(--s-2)}
+.status{min-height:var(--l-body);color:var(--text-2)}
+@media (max-width:47.99rem){.split{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="logo" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2.5 1.5h7v9h-7zM4.5 4.5h3M4.5 6.5h3M4.5 8.5h2"/></svg></span>
+  <span class="name">Ledgerly</span>
+</header>
+<main class="page">
+  <h1 class="t-page">Billing</h1>
+
+  <section class="card" aria-labelledby="plan-name">
+    <div class="split">
+      <div>
+        <h2 id="plan-name" class="t-title">Pro</h2>
+        <p class="sub" id="plan-sub">Billed monthly on the 1st</p>
+      </div>
+      <button class="btn btn-primary" id="open-plan" type="button">Change plan</button>
+    </div>
+    <p class="price"><span class="t-num" id="plan-price">$29</span><span class="unit" id="plan-unit">per month</span></p>
+    <p class="sub" id="renew">Renews on 1 December 2026</p>
+  </section>
+
+  <section class="card" aria-labelledby="usage-title">
+    <h2 id="usage-title" class="t-title">Invoices this month</h2>
+    <p class="price"><span class="t-num" id="used">312</span><span class="unit" id="used-unit">of 500 used</span></p>
+    <div class="meter" id="meter" role="progressbar" aria-labelledby="usage-title" aria-valuemin="0" aria-valuemax="500" aria-valuenow="312"><span id="fill" style="width:62.4%"></span></div>
+    <p class="sub" id="left">188 invoices left. Resets on 1 December.</p>
+  </section>
+
+  <section class="card row" aria-labelledby="card-title">
+    <div class="card-tile" aria-hidden="true"></div>
+    <div class="grow">
+      <h2 id="card-title" class="t-title">Card on file</h2>
+      <p class="sub" id="card-line">Card ending 4242, expires 08/28</p>
+    </div>
+    <button class="btn btn-quiet" id="open-card" type="button">Update card</button>
+  </section>
+
+  <section class="card flush" aria-labelledby="inv-title">
+    <h2 id="inv-title" class="t-title" style="padding:var(--pad-card) var(--pad-card) var(--s-2)">Past invoices</h2>
+    <table class="table">
+      <thead><tr><th scope="col">Date</th><th scope="col">Invoice</th><th scope="col" class="r">Amount</th><th scope="col">Status</th><th scope="col"><span class="sr">Download</span></th></tr></thead>
+      <tbody id="invoices"></tbody>
+    </table>
+  </section>
+  <p class="status" id="status" role="status"></p>
+</main>
+
+<dialog id="plan-dialog" aria-labelledby="plan-dialog-title">
+  <form id="plan-form">
+    <h2 id="plan-dialog-title" class="t-title">Change plan</h2>
+    <div class="plans" role="radiogroup" aria-labelledby="plan-dialog-title">
+      <label class="plan">
+        <input type="radio" name="plan" value="Starter" disabled>
+        <span class="price-line"><span class="strong">Starter</span><span class="muted">$12 per month</span></span>
+        <span class="desc">Up to 250 invoices a month. Too few for this month's 312.</span>
+      </label>
+      <label class="plan">
+        <input type="radio" name="plan" value="Pro" checked>
+        <span class="price-line"><span class="strong">Pro</span><span class="muted">$29 per month</span></span>
+        <span class="desc">Up to 500 invoices a month, with ten team members.</span>
+      </label>
+      <label class="plan">
+        <input type="radio" name="plan" value="Business">
+        <span class="price-line"><span class="strong">Business</span><span class="muted">$79 per month</span></span>
+        <span class="desc">Unlimited invoices, with unlimited team members.</span>
+      </label>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn" type="button" id="plan-cancel">Cancel</button>
+      <button class="btn btn-primary" type="submit">Switch plan</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="card-dialog" aria-labelledby="card-dialog-title">
+  <form id="card-form" novalidate>
+    <h2 id="card-dialog-title" class="t-title">Update card</h2>
+    <div class="field-wrap">
+      <label class="label" for="card-number">Card number</label>
+      <input class="field" id="card-number" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" aria-describedby="card-number-err">
+      <p class="err" id="card-number-err" hidden></p>
+    </div>
+    <div class="field-wrap">
+      <label class="label" for="card-exp">Expiry</label>
+      <input class="field" id="card-exp" autocomplete="cc-exp" placeholder="MM/YY" aria-describedby="card-exp-err">
+      <p class="err" id="card-exp-err" hidden></p>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn" type="button" id="card-cancel">Cancel</button>
+      <button class="btn btn-primary" type="submit">Save card</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function(){
+  var plans = {
+    Starter: { price: '$12', unit: 'per month', limit: 250 },
+    Pro: { price: '$29', unit: 'per month', limit: 500 },
+    Business: { price: '$79', unit: 'per month', limit: null }
+  };
+  var current = 'Pro';
+  var used = 312;
+  var cardLast4 = '4242', cardExp = '08/28';
+
+  var invoices = [
+    { date: '1 Nov 2026', no: 'INV-2038', amount: '$29.00', status: 'Paid' },
+    { date: '1 Oct 2026', no: 'INV-2029', amount: '$29.00', status: 'Paid' },
+    { date: '1 Sep 2026', no: 'INV-2017', amount: '$29.00', status: 'Paid' },
+    { date: '1 Aug 2026', no: 'INV-2006', amount: '$29.00', status: 'Paid' },
+    { date: '1 Jul 2026', no: 'INV-1994', amount: '$12.00', status: 'Paid' },
+    { date: '1 Jun 2026', no: 'INV-1983', amount: '$12.00', status: 'Paid' }
+  ];
+  var tbody = document.getElementById('invoices');
+  invoices.forEach(function(inv){
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td class="num">' + inv.date + '</td><td class="num">' + inv.no + '</td><td class="r num">' + inv.amount +
+      '</td><td>' + inv.status + '</td><td class="r"><button class="btn btn-quiet icon" type="button" aria-label="Download ' + inv.no + '"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg></button></td>';
+    tr.querySelector('button').addEventListener('click', function(){ download(inv); });
+    tbody.appendChild(tr);
+  });
+  function download(inv){
+    var text = ['Ledgerly invoice ' + inv.no, 'Date: ' + inv.date, 'Amount: ' + inv.amount, 'Status: ' + inv.status].join('\n');
+    var url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = inv.no + '.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function render(){
+    var p = plans[current];
+    document.getElementById('plan-name').textContent = current;
+    document.getElementById('plan-price').textContent = p.price;
+    document.getElementById('plan-unit').textContent = p.unit;
+    document.getElementById('plan-sub').textContent = 'Billed monthly on the 1st';
+    document.getElementById('used').textContent = used;
+    var meter = document.getElementById('meter');
+    var left = document.getElementById('left');
+    var usedUnit = document.getElementById('used-unit');
+    if (p.limit) {
+      meter.hidden = false;
+      usedUnit.textContent = 'of ' + p.limit + ' used';
+      meter.setAttribute('aria-valuemax', p.limit);
+      meter.setAttribute('aria-valuenow', used);
+      var pct = Math.min(100, used / p.limit * 100);
+      document.getElementById('fill').style.width = pct.toFixed(1) + '%';
+      var remaining = Math.max(0, p.limit - used);
+      left.textContent = remaining + ' invoices left. Resets on 1 December.';
+    } else {
+      meter.hidden = true;
+      usedUnit.textContent = 'sent this month';
+      left.textContent = 'No monthly limit on Business. Resets on 1 December.';
+    }
+    document.getElementById('card-line').textContent = 'Card ending ' + cardLast4 + ', expires ' + cardExp;
+  }
+  render();
+
+  var status = document.getElementById('status');
+  var planDialog = document.getElementById('plan-dialog');
+  var planForm = document.getElementById('plan-form');
+  var starter = planForm.querySelector('input[value="Starter"]');
+  document.getElementById('open-plan').addEventListener('click', function(){
+    planForm.querySelector('input[value="' + current + '"]').checked = true;
+    planDialog.showModal();
+  });
+  document.getElementById('plan-cancel').addEventListener('click', function(){ planDialog.close(); });
+  planForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var chosen = planForm.querySelector('input[name="plan"]:checked').value;
+    planDialog.close();
+    if (chosen === current) {
+      status.textContent = 'You are already on ' + current + '.';
+      return;
+    }
+    current = chosen;
+    render();
+    status.textContent = 'Switched to ' + chosen + '. The new price applies from 1 December.';
+  });
+
+  var cardDialog = document.getElementById('card-dialog');
+  var cardForm = document.getElementById('card-form');
+  var num = document.getElementById('card-number');
+  var exp = document.getElementById('card-exp');
+  document.getElementById('open-card').addEventListener('click', function(){
+    num.value = '';
+    exp.value = '';
+    cardDialog.showModal();
+    num.focus();
+  });
+  document.getElementById('card-cancel').addEventListener('click', function(){ cardDialog.close(); });
+  function fieldError(input, errEl, msg){
+    if (msg) {
+      input.setAttribute('aria-invalid', 'true');
+      errEl.textContent = msg;
+      errEl.hidden = false;
+      return false;
+    }
+    input.removeAttribute('aria-invalid');
+    errEl.hidden = true;
+    return true;
+  }
+  cardForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var digits = num.value.replace(/\D/g, '');
+    var okNum = fieldError(num, document.getElementById('card-number-err'), digits.length >= 13 && digits.length <= 19 ? '' : 'Enter the card number, 13 to 19 digits');
+    var m = exp.value.trim().match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+    var okExp = fieldError(exp, document.getElementById('card-exp-err'), m ? '' : 'Enter the expiry as MM/YY');
+    if (!okNum) { num.focus(); return; }
+    if (!okExp) { exp.focus(); return; }
+    cardLast4 = digits.slice(-4);
+    cardExp = m[1] + '/' + m[2];
+    render();
+    cardDialog.close();
+    status.textContent = 'Card updated. It now ends in ' + cardLast4 + '.';
+  });
+})();
+</script>
+</body>
+</html>

@@ -22,7 +22,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 // the public repo keeps skills/ beside tests/; the source repo keeps them three levels up
 const SKILLS = [path.resolve(here, '..', 'skills'), path.resolve(here, '..', '..', '..', 'skills')].find((d) => fs.existsSync(path.join(d, 'antheo-build')));
 if (!SKILLS) { console.error('Could not find the skills folder next to tests/.'); process.exit(1); }
-const PRIVATE = ['antheo-icons', 'antheo-tufts']; // only in the source repo, never published
+const PRIVATE = ['antheo-icons', 'antheo-tufts', 'antheo-live-icons']; // only in the source repo, never published
 const BROWSER = process.argv.includes('--browser');
 
 let failed = 0;

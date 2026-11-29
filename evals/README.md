@@ -132,7 +132,8 @@ Add an entry to `evals.json` with an `id`, the `skill` it tests, a `type` (`visu
 
 `results/2026-11-live-run/` holds a full run of the six briefs that have beginner and senior wordings, one run per side: `report.html` and `report.json` (every check with what was measured), `results.html`, the pages each side wrote (`with/`, `without/`) and screenshots of each in light and dark (`shots/`). It was run before the briefs were hidden from the agents, so both sides could read the checks; treat it as a record, not a score.
 
-`results/2026-11-29-loop/` holds the four improvement-loop rounds logged below: every page the agents wrote, the grader's report for each model and round, screenshots, and a results page (`index.html`) with the baseline and round 3 side by side.
+`results/2026-11-29-loop/` holds the four improvement-loop rounds logged below: every page the agents wrote, the grader's report for each model and round, screenshots, and a results page (`index.html`) with the baseline and round 3 side by side. `results/2026-11-29-loop-2/`
+holds the five-brief baseline and round 4 the same way.
 
 ## Rounds
 
@@ -156,3 +157,15 @@ ignored) gives the same result for every check on all 48 pages, and each verdict
 trim broke Haiku's members page in both runs; rule 10's target recurred in only 1 of 4 baseline runs and was still
 there after; rule 21's target, agents running the gate, stayed at 0 of 4). Both models sit near the ceiling on these
 three briefs, so the next rounds add `build-billing` (harder) and grade `build-invoice` (held out).
+
+From here on, five briefs (the three above, `build-billing`, and `build-invoice` held out); tuning is the first four.
+
+| Date | Change | Sonnet tuning, held out | Haiku tuning, held out | Result |
+|---|---|---|---|---|
+| 2026-11-29 | none: the five-brief baseline | 96.2 (94.9 to 97.4), 100 | 98.7 (97.4 to 100), 90 | target found: billing numbers not tabular, 2 of 4 runs |
+| 2026-11-29 | style block: tables, grids and `.num` take tabular figures | 94.9 (94.9 to 94.9), 95 | 97.4 (97.4 to 97.4), 100 | reverted: the target was gone in 4 of 4 runs, but Sonnet's profile page failed both runs (an unlabelled field, a script error; no table on it) and its held out fell 100 to 95 |
+
+Open questions for the person who owns the bar, not for the next round to settle on its own: should a regression
+count only where the change could act (a page the changed rule matches), and should a round run three times per
+model so one failure in two runs stops deciding? And the gate: in round 4 two agents armed it, and both stopped
+because Playwright was not installed where they ran. It has to work wherever an agent runs it.
