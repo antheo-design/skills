@@ -117,9 +117,9 @@ physics layer come first; character and surprise make it memorable.
    what to try in one short line.
 2. **The fiddle test.** Would someone press, drag or flick it again for no reason? If not, the toy isn't there yet.
 3. **The twentieth time.** Use it twenty times in a row: still pleasant, never slower, never in the way.
-4. **The frame test.** Film it (antheo-motion `scripts/filmstrip.mjs`): every frame composed; the play visible in the
+4. **The frame test.** Film it (`antheo film`): every frame composed; the play visible in the
    frames, not only described in the notes.
-5. **Beside the reference** (antheo-review `scripts/beside.mjs`), when there is one: every effect on the list is in
+5. **Beside the reference** (`antheo beside`), when there is one: every effect on the list is in
    the build.
 6. **The plain version.** Turn on reduced motion: it still works, still tells the story, still has its character.
 
@@ -152,8 +152,9 @@ physics layer come first; character and surprise make it memorable.
 
 ## Files
 
-- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
-  `latency` is `node <antheo-review>/scripts/latency-probe.mjs`
+- `antheo <command>` is `npx -y github:antheo-design/skills <command>`; with no network,
+  `latency` is `node <antheo-review>/scripts/latency-probe.mjs`,
+  `film` is `node <antheo-motion>/scripts/filmstrip.mjs`, `beside` is `node <antheo-review>/scripts/beside.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `references/effects.md`: how to build each effect: squash and stretch, press ripples, springs with velocity,
   magnetic hover, tilt and glare, static and grain on a canvas, shimmer, rolling digits, particle bursts, a reacting

@@ -81,6 +81,7 @@ Scope: marketing pages and empty states      Source: praise on the landing page
 Rule: avoid the cream paper + dark brown band + orange accent combination; take field and signal from different nouns.
 Why (their words): "every page looks the same now"
 Scope: whole app      Source: review of five pages
+Hits: 1 (2026-11-10)
 
 ## 2026-11-03 · Muted text from the token, never a grey typed in
 Enforced by: lint rule no-raw-color in eslint.config.mjs, and the values ratchet in CI

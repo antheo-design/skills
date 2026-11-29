@@ -43,7 +43,8 @@ if (argv[0] === 'brief') {
   if (!ev) { console.error(`No brief "${argv[1]}". Ids: node run.mjs brief --list`); process.exit(2); }
   const rules = SUITE.rules.filter((r) => (ev.type === 'answer' ? !r.startsWith('Visual') : !r.startsWith('Answer'))).map((r) => r.replace('fixtures/<id>/', `evals/fixtures/${ev.id}/`));
   const file = ev.type === 'answer' ? 'answer.md' : 'index.html';
-  console.log(`${ev.prompt}\n\n${rules.map((r) => `- ${r}`).join('\n')}\n- Write the result to <out>/${ev.id}/${file}. Do not open evals.json.`);
+  const prompt = ev.prompt.replaceAll('(fixtures/', '(evals/fixtures/');
+  console.log(`${prompt}\n\n${rules.map((r) => `- ${r}`).join('\n')}\n- Write the result to <out>/${ev.id}/${file}. Do not open evals.json.`);
   process.exit(0);
 }
 
@@ -123,19 +124,21 @@ const CHECKS = {
   'radius-count': async (r, e) => ({ pass: r.facts.radii <= e.max, detail: `${r.facts.radii} corner sizes` }),
   // from real misses: italics, pills everywhere, titles with a period, a narrow column floating in the middle
   'no-italic': async (r) => r.page.evaluate(() => {
-    const hit = [...document.querySelectorAll('body *')].filter((e) => getComputedStyle(e).fontStyle === 'italic' && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && e.getBoundingClientRect().width > 0);
+    const vis = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05; };
+    const hit = [...document.querySelectorAll('body *')].filter((e) => getComputedStyle(e).fontStyle === 'italic' && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && vis(e));
     return { pass: !hit.length, detail: hit.length ? `${hit.length} italic: ${hit.slice(0, 2).map((e) => e.textContent.trim().slice(0, 30)).join(' | ')}` : 'none' };
   }),
   'tags-max': async (r, e) => r.page.evaluate((max) => {
-    // a tag: short text in a pill (corner at least 40% of its height, wider than tall, so a round avatar with
-    // initials is not one) with its own fill or edge, not a control
+    // a tag: short text in a small chip with its own fill or edge and any rounded corner (2px or more: the style
+    // block's .tag is 4px on 20px, a pill is half its height), wider than tall so a round avatar with initials is
+    // not one, and not a control or a code sample
     const tags = [...document.querySelectorAll('body *')].filter((el) => {
-      if (el.closest('button, a, input, select, textarea, [role=switch], [role=tab], [role=button], label')) return false;
+      if (el.closest('button, a, input, select, textarea, [role=switch], [role=tab], [role=button], label, code, kbd, pre')) return false;
       const b = el.getBoundingClientRect(); const s = getComputedStyle(el); const t = el.textContent.trim();
       if (!t || t.length > 24 || b.height === 0 || b.height > 30 || b.width > 180 || b.width < b.height * 1.3) return false;
       const filled = window.__rgba(s.backgroundColor)[3] > 0;
-      const edged = parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none';
-      return (filled || edged) && parseFloat(s.borderTopLeftRadius) >= b.height * 0.4 && el.children.length <= 1;
+      const edged = parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none' && window.__rgba(s.borderTopColor)[3] > 0;
+      return (filled || edged) && parseFloat(s.borderTopLeftRadius) >= 2 && el.children.length <= 1;
     });
     return { pass: tags.length <= max, detail: `${tags.length} tags${tags.length ? `: ${tags.slice(0, 3).map((t) => t.textContent.trim()).join(', ')}` : ''}` };
   }, e.max ?? 2),
@@ -172,7 +175,7 @@ const CHECKS = {
   'no-pill-above-h1': async (r) => r.page.evaluate(() => {
     const h = document.querySelector('h1'); if (!h) return { pass: null, detail: 'no h1' };
     const top = h.getBoundingClientRect().top;
-    const pills = [...document.querySelectorAll('body *')].filter((e) => { const s = getComputedStyle(e); const b = e.getBoundingClientRect(); return b.bottom <= top + 2 && b.bottom > top - 80 && parseFloat(s.borderTopLeftRadius) >= b.height / 2 - 1 && b.height < 40 && b.width < 400 && e.textContent.trim() && (s.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(s.borderTopWidth) > 0); });
+    const pills = [...document.querySelectorAll('body *')].filter((e) => { const s = getComputedStyle(e); const b = e.getBoundingClientRect(); return b.bottom <= top + 2 && b.bottom > top - 80 && parseFloat(s.borderTopLeftRadius) >= b.height / 2 - 1 && b.height < 40 && b.width < 400 && e.textContent.trim() && (window.__rgba(s.backgroundColor)[3] > 0 || (parseFloat(s.borderTopWidth) > 0 && window.__rgba(s.borderTopColor)[3] > 0)); });
     return { pass: pills.length === 0, detail: pills.length ? pills[0].textContent.trim().slice(0, 40) : 'none' };
   }),
   'both-themes': async (r) => r.page.evaluate(() => {
@@ -210,15 +213,28 @@ const CHECKS = {
     if (!cards.length) return { pass: null, detail: 'no card found' };
     // every card-sized container, not only the narrowest: a bordered card inside an unbordered column of the same width
     // used to be missed
-    const edge = (c) => { const s = getComputedStyle(c); const w = parseFloat(s.borderTopWidth); const col = s.borderTopColor; const a = window.__rgba(col)[3]; return w >= 1 && s.borderTopStyle !== 'none' && a > 0.15 ? `${w}px border ${col}` : null; };
+    const seen = (w, style, col) => parseFloat(w) >= 1 && style !== 'none' && style !== 'hidden' && window.__rgba(col)[3] > 0.15;
+    // split a box-shadow list on the commas between layers, not those inside a colour's brackets
+    const layers = (v) => { const out = []; let depth = 0; let cur = ''; for (const ch of v) { if (ch === '(') depth++; if (ch === ')') depth--; if (ch === ',' && !depth) { out.push(cur); cur = ''; } else cur += ch; } if (cur.trim()) out.push(cur); return out; };
+    const ring = (v) => v && v !== 'none' && layers(v).some((l) => { const col = (l.match(/(?:rgba?|oklch|oklab|lab|lch|hsla?|hwb|color)\([^)]*\)|#[0-9a-f]{3,8}\b/i) || ['rgb(0, 0, 0)'])[0]; const n = l.replace(col, '').match(/-?[\d.]+px/g)?.map(parseFloat) ?? []; return n.length >= 4 && n[0] === 0 && n[1] === 0 && n[2] === 0 && n[3] >= 0.5 && window.__rgba(col)[3] > 0.15; });
+    const edge = (c) => {
+      const s = getComputedStyle(c);
+      const sides = ['Top', 'Right', 'Bottom', 'Left'].every((d) => seen(s[`border${d}Width`], s[`border${d}Style`], s[`border${d}Color`]));
+      if (sides) return `${s.borderTopWidth} border ${s.borderTopColor}`;
+      if (seen(s.outlineWidth, s.outlineStyle, s.outlineColor)) return `${s.outlineWidth} outline ${s.outlineColor}`;
+      if (ring(s.boxShadow)) return `a ring drawn by box-shadow: ${s.boxShadow.slice(0, 60)}`;
+      return null;
+    };
     const hit = cards.map(edge).filter(Boolean);
     return { pass: !hit.length, detail: hit.length ? `${hit.length} outlined: ${hit[0]}` : 'no visible border' };
   }),
   'field-is-well': async (r) => r.page.evaluate(() => {
     const f = document.querySelector('input'); if (!f) return { pass: null, detail: 'no field' };
-    let p = f.parentElement; while (p && getComputedStyle(p).backgroundColor === 'rgba(0, 0, 0, 0)') p = p.parentElement;
+    let p = f.parentElement; while (p && window.__rgba(getComputedStyle(p).backgroundColor)[3] === 0) p = p.parentElement;
     const a = getComputedStyle(f).backgroundColor; const b = p ? getComputedStyle(p).backgroundColor : 'rgb(255, 255, 255)';
-    return { pass: a !== b && a !== 'rgba(0, 0, 0, 0)', detail: `field ${a} on ${b}` };
+    const ca = window.__rgba(a); const cb = window.__rgba(b);
+    const same = ca.every((v, i) => Math.abs(v - cb[i]) <= (i === 3 ? 0.02 : 2));
+    return { pass: ca[3] > 0 && !same, detail: `field ${a} on ${b}` };
   }),
   'state-labels': async (r, e) => { const t = r.facts.texts.join(' ').toLowerCase(); const found = ['rest|default|idle', 'hover', 'focus', 'press|active', 'disabled', 'loading|sending', 'error|fail', 'success|sent|done'].filter((k) => new RegExp(`\\b(${k})`).test(t)); return { pass: found.length >= e.min, detail: `${found.length} states labelled` }; },
   'states-distinct': async (r) => r.page.evaluate(() => {

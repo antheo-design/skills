@@ -167,7 +167,7 @@ nothing specific.
 
 ## Files
 
-- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+- `antheo <command>` is `npx -y github:antheo-design/skills <command>`; with no network,
   `lint` is `node <this-skill>/scripts/copy-lint.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `scripts/copy-lint.mjs`: the copy linter (no dependencies)

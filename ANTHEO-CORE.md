@@ -40,7 +40,7 @@ choice is this style's default and which is true in any style.
 Every check proves nothing is broken; none proves the work is good. For anything meant to be kept, do the ten steps in
 `references/aim-higher.md`: one thing at a time; start from a reference; three directions before detail when the look
 is open; the main thing first, in its smallest true setting, on a stage that hugs it; film every motion; put it beside
-the reference, zoomed (`beside.mjs`), two or three rounds; give a still its implied life (**antheo-creative**); every
+the reference, zoomed (`antheo beside`), two or three rounds; give a still its implied life (**antheo-creative**); every
 control does something; most effort on the thing, not the notes; say honestly where it stands.
 
 ## 1. Paste the style block first

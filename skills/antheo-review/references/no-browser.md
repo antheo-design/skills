@@ -7,7 +7,7 @@ in "ready to ship".
 
 ## 1. Try to get a browser first
 
-`npx github:antheo-design/skills doctor` (or `node <repo>/bin/antheo.mjs doctor`) names what is missing and the one
+`npx -y github:antheo-design/skills doctor` (or `node <repo>/bin/antheo.mjs doctor`) names what is missing and the one
 line that installs it: `npm i -D playwright-core`, then Chrome or Edge, or `npx playwright install chromium`. Ask the
 person once whether to install it. If they can't (a locked machine, a sandbox), go on.
 

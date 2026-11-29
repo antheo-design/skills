@@ -2,7 +2,7 @@
 /*
  * antheo: every Antheo tool behind one short command, run straight from GitHub with no install:
  *
- *   npx github:antheo-design/skills <command> [...]
+ *   npx -y github:antheo-design/skills <command> [...]
  *
  * It runs the copies of the tools that ship in this repo, in the folder you run it from, so a check reads your
  * project's Playwright and writes its state next to your work.
@@ -47,7 +47,7 @@ function help() {
   const width = Math.max(...Object.keys(TOOLS).map((k) => k.length), 'self-test'.length);
   console.log(`antheo: the Antheo design skills' tools
 
-  npx github:antheo-design/skills <command> [...]
+  npx -y github:antheo-design/skills <command> [...]
 
 ${Object.entries(TOOLS).map(([k, [, d]]) => `  ${k.padEnd(width)}  ${d}`).join('\n')}
   ${'init'.padEnd(width)}  put the style block in your project and the gate rule in AGENTS.md (see: antheo init --help)
@@ -65,7 +65,7 @@ function run(script, rest) {
   process.exit(r.status ?? 1);
 }
 
-const GATE_LINE = 'Before saying a UI change is done, run the Antheo gate (`npx github:antheo-design/skills gate check`) and fix what it lists.';
+const GATE_LINE = 'Before saying a UI change is done, run the Antheo gate (`npx -y github:antheo-design/skills gate check`) and fix what it lists.';
 
 function init(rest) {
   if (rest.includes('--help')) {

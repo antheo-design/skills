@@ -194,12 +194,12 @@ is a finding whatever the style.
 - [ ] Only the allowed properties; origin at the trigger; nothing from scale(0)
 - [ ] Reduced motion becomes a crossfade; loops over 5s can pause
 - [ ] Clicked fast twice, at 4× slowdown and with reduced motion
-- [ ] Each motion filmed (`scripts/filmstrip.mjs`), every frame read, light, dark and reduced
+- [ ] Each motion filmed (`antheo film`), every frame read, light, dark and reduced
 - [ ] Checked against every habit in `references/habits.md`
 
 ## Files
 
-- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+- `antheo <command>` is `npx -y github:antheo-design/skills <command>`; with no network,
   `film` is `node <this-skill>/scripts/filmstrip.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `scripts/filmstrip.mjs`: films one motion at 0.1× into a sheet of frames, with the time under each

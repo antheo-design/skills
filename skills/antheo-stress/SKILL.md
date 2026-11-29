@@ -122,7 +122,7 @@ people always does. Small changes stress only what they touched; a new component
 
 ## Files
 
-- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+- `antheo <command>` is `npx -y github:antheo-design/skills <command>`; with no network,
   `page` is `node <antheo-review>/scripts/check-page.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `references/harness.md`: the state switcher, the variant picker, scenario axes and the full fixtures list

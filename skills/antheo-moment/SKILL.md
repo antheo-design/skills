@@ -76,12 +76,15 @@ slides home, the dial settles, the ticket tears off), still only on the rare eve
 - [ ] Only the beats it needs, following the real work; touches only where they help; the failure designed
 - [ ] The screen-record, frame and meaning tests pass
 - [ ] The finish under 1s, once, skippable, with no added delay; reduced motion keeps the finish as a crossfade
-- [ ] Filmed at 0.1× (antheo-motion `scripts/filmstrip.mjs`), every frame read, and repeated twenty times
-- [ ] Smooth where it will run: antheo-review `scripts/latency-probe.mjs <url> --play "<the trigger>" --cpu 4` passes
+- [ ] Filmed at 0.1× (`antheo film`), every frame read, and repeated twenty times
+- [ ] Smooth where it will run: `antheo latency <url> --play "<the trigger>" --cpu 4` passes
       (no frame over 33ms on a CPU slowed four times)
 
 ## Files
 
+- `antheo <command>` is `npx -y github:antheo-design/skills <command>`; with no network,
+  `film` is `node <antheo-motion>/scripts/filmstrip.mjs`,
+  `latency` is `node <antheo-review>/scripts/latency-probe.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `references/toolbox.md`: light from the press point, living colour, an anticipation halo, rolling text and digits,
   a drawn tick, a burst, a sheen, springs, vibration and sound, with code; moments by component; checking frames

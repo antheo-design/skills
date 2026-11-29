@@ -68,11 +68,11 @@ could not read is listed under "not measured": that report is partial, and says 
 
 The score is a floor, not a verdict: **when the screenshots and the score disagree, the screenshots win.**
 
-**The gate** (`scripts/gate.mjs`) makes these checks a condition for finishing: armed on the pages a change
+**The gate** (`antheo gate`) makes these checks a condition for finishing: armed on the pages a change
 touches, it keeps the work open while a blocker or high finding from the page check, a blocker or serious finding
 from the access probe (which also presses every button), or a high copy finding stands, for up to three rounds, with
 waivers only for a stated reason. Armed with `--ref`, it also asks for the evidence of comparing with each reference
-(`scripts/beside.mjs`, twice) and of filming the motion; armed with `--landing`, it runs the landing checks and lints
+(`antheo beside`, twice) and of filming the motion; armed with `--landing`, it runs the landing checks and lints
 copy with `--marketing`. It keeps itself honest: a checker edited after arming, page source that tests for the
 checker (`navigator.webdriver`, a headless user agent), or more than 5 waivers holds the work open, and a pass with
 anything unread says PASS, PARTLY MEASURED. As a Claude Code Stop hook it runs by itself; in Codex or Cursor the
@@ -91,7 +91,7 @@ every block share one edge, whether siblings match, anything that almost lines u
 were removed. Then the eight questions in `references/rubric.md`. A component or app screen is put beside the best
 one in the project: louder, larger, browner or busier anywhere is a finding. A drawn object (a card, a dial) is put
 beside its reference instead: flatter, lifeless, lit from two sides or wrong in proportion is a finding
-(antheo-surface `references/objects.md`). Anything that animates is filmed (antheo-motion `scripts/filmstrip.mjs`)
+(antheo-surface `references/objects.md`). Anything that animates is filmed (`antheo film`)
 and its frames read, because these screenshots are all at rest.
 
 ## High on sight, without weighing
@@ -122,7 +122,7 @@ looked trusts their eye where a measurement would disagree. So a review is two p
 
 - **The visual reviewer** gets the screenshots (390, 1280 and 1920px, light and dark) and the screen's job, and
   nothing else: no score, no findings. It writes what a careful designer would not ship, each with its screenshot.
-- **The measured reviewer** gets only the tools: `check-page.mjs`, the access probe, the copy linter, the latency
+- **The measured reviewer** gets only the tools: `antheo page`, the access probe, the copy linter, the latency
   probe where there are buttons or drags. It writes what was measured, each with the number.
 - **Run them as two subagents with fresh context** where the agent can (Claude Code, Codex), and give the visual
   one its brief first. Where it can't, do the visual pass first, write it down, and only then run the tools. A
@@ -150,7 +150,7 @@ checking skill, is `references/report.md`.
 
 - Every code finding names `file:line` and quotes the current code; every visual finding names its screenshot.
 - A number is reported only if it was measured. A contrast, a size or a duration read off a screenshot never
-  decides the verdict: measure it (`contrast.mjs`, the page check, `inspect.mjs`) or move it to `Not verified` with
+  decides the verdict: measure it (`antheo contrast`, the page check, `antheo inspect`) or move it to `Not verified` with
   the check that would settle it. Only a finding proven by a run survives.
 - A check you could not run (no browser, a page behind a login, a state you couldn't reach) is listed under
   `Not verified`, never as a finding and never as a pass.
@@ -197,7 +197,7 @@ works on Node, give the person the five-minute list, and report Not verified (`r
 ## A change, a whole app, or the fixes too
 
 A change: scope it, walk each file to every route that uses it, treat a removed accessibility or motion signal as a
-finding, compare before and after with `pixdiff.mjs`, and let only introduced findings and regressions decide the ship
+finding, compare before and after with `antheo pixdiff`, and let only introduced findings and regressions decide the ship
 line. A whole app: every route and state, causes ranked by screens touched times severity. Asked to fix: reproduce
 first, fix in severity order, undo a wrong guess, prove it gone. Each in full: `references/modes.md`. What a passing
 check hides: `references/habits.md`.
@@ -217,8 +217,11 @@ check hides: `references/habits.md`.
 
 ## Files
 
-- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
-  `page` is `node <this-skill>/scripts/check-page.mjs`, `gate` is `node <this-skill>/scripts/gate.mjs`
+- `antheo <command>` is `npx -y github:antheo-design/skills <command>`; with no network,
+  `page` is `node <this-skill>/scripts/check-page.mjs`, `gate` is `node <this-skill>/scripts/gate.mjs`,
+  `beside` is `node <this-skill>/scripts/beside.mjs`, `film` is `node <antheo-motion>/scripts/filmstrip.mjs`,
+  `contrast` is `node <antheo-color>/scripts/contrast.mjs`, `inspect` is `node <antheo-explain>/scripts/inspect.mjs`,
+  `pixdiff` is `node <this-skill>/scripts/pixdiff.mjs`
 - `scripts/check-page.mjs`: seven widths, two themes; access, layout, craft, consistency, motion, tells, robustness; load
   (LCP, CLS) and page weight; fields, charts, stand-in photos; `--landing`, `--preset <look>`, `--stress`, `--shots`
 - `scripts/gate.mjs`: keeps the work open until the checks pass, and checks itself (`references/gate.md`)

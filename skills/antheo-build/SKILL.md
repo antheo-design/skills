@@ -44,7 +44,7 @@ choice is this style's default and which is true in any style.
 Every check proves nothing is broken; none proves the work is good. For anything meant to be kept, do the ten steps in
 `references/aim-higher.md`: one thing at a time; start from a reference; three directions before detail when the look
 is open; the main thing first, in its smallest true setting, on a stage that hugs it; film every motion; put it beside
-the reference, zoomed (`beside.mjs`), two or three rounds; give a still its implied life (**antheo-creative**); every
+the reference, zoomed (`antheo beside`), two or three rounds; give a still its implied life (**antheo-creative**); every
 control does something; most effort on the thing, not the notes; say honestly where it stands.
 
 ## 1. Paste the style block first
@@ -148,7 +148,7 @@ in block variables and what is **not** there. Other screens: `references/screens
 | Wording errors, confirms, empty states | **antheo-writing** |
 | Something opens, closes or moves | **antheo-motion** |
 | A custom control (not a native element) | **antheo-access** |
-| A new brand colour or typeface for the block | **antheo-tokens** (`block.mjs`, with `--look` for a look) |
+| A new brand colour or typeface for the block | **antheo-tokens** (`antheo block`, with `--look` for a look) |
 | Any landing, company or product page | **antheo-direction** `references/landing.md`, **antheo-writing** `references/marketing.md` |
 | An expressive page the person asked for ("bold", "distinctive", a campaign) | **antheo-direction**, and **antheo-moment** for one rare peak |
 | Before shipping | **antheo-review** |
@@ -168,7 +168,7 @@ Style:    Antheo Quiet (or Studio, Editorial, Playful, from the request) pasted;
 ## From a design, variants and corrections
 
 A Figma frame, export or screenshot: measure, don't guess (`references/from-design.md`: map every value to the
-project's within 2px or ΔE 2, build only what is drawn, compare with `pixdiff.mjs`). Variants: one question, three
+project's within 2px or ΔE 2, build only what is drawn, compare with `antheo pixdiff`). Variants: one question, three
 versions on its axis, on the real page (`references/variants.md`, `scripts/variant-bar.js`). A correction from the
 person: make it, then record it with **antheo-system** (`design/taste.md`). Habits to catch in yourself:
 `references/habits.md`.
@@ -186,8 +186,9 @@ person: make it, then record it with **antheo-system** (`design/taste.md`). Habi
 
 ## Files
 
-- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
-  `gate` is `node <antheo-review>/scripts/gate.mjs`
+- `antheo <command>` is `npx -y github:antheo-design/skills <command>`; with no network,
+  `beside` is `node <antheo-review>/scripts/beside.mjs`, `gate` is `node <antheo-review>/scripts/gate.mjs`,
+  `block` is `node <antheo-tokens>/scripts/block.mjs`, `pixdiff` is `node <antheo-review>/scripts/pixdiff.mjs`
 - `references/quiet.css` the block; `references/looks.md` and `references/looks/` the other three looks and a page each
 - `references/rules.md` the rules in full; `references/aim-higher.md` the ten steps; `references/people.md` depth by person
 - `references/from-design.md`, `references/variants.md`, `references/stacks.md` (React, Vue, Tailwind, shadcn, templates)

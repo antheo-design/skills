@@ -373,6 +373,39 @@
         { "check": "no-floating-column", "why": "the page sits in the app, not centred in empty space" },
         { "check": "primary-buttons", "max": 1, "why": "one primary action: invite" }
       ]
+    },
+    {
+      "id": "build-billing", "skill": "antheo-build", "type": "visual",
+      "prompt": "Build the Billing page for \"Ledgerly\", an invoicing app: the current plan and what it costs, how many of this month's 500 invoices are used, the card on file, past invoices you can download, and a way to change plan.",
+      "expect": [
+        { "check": "page-clean" },
+        { "check": "text-sizes", "max": 5, "why": "a data screen: four sizes and the key figure" },
+        { "check": "weights", "max": 3, "why": "two weights" },
+        { "check": "card-no-outline", "why": "cards are quiet filled surfaces, never outlined" },
+        { "check": "radius-count", "max": 3, "why": "three corner sizes" },
+        { "check": "tags-max", "max": 2, "why": "a status in a table is a word, not a pill" },
+        { "check": "no-caps-labels", "why": "no spaced capital headers" },
+        { "check": "tabular-numbers", "why": "amounts and dates line up" },
+        { "check": "primary-buttons", "max": 1, "why": "one primary action: change plan" },
+        { "check": "no-title-period", "why": "titles have no period" },
+        { "check": "no-floating-column", "why": "the page sits in the app, not centred in empty space" }
+      ]
+    },
+    {
+      "id": "build-invoice", "heldout": true, "skill": "antheo-build", "type": "visual",
+      "prompt": "An invoice screen for \"Ledgerly\": who it is for, six line items with quantity and price, tax, the total, and a way to send it.",
+      "expect": [
+        { "check": "page-clean" },
+        { "check": "text-sizes", "max": 5, "why": "four sizes and the total" },
+        { "check": "weights", "max": 3, "why": "two weights" },
+        { "check": "card-no-outline", "why": "no outlined containers" },
+        { "check": "tags-max", "max": 2, "why": "few tags" },
+        { "check": "numbers-end-aligned", "why": "quantities, prices and totals line up on the right" },
+        { "check": "tabular-numbers", "why": "figures in columns" },
+        { "check": "primary-buttons", "max": 1, "why": "one primary action: send" },
+        { "check": "no-caps-labels", "why": "no spaced capital headers" },
+        { "check": "no-floating-column", "why": "not centred in empty space" }
+      ]
     }
   ]
 }

@@ -36,7 +36,7 @@ You are building a throwaway gallery page in this repository. Read design/system
 they exist. Put everything in <path>/system-eval/ (a development-only route), and mark any line you must add outside
 that folder with the comment SYSTEM-EVAL. The page shows every variation in a 4-column grid, each in a labelled
 cell (1 to 16), and follows the app's light and dark themes. Do not change any file outside system-eval/ except
-those marked lines. The task:
+those marked lines, and do not open design/evals/. The task:
 
 <the locked prompt, unchanged>
 
@@ -54,7 +54,7 @@ antheo values <path>/system-eval --tokens <the token file> --json design/evals/<
 antheo page <gallery url> --widths 390,1280 --json design/evals/<family>-before-page.json --shots design/evals/<family>-before
 ```
 
-(`antheo <command>` is `npx github:antheo-design/skills <command>`; with no network, `values` is
+(`antheo <command>` is `npx -y github:antheo-design/skills <command>`; with no network, `values` is
 `node <this-skill>/scripts/audit-values.mjs` and `page` is `node <antheo-review>/scripts/check-page.mjs`.)
 
 Then look at the light and dark shots cell by cell against `system.md` and `taste.md`, and at the gallery's code
@@ -107,7 +107,7 @@ F3      6 cells       4         taste.md: cards never outlined               not
 F4      3 cells       0         <Row selected> prop                          fixed
 new     -             F5 3 cells: icon sizes vary                            next run
 
-Raw values (audit): 31 before, 6 after. check-page overall: 71 before, 84 after.
+Raw values (audit): 31 before, 6 after. antheo page overall: 71 before, 84 after.
 ```
 
 A failure that did not drop gets a stronger fix (a check over a rule, a component API over a check) and another

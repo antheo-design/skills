@@ -36,12 +36,12 @@ antheo block --accent "#c2412d" --neutral cool --font "Inter" --out ./src/styles
 |---|---|---|
 | `--accent` | the hue of `--accent`, `--accent-soft` and `--accent-text`, light and dark | the brand's hue is kept; lightness is set so text on it passes 4.5:1; a muted brand stays muted |
 | `--neutral` | the one hue every grey leans to: `warm` (80), `cool` (255) or a number | chroma stays at or under 0.008, so greys never turn brown or blue |
-| `--font` with `--x-height` | `--font`, the font link and `font-size-adjust` | a grotesk with a weight axis (or 450 and 550 loaded), so no weight is faked; the x-height ratio comes from antheo-type's `scripts/x-height.mjs`. Without it, `font-size-adjust` is removed, because a wrong number would resize the real font |
+| `--font` with `--x-height` | `--font`, the font link and `font-size-adjust` | a grotesk with a weight axis (or 450 and 550 loaded), so no weight is faked; the x-height ratio comes from `antheo x-height`. Without it, `font-size-adjust` is removed, because a wrong number would resize the real font |
 | `--look` | appends the Studio, Editorial or Playful look after the block (antheo-build `references/looks.md`) | only when the request chose that look; its own light colours are measured with the rest; `--font` replaces the look's face too |
 
 It prints `contrast: all 26 pairs pass` or names each pair that fails, and a `note:` for a choice to look at (an
 accent near the danger hue, a nearly grey accent). By hand, change the same three things and measure the same
-pairs with antheo-color's `contrast.mjs`. The sizes, weights, corners, shadows and heights stay as they are: they
+pairs with `antheo contrast`. The sizes, weights, corners, shadows and heights stay as they are: they
 are what makes it look designed. Type sizes, line heights and control heights are written in rem, so they follow the
 reader's browser font size; space, corners and shadows stay in px. A brand colour that already passes with white text is kept exactly.
 
@@ -74,7 +74,7 @@ names a default that wasn't chosen (no brand given, a brand near a status colour
 
 No Node: copy `references/default-tokens.css` (the generator's product set) and change only `--color-brand*`.
 
-**Which one?** A screen, a component or a small product: the style block, rebranded with `block.mjs`. A design
+**Which one?** A screen, a component or a small product: the style block, rebranded with `antheo block`. A design
 system that needs a Tailwind theme, W3C JSON, a full type ramp or the expressive register: the generator. Either
 way components read the block's short names, so no markup is rewritten when a product moves from one to the other.
 The generated product set is the block's look in the brief's colours: it reads the block's type roles, weights
@@ -129,8 +129,9 @@ and is named by its role, and it still reads from the shared scale.
 
 ## Files
 
-- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
-  `block` is `node <this-skill>/scripts/block.mjs`, `tokens` is `node <this-skill>/scripts/tokens.mjs`
+- `antheo <command>` is `npx -y github:antheo-design/skills <command>`; with no network,
+  `block` is `node <this-skill>/scripts/block.mjs`, `x-height` is `node <antheo-type>/scripts/x-height.mjs`,
+  `contrast` is `node <antheo-color>/scripts/contrast.mjs`, `tokens` is `node <this-skill>/scripts/tokens.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `scripts/block.mjs`: the style block, rebranded and measured (no dependencies)
 - `scripts/tokens.mjs`: the full generator (no dependencies)

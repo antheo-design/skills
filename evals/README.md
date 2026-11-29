@@ -60,12 +60,20 @@ Run the grader from the project root, where `playwright-core` and `axe-core` are
 
 ## Changing a skill from a result
 
-One change per round: sharpen or move up one rule, or turn one prose rule into a check in the gate. Keep it only
-when both hold:
+One change per round: sharpen or move up one rule, or turn one prose rule into a check in the gate. Name, before
+the round, which failure it targets: one that recurs (in 2 or more of the baseline runs, either model). Keep the
+change only when all of these hold:
 
-- the skill side's tuning score rises on both models by more than the spread between its own runs, and the held-out
-  score doesn't fall;
-- the skill's `SKILL.md` is no longer than before.
+- **The target is gone.** It appears in none of the new runs, on either model.
+- **Nothing else broke.** No check that passed in every baseline run of a model fails in more than one of its new
+  runs. One new failure is within the noise; two is a regression.
+- **Held out holds.** The held-out briefs' score doesn't fall on either model.
+- **No longer.** The skill's `SKILL.md` is no longer than before.
+
+A change that targets nothing in particular (a trim, a reword) has no target to remove; it is kept on the last three
+alone. A mean that rises is supporting evidence, never the reason: near 100% there is no room to rise past the
+spread between runs (a 98.2% mean with runs from 96.4 to 100 can gain 1.8 points at most), so a rule that asked for
+it could never be met. When a model's runs sit near the ceiling, add harder briefs rather than tune on easy ones.
 
 Otherwise revert it. Write each round in one line (the change, the scores before and after on each model, kept or
 reverted) so the next round starts from the record, not from memory.
@@ -141,3 +149,10 @@ whether it was kept. Briefs: build-beginner, regress-profile, regress-members, t
 Next: words in a rule don't make an agent run a tool. Across 16 runs no agent armed the gate. Either the gate runs
 for the agent (a hook, as Claude Code's Stop hook does, or the harness running `gate check` after the build and
 handing back what it lists), or the briefs measure the skill without it.
+
+Re-checked on 2026-11-29 after an independent review: every round re-graded with the corrected checks (tags with
+small corners, outlines on all four sides or drawn by a ring, transparency read through the browser, hidden italics
+ignored) gives the same result for every check on all 48 pages, and each verdict stands under the bar above (the
+trim broke Haiku's members page in both runs; rule 10's target recurred in only 1 of 4 baseline runs and was still
+there after; rule 21's target, agents running the gate, stayed at 0 of 4). Both models sit near the ceiling on these
+three briefs, so the next rounds add `build-billing` (harder) and grade `build-invoice` (held out).

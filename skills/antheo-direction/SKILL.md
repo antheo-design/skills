@@ -33,7 +33,7 @@ Stage, Object, Visit, Statement), each a finished page in `references/pages/`. E
 said in one line; nothing is dealt at random. With no real picture, the hero is a Statement, never a text block beside
 an empty half. The h1, one hard fact and the main action fit the first screen at 390px and 1280px. **No photograph
 unless the page needs one** (`references/photos.md`): the client's own first; with none, a stand-in from
-`scripts/stand-ins.mjs` (open licences, no key) for a detail only, credited, never the main picture; else nothing.
+`antheo photos` (open licences, no key) for a detail only, credited, never the main picture; else nothing.
 
 A Brand page still loads fast, because its headline and its image are the first thing anyone waits for: one display
 font file, subset and preloaded; the hero image sized, in a modern format, with its dimensions set and
@@ -125,6 +125,8 @@ ground has a reason (the closing section, a quote). Plan the sections with `refe
 
 ## Files
 
+- `antheo <command>` is `npx -y github:antheo-design/skills <command>`; with no network,
+  `photos` is `node <this-skill>/scripts/stand-ins.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `references/slop.md`: the tells of generated and over-designed UI, each with what to do instead
 - `references/directions.md`: the directions for Brand pages, and the kinds of image made from the subject

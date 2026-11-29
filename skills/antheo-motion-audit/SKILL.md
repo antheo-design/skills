@@ -130,7 +130,7 @@ list is what a single change improves for the most people.
 
 ## Files
 
-- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+- `antheo <command>` is `npx -y github:antheo-design/skills <command>`; with no network,
   `motion` is `node <this-skill>/scripts/scan-motion.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `scripts/scan-motion.mjs`: inventories CSS transitions, keyframes, Tailwind motion classes, `element.animate()`

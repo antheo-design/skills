@@ -14,7 +14,7 @@ Everything it writes lives in **`design/`** at the project root: `system.md` (th
 (learned from corrections, newest first), `audit.json` (the latest value audit), `migration.md` (the plan and its
 progress), `components/<name>.md` (one page per component). Templates: `references/design-folder.md`.
 
-**A solo or small app needs little of this.** Read and keep `design/taste.md`, run `audit-values.mjs` once for the
+**A solo or small app needs little of this.** Read and keep `design/taste.md`, run `antheo values` once for the
 summary of what is hardcoded, and record each correction the person makes. Extract, map and migrate only when they
 ask for the app to be made consistent; readiness, tone coverage, baselines and batches are for a migration across a
 team's app.
@@ -206,7 +206,7 @@ every change has an owner, and adoption is measured by the screens moved, not th
 
 ## Files
 
-- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+- `antheo <command>` is `npx -y github:antheo-design/skills <command>`; with no network,
   `values` is `node <this-skill>/scripts/audit-values.mjs`, `tokens` is `node <antheo-tokens>/scripts/tokens.mjs`,
   `page` is `node <antheo-review>/scripts/check-page.mjs`, `probe` is `node <antheo-access>/scripts/a11y-probe.mjs`,
   `pixdiff` is `node <antheo-review>/scripts/pixdiff.mjs`

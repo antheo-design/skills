@@ -29,7 +29,7 @@ Install them, then just ask. These six sentences cover most days; the agent open
 | "Make this toggle fun to use" | antheo-creative |
 | "Our app hardcodes colours everywhere" | antheo-system |
 
-Not sure what your machine can run? `npx github:antheo-design/skills doctor` says, with the line that installs what
+Not sure what your machine can run? `npx -y github:antheo-design/skills doctor` says, with the line that installs what
 is missing.
 
 ## Install
@@ -59,11 +59,11 @@ and Chrome or Edge, or `npx playwright install chromium`.
 Every checking tool also runs straight from GitHub, with nothing to install:
 
 ```sh
-npx github:antheo-design/skills page http://localhost:3000/settings    # the page check
-npx github:antheo-design/skills gate arm http://localhost:3000 --copy src
-npx github:antheo-design/skills gate check                             # PASS, or what to fix
-npx github:antheo-design/skills init --agents                          # the style block, and the gate rule in AGENTS.md
-npx github:antheo-design/skills help                                   # all of them
+npx -y github:antheo-design/skills page http://localhost:3000/settings    # the page check
+npx -y github:antheo-design/skills gate arm http://localhost:3000 --copy src
+npx -y github:antheo-design/skills gate check                             # PASS, or what to fix
+npx -y github:antheo-design/skills init --agents                          # the style block, and the gate rule in AGENTS.md
+npx -y github:antheo-design/skills help                                   # all of them
 ```
 
 ### One file, for tools without skills

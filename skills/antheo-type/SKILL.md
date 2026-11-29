@@ -149,7 +149,7 @@ for everything · typewriter characters in rendered copy · figures that jiggle.
 
 ## Files
 
-- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+- `antheo <command>` is `npx -y github:antheo-design/skills <command>`; with no network,
   `x-height` is `node <this-skill>/scripts/x-height.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `scripts/x-height.mjs`: a typeface's x-height ratio, for `font-size-adjust`

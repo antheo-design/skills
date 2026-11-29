@@ -156,7 +156,7 @@ catch only part of WCAG; a clean probe is never "accessible" on its own.
 
 ## Files
 
-- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+- `antheo <command>` is `npx -y github:antheo-design/skills <command>`; with no network,
   `probe` is `node <this-skill>/scripts/a11y-probe.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `scripts/a11y-probe.mjs`: drives a page by keyboard and gives a verdict (exit 0 clean, 1 not ready, 3 broken, 4 could not run: nothing was checked)

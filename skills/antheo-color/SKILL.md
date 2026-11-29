@@ -150,7 +150,7 @@ on a coloured or dark panel · state by colour alone · a theme half applied · 
 
 ## Files
 
-- `antheo <command>` is `npx github:antheo-design/skills <command>`; with no network,
+- `antheo <command>` is `npx -y github:antheo-design/skills <command>`; with no network,
   `contrast` is `node <this-skill>/scripts/contrast.mjs`
 - `references/examples.md`: what goes wrong and the fix, from the skills page and from real builds; when the default is wrong
 - `scripts/contrast.mjs`: the ratio (and APCA) for any two colours, hex or `oklch()`

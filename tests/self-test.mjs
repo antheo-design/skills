@@ -109,11 +109,31 @@ test('every antheo command a skill names is in the CLI, with its offline script 
       if (!all.has(`${owner}/scripts/${m[2]}`)) out.push(`${rel(f)} names ${owner}/scripts/${m[2]}, which doesn't exist`);
     }
     if (f.endsWith('SKILL.md') && [...used].some((c) => known.has(c) && !['init', 'doctor', 'help', 'self-test'].includes(c))) {
-      const lines = text.match(/^- `antheo <command>` is `npx github:antheo-design\/skills <command>`; with no network,/gm) ?? [];
+      const lines = text.match(/^- `antheo <command>` is `npx -y github:antheo-design\/skills <command>`; with no network,/gm) ?? [];
       if (lines.length !== 1) out.push(`${skill}: ${lines.length} lines saying what antheo commands are and how to run them offline (want exactly 1)`);
       for (const m of text.matchAll(/`([a-z-]+)` is `antheo /g)) out.push(`${skill}: the offline script for "${m[1]}" is another antheo command, not a node script`);
       for (const c of used) if (known.has(c) && !text.includes(`\`${c}\` is \`node <`)) out.push(`${skill}: runs "antheo ${c}" with no offline script named for it`);
     }
+    // a tool is run by its command: before the Files list, no SKILL.md names a script, in a code span or a code block
+    // (the Files list, and the offline line in it, are where scripts are named)
+    if (f.endsWith('SKILL.md')) {
+      const fm = text.indexOf('\n---', 4);
+      const filesAt = text.indexOf('\n## Files');
+      const body = text.slice(fm < 0 ? 0 : fm + 4, filesAt < 0 ? text.length : filesAt);
+      const spans = [...body.matchAll(/`([^`\n]*\.mjs\b[^`\n]*)`/g)].map((m) => m[1]);
+      const blocks = [...body.matchAll(/```[\s\S]*?```/g)].flatMap((m) => m[0].split('\n').filter((l) => /\.mjs\b/.test(l)));
+      for (const s of [...spans, ...blocks]) out.push(`${skill}: names a script before its Files list ("${s.trim().slice(0, 60)}"); run it as antheo <command>`);
+    }
+  }
+  return out;
+});
+
+// npx asks before it installs from GitHub, and an agent running without a terminal waits on that question for ever
+test('every npx call to the skills repo passes -y', () => {
+  const out = [];
+  const others = [path.resolve(here, '..', 'bin', 'antheo.mjs'), path.resolve(here, '..', 'README.md'), path.resolve(here, '..', 'GUIDE.md')].filter((p) => fs.existsSync(p));
+  for (const f of [...docs.filter((d) => d.endsWith('.md')), ...others]) {
+    for (const m of read(f).matchAll(/npx (?!-y )[^\n`]*?github:antheo-design\/skills/g)) out.push(`${path.basename(path.dirname(f))}/${path.basename(f)}: "${m[0].slice(0, 50)}" has no -y`);
   }
   return out;
 });
