@@ -120,9 +120,9 @@ test('every antheo command a skill names is in the CLI, with its offline script 
       const fm = text.indexOf('\n---', 4);
       const filesAt = text.indexOf('\n## Files');
       const body = text.slice(fm < 0 ? 0 : fm + 4, filesAt < 0 ? text.length : filesAt);
-      const spans = [...body.matchAll(/`([^`\n]*\.mjs\b[^`\n]*)`/g)].map((m) => m[1]);
-      const blocks = [...body.matchAll(/```[\s\S]*?```/g)].flatMap((m) => m[0].split('\n').filter((l) => /\.mjs\b/.test(l)));
-      for (const s of [...spans, ...blocks]) out.push(`${skill}: names a script before its Files list ("${s.trim().slice(0, 60)}"); run it as antheo <command>`);
+      // anywhere in the body (a code span, a code block or plain text): a name ending in .mjs is a script named
+      const named = [...body.matchAll(/[\w<>/-]*\.mjs\b[^\n`]{0,40}/g)].map((m) => m[0]);
+      for (const s of named) out.push(`${skill}: names a script before its Files list ("${s.trim().slice(0, 60)}"); run it as antheo <command>`);
     }
   }
   return out;
@@ -133,7 +133,7 @@ test('every npx call to the skills repo passes -y', () => {
   const out = [];
   const others = [path.resolve(here, '..', 'bin', 'antheo.mjs'), path.resolve(here, '..', 'README.md'), path.resolve(here, '..', 'GUIDE.md')].filter((p) => fs.existsSync(p));
   for (const f of [...docs.filter((d) => d.endsWith('.md')), ...others]) {
-    for (const m of read(f).matchAll(/npx (?!-y )[^\n`]*?github:antheo-design\/skills/g)) out.push(`${path.basename(path.dirname(f))}/${path.basename(f)}: "${m[0].slice(0, 50)}" has no -y`);
+    for (const m of read(f).matchAll(/npx[ \t]+(?![ \t])(?!-y\s|--yes\s)[^\n`]*?github:antheo-design\/skills/g)) out.push(`${path.basename(path.dirname(f))}/${path.basename(f)}: "${m[0].slice(0, 50)}" has no -y`);
   }
   return out;
 });

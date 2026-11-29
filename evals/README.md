@@ -61,14 +61,24 @@ Run the grader from the project root, where `playwright-core` and `axe-core` are
 ## Changing a skill from a result
 
 One change per round: sharpen or move up one rule, or turn one prose rule into a check in the gate. Name, before
-the round, which failure it targets: one that recurs (in 2 or more of the baseline runs, either model). Keep the
-change only when all of these hold:
+the round, which failure it targets: one that recurs (in 2 or more of the baseline runs, either model). Run three
+times per model before and after. Keep the change only when all of these hold:
 
 - **The target is gone.** It appears in none of the new runs, on either model.
-- **Nothing else broke.** No check that passed in every baseline run of a model fails in more than one of its new
-  runs. One new failure is within the noise; two is a regression.
-- **Held out holds.** The held-out briefs' score doesn't fall on either model.
+- **Nothing else broke.** No failure absent from every baseline run of a model appears in 2 or more of its 3 new
+  runs. A failure is a check, and for `page-clean` each rule the page check names, so an unlabelled field in one run
+  and a script error in another are two one-off failures, not one repeated one.
+- **Held out holds.** The median of the held-out briefs' score across the runs doesn't fall on either model.
 - **No longer.** The skill's `SKILL.md` is no longer than before.
+
+The grader works the first three out for one model when given the runs before the change:
+
+```sh
+node evals/run.mjs after-1,after-2,after-3 --before before-1,before-2,before-3 --target build-billing:tabular-numbers
+```
+
+It prints the target before and after, every regression with its count, the held-out medians, and KEEP or REVERT. A
+`page-clean` target names its rule: `--target regress-profile:page-clean:form fields with no label`.
 
 A change that targets nothing in particular (a trim, a reword) has no target to remove; it is kept on the last three
 alone. A mean that rises is supporting evidence, never the reason: near 100% there is no room to rise past the
@@ -105,14 +115,15 @@ want, and its defaults need to do that work instead.
 
 | Check | Measured how |
 |---|---|
-| `page-clean` | `antheo-review/scripts/check-page.mjs` at 390 and 1280, light and dark: no blocker or high findings, no script errors |
+| `page-clean` | `antheo-review/scripts/check-page.mjs` at 390 and 1280, light and dark: no blocker or high findings, no script errors; the report keeps each failing rule (`rules`) so runs compare rule by rule |
 | `copy-clean` | `antheo-writing/scripts/copy-lint.mjs`: no medium or high findings |
 | `text-sizes`, `weights`, `radius-count` | distinct computed font sizes, weights and corner radii of visible elements |
 | `contrast`, `axe-clean` | axe-core in the page |
 | `focus-visible` | Tab through up to eight stops; each must show an outline or ring |
 | `one-left-edge` | left edges of the headings, fields and buttons |
-| `card-no-outline` | every container over 240×100 that holds a field or button: none with a visible border |
-| `tags-max` | short text in a pill (corner at least 40% of its height) with its own fill or edge, outside controls |
+| `card-no-outline` | every container over 240×100 that holds a field or button: none with an edge on all four sides, an outline, or an opaque ring drawn by `box-shadow` (a one-sided divider passes) |
+| `tags-max` | short text (24 characters at most) in a chip up to 30px high with its own fill or edge and a corner of 2px or more, outside controls and code; a near-square, fully round avatar is not one |
+| `tabular-numbers` | the figures that should line up (an element whose own text is just an amount, a quantity or a percentage, or anything in `.num`): at least 60% in tabular figures. Ids, dates, card numbers and numbers in a sentence are not counted |
 | `no-italic`, `no-title-period` | italic text anywhere; a heading or legend that ends in a period |
 | `no-floating-column` | all the text together: under 70% of the window wide, centred, with empty sides fails |
 | `no-overflow` | no sideways scroll at the given widths |

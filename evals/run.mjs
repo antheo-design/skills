@@ -8,6 +8,8 @@
  *   node evals/run.mjs <with-dir> --baseline <without-dir>   grade both, side by side, with the difference
  *   node evals/run.mjs with-1,with-2 --baseline without-1,without-2   repeat runs: mean, spread, flipping checks
  *   node evals/run.mjs brief <id>                            the prompt to give an agent, without the checks
+ *   node evals/run.mjs after-1,after-2,after-3 --before before-1,before-2,before-3 --target build-billing:tabular-numbers
+ *                                                                   the bar for a change: target, regressions by rule, held out
  *   options: --only build,layout   --json report.json   --html report.html
  *
  * Held-out briefs ("heldout": true) are totalled apart: never change a skill to raise them. Regression briefs
@@ -49,10 +51,11 @@ if (argv[0] === 'brief') {
 }
 
 // each side takes one folder or several runs of the same side, comma-separated: with-1,with-2,with-3
-const dirs = argv.filter((a, i) => !a.startsWith('--') && !['--baseline', '--only', '--json', '--html'].includes(argv[i - 1]));
+const dirs = argv.filter((a, i) => !a.startsWith('--') && !['--baseline', '--before', '--target', '--only', '--json', '--html'].includes(argv[i - 1]));
 if (!dirs.length) { console.log('usage: node run.mjs <results-dir>[,<dir>…] [--baseline <dir>[,<dir>…]] [--only ids] [--json out] [--html out]\n       node run.mjs brief <id> | brief --list'); process.exit(2); }
 const side = (name, list) => { const ds = list.split(',').filter(Boolean); return ds.map((d, i) => ({ name: ds.length > 1 ? `${name}#${i + 1}` : name, side: name, dir: resolve(d) })); };
-const runs = [...(opt('baseline') ? side('without', opt('baseline')) : []), ...side('with', dirs[0])];
+// --before: the same skill side before a change, for the bar; --baseline: the side with no skill at all
+const runs = [...(opt('baseline') ? side('without', opt('baseline')) : []), ...(opt('before') ? side('before', opt('before')) : []), ...side('with', dirs[0])];
 const only = opt('only')?.split(',');
 
 const require = createRequire(pathToFileURL(resolve('package.json')).href);
@@ -118,7 +121,7 @@ const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 
 /* ---------- the checks: each returns { pass, detail } or { pass: null, detail } when it couldn't run ---------- */
 const CHECKS = {
-  'page-clean': async (r) => (r.highs === null ? { pass: null, detail: 'page check did not run' } : { pass: r.highs.length === 0 && r.errors.length === 0, detail: r.highs.length || r.errors.length ? [...r.highs, ...r.errors].slice(0, 4).join('; ') : `score ${r.score}` }),
+  'page-clean': async (r) => (r.highs === null ? { pass: null, detail: 'page check did not run' } : { rules: [...new Set([...r.highs, ...(r.errors.length ? ['script errors'] : [])])], pass: r.highs.length === 0 && r.errors.length === 0, detail: r.highs.length || r.errors.length ? [...r.highs, ...r.errors].slice(0, 4).join('; ') : `score ${r.score}` }),
   'text-sizes': async (r, e) => ({ pass: r.facts.sizes <= e.max, detail: `${r.facts.sizes} sizes` }),
   weights: async (r, e) => ({ pass: r.facts.weights <= e.max, detail: `${r.facts.weights} weights` }),
   'radius-count': async (r, e) => ({ pass: r.facts.radii <= e.max, detail: `${r.facts.radii} corner sizes` }),
@@ -130,12 +133,13 @@ const CHECKS = {
   }),
   'tags-max': async (r, e) => r.page.evaluate((max) => {
     // a tag: short text in a small chip with its own fill or edge and any rounded corner (2px or more: the style
-    // block's .tag is 4px on 20px, a pill is half its height), wider than tall so a round avatar with initials is
-    // not one, and not a control or a code sample
+    // block's .tag is 4px on 20px, a pill is half its height); not a round avatar (near-square, fully round), a
+    // control or a code sample
     const tags = [...document.querySelectorAll('body *')].filter((el) => {
       if (el.closest('button, a, input, select, textarea, [role=switch], [role=tab], [role=button], label, code, kbd, pre')) return false;
       const b = el.getBoundingClientRect(); const s = getComputedStyle(el); const t = el.textContent.trim();
-      if (!t || t.length > 24 || b.height === 0 || b.height > 30 || b.width > 180 || b.width < b.height * 1.3) return false;
+      if (!t || t.length > 24 || b.height === 0 || b.height > 30 || b.width > 180) return false;
+      if (parseFloat(s.borderTopLeftRadius) >= b.height * 0.45 && Math.abs(b.width - b.height) <= 4) return false; // an avatar
       const filled = window.__rgba(s.backgroundColor)[3] > 0;
       const edged = parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none' && window.__rgba(s.borderTopColor)[3] > 0;
       return (filled || edged) && parseFloat(s.borderTopLeftRadius) >= 2 && el.children.length <= 1;
@@ -193,7 +197,16 @@ const CHECKS = {
   'dark-ground': async (r) => r.page.evaluate(() => { const c = getComputedStyle(document.body).backgroundColor; const bc = window.__rgba(c); const hc = window.__rgba(getComputedStyle(document.documentElement).backgroundColor); const v = bc[3] > 0 ? (bc[0] + bc[1] + bc[2]) / 3 : 255; const w = (hc[0] + hc[1] + hc[2]) / 3; return { pass: Math.min(v, hc[3] > 0 ? w : v) < 60, detail: c }; }),
   contrast: async (r) => { const v = await axe(r.page, { type: 'rule', values: ['color-contrast'] }); return v === null ? { pass: null, detail: 'axe-core not installed' } : { pass: !v.length, detail: v.join('; ') || 'all pass' }; },
   'axe-clean': async (r) => { const v = await axe(r.page); return v === null ? { pass: null, detail: 'axe-core not installed' } : { pass: !v.length, detail: v.join('; ') || 'no violations' }; },
-  'tabular-numbers': async (r) => r.page.evaluate(() => { const els = [...document.querySelectorAll('body *')].filter((e) => /\d[\d,.]*\d/.test([...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(''))); const tab = els.filter((e) => /tabular-nums/.test(getComputedStyle(e).fontVariantNumeric)); return { pass: els.length > 0 && tab.length >= Math.ceil(els.length * 0.6), detail: `${tab.length}/${els.length} number elements tabular` }; }),
+  'tabular-numbers': async (r) => r.page.evaluate(() => {
+    // the figures that should line up: an element whose own text is just a figure (an amount, a quantity, a
+    // percentage, with a currency sign or code), or anything with a digit inside .num; ids, dates, card numbers and
+    // numbers inside a sentence are not counted
+    const own = (e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim();
+    const figure = /^[-+\u2212]?\s?[$\u20ac\u00a3\u00a5\u20b9]?\s?\d[\d,.\u00a0\u202f ]*\s?(%|[$\u20ac\u00a3\u00a5\u20b9]|[A-Z]{3})?$/;
+    const els = [...document.querySelectorAll('body *')].filter((e) => { const t = own(e); const b = e.getBoundingClientRect(); return b.width > 0 && /\d/.test(t) && (figure.test(t) || e.closest('.num')); });
+    const tab = els.filter((e) => /tabular-nums/.test(getComputedStyle(e).fontVariantNumeric));
+    return { pass: els.length > 0 && tab.length >= Math.ceil(els.length * 0.6), detail: `${tab.length}/${els.length} figures tabular` };
+  }),
   'no-caps-labels': async (r) => r.page.evaluate(() => { const n = [...document.querySelectorAll('body *')].filter((e) => getComputedStyle(e).textTransform === 'uppercase' && parseFloat(getComputedStyle(e).letterSpacing) > 0.5 && e.textContent.trim()).length; return { pass: n === 0, detail: `${n} spaced capital labels` }; }),
   'one-left-edge': async (r, e) => r.page.evaluate((tol) => {
     const pick = (sel) => [...document.querySelectorAll(sel)].filter((x) => x.getBoundingClientRect().width);
@@ -439,7 +452,44 @@ for (const s of [...new Set(runs.map((r) => r.side))]) {
   const spread = mine.length > 1 && tune.length ? ` (runs ${Math.min(...tune)} to ${Math.max(...tune)})` : '';
   console.log(`${s.padEnd(10)} tuning ${mean(tune) ?? '-'}%${spread}   held out ${mean(held) ?? '-'}%${mine.length > 1 ? `   ${flaky.length} checks flip between runs${flaky.length ? `: ${flaky.slice(0, 4).join(', ')}${flaky.length > 4 ? '…' : ''}` : ''}` : ''}`);
 }
-const report = { at: new Date().toISOString(), runs: runs.map((r) => ({ ...r, ...total(r.name) })), summary, results };
+// the bar (README, "Changing a skill from a result"), when --before names the runs before the change
+let bar = null;
+if (runs.some((r) => r.side === 'before')) {
+  const fails = (name) => {
+    const out = new Set();
+    for (const [id, r] of Object.entries(results)) {
+      const x = r[name]; if (byId[id]?.heldout || !x || x.missing) continue;
+      for (const [k, c] of Object.entries(x.checks || {})) {
+        if (c.pass !== false) continue;
+        if (k === 'page-clean' && c.rules?.length) for (const rule of c.rules) out.add(`${id} · page-clean: ${rule}`);
+        else out.add(`${id} · ${k}`);
+      }
+    }
+    return out;
+  };
+  const before = runs.filter((r) => r.side === 'before'); const after = runs.filter((r) => r.side === 'with');
+  const B = before.map((r) => fails(r.name)); const A = after.map((r) => fails(r.name));
+  const count = (sets, key) => sets.filter((x) => x.has(key)).length;
+  const need = Math.floor(after.length / 2) + 1; // 2 of 3, 2 of 2
+  const regressions = [...new Set(A.flatMap((x) => [...x]))].filter((k) => count(B, k) === 0 && count(A, k) >= need).map((k) => `${k} (${count(A, k)} of ${after.length})`);
+  let target = null;
+  if (opt('target')) {
+    const [id, check, ...rule] = opt('target').split(':');
+    const key = rule.length ? `${id} · ${check}: ${rule.join(':')}` : `${id} · ${check}`;
+    target = { key, before: count(B, key), after: count(A, key), recurring: count(B, key) >= 2, gone: count(A, key) === 0 };
+  }
+  const median = (a) => { const v = a.filter((x) => x !== null).sort((x, y) => x - y); if (!v.length) return null; const m = Math.floor(v.length / 2); return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+  const heldB = median(before.map((r) => pct(total(r.name, (e) => e.heldout)))); const heldA = median(after.map((r) => pct(total(r.name, (e) => e.heldout))));
+  const holds = heldB === null || heldA === null || heldA >= heldB;
+  const keep = (!target || (target.recurring && target.gone)) && !regressions.length && holds;
+  bar = { target, regressions, need, heldout: { before: heldB, after: heldA, holds }, keep };
+  console.log('\nThe bar (README, "Changing a skill from a result"):');
+  if (target) console.log(`  target ${target.key}: before in ${target.before} of ${before.length} runs${target.recurring ? '' : ' (not recurring: needs 2 or more)'}, after in ${target.after} of ${after.length}${target.gone ? ': gone' : ': still there'}`);
+  console.log(`  regressions (absent before, now in ${need} or more of ${after.length} runs, page-clean split by rule): ${regressions.length ? regressions.join('; ') : 'none'}`);
+  console.log(`  held out, median of runs: ${heldB ?? '-'} -> ${heldA ?? '-'}${holds ? ', holds' : ', fell'}`);
+  console.log(`  => ${keep ? 'KEEP' : 'REVERT'}, if SKILL.md is no longer (check with git diff --stat)`);
+}
+const report = { at: new Date().toISOString(), runs: runs.map((r) => ({ ...r, ...total(r.name) })), summary, bar, results };
 if (opt('json')) writeFileSync(opt('json'), JSON.stringify(report, null, 2));
 if (opt('html')) {
   const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
