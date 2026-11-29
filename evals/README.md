@@ -134,6 +134,8 @@ whether it was kept. Briefs: build-beginner, regress-profile, regress-members, t
 | 2026-11-29 | grader: colours reported as `oklch()` were read as rgb (white counted as a filled button); round avatars counted as tags | baseline 94.7 (92.9 to 96.4) | baseline 98.2 (96.4 to 100) | grader fixed; no skill failure recurred |
 | 2026-11-29 | antheo-build trimmed 195 to 187 lines (two prose sections folded into pointers) | 92.9 (92.9 to 92.9) | 94.7 (92.9 to 96.4) | reverted: Haiku fell below its spread |
 | 2026-11-29 | rule 10: a `<select>` takes `.field`, never `.btn` (a role picker dressed as a button has no visible edge) | 94.7 (92.9 to 96.4) | 98.2 (96.4 to 100) | reverted: no rise; the select still appeared in 1 of 4 members pages, as at baseline |
+| 2026-11-29 | rule 21: the gate's offline command in the rule itself (one agent at a time, so gates don't share state) | 96.4 (96.4 to 96.4) | 100 (100 to 100) | reverted: on the top of the spread, not past it, and 0 of 4 agents ran the gate, so the rise is noise |
 
-Next: none of the agents ran the gate, which catches that select; one said it needs the network. Put the gate's
-offline command in rule 21 itself, and measure whether agents run it.
+Next: words in a rule don't make an agent run a tool. Across 16 runs no agent armed the gate. Either the gate runs
+for the agent (a hook, as Claude Code's Stop hook does, or the harness running `gate check` after the build and
+handing back what it lists), or the briefs measure the skill without it.
