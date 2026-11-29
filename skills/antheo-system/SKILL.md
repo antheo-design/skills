@@ -154,14 +154,21 @@ add to `design/taste.md`:
 Rule: cards and inputs use --radius-sm (6px), not --radius-lg; pills only for badges.
 Why (their words): "everything looks like a toy"
 Scope: whole app        Source: correction on the settings page
+Hits: 1 (2026-11-14)
 ```
 
 1. Write the rule, not the incident, and keep their words: they carry the intent to cases the rule doesn't cover.
 2. Praise counts too: "I love the tin drawing" becomes a rule about what is welcome.
 3. Scope it: whole app, a section or one screen; never widen a one-screen remark.
 4. Newer wins: update the old entry with the date; never keep two rules that disagree.
-5. The third rule touching the same value changes the token instead, noted in `design/system.md`.
-6. Say which rules you applied in your output.
+5. **Count hits.** A hit is the same miss again: the person corrects it again, or a review or system eval finds it.
+   Add one to `Hits:` with the date.
+6. **Third hit: graduate it into code** when a machine can check it: a lint rule or the values ratchet for a raw
+   value, a token when it is one value (three rules on one value count too), a prop or variant for a missing state.
+   See the check fail once on a planted violation; a family's rule also passes a system eval at 0 or 1 cells.
+7. **Then shrink the entry** to its title, `Enforced by: <the check>` and their words; the check carries the rule.
+   Taste no machine can check ("less playful") stays prose, sharpened with the miss that broke it.
+8. Say which rules you applied in your output.
 
 ## Eval the system
 
@@ -193,7 +200,7 @@ every change has an owner, and adoption is measured by the screens moved, not th
 - [ ] A behaviour contract met and the parity audit done before each component replacement; request diffs empty
 - [ ] The ratchet runs in CI, and it and every added check has been seen failing once
 - [ ] One screen or component per commit from a logged checkpoint; nothing from the never-list run
-- [ ] Every correction recorded as a scoped rule in the person's words
+- [ ] Every correction recorded as a scoped rule in the person's words, hits counted; a third hit graduated into a check
 - [ ] A system eval, when asked: recurring failures fixed in the system, the re-run at 0 or 1 cells each, the gallery gone
 - [ ] Checked against every habit in `references/habits.md`
 

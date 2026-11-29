@@ -1,6 +1,6 @@
 # Evals
 
-Twenty-one briefs, one per skill, each with checks that are measured rather than judged by eye, and for six of them (build, direction, components, data, writing, mobile) the same brief worded twice more: once as a beginner would ask (vague, casual) and once as a senior would (every constraint named), with the same checks. Run every brief twice with the same agent and model: once with no design skill, once reading only the skill it tests. Then grade both folders. A skill earns its place when its side passes more checks and doesn't fail any check that the plain side passes.
+Twenty-one briefs, one per skill, each with checks that are measured rather than judged by eye, and for six of them (build, direction, components, data, writing, mobile) the same brief worded twice more: once as a beginner would ask (vague, casual) and once as a senior would (every constraint named), with the same checks. Run every brief twice with the same agent and model: once with no design skill, once reading only the skill it tests. Then grade both folders. Two more briefs are regressions, real misses from real builds, and three are held out to check that a change helps beyond what it was tuned on. A skill earns its place when its side passes more checks and doesn't fail any check that the plain side passes.
 
 ```
 evals.json      the briefs and what each must show
@@ -16,29 +16,24 @@ Run the grader from the project root, where `playwright-core` and `axe-core` are
 1. Make two empty folders, for example `evals-out/without` and `evals-out/with`.
 2. For each brief in `evals.json`, start a **fresh** session for each side, so neither side sees the other's work.
 
-   **Without:**
+   The agent never sees `evals.json`: it holds the checks, and a side that reads them is being told the answers.
+   `node evals/run.mjs brief <id>` prints the prompt to give it (the brief and its rules, nothing measured),
+   with `<out>` for the side's folder.
 
-   ```
-   Read evals/evals.json. Do the brief with id "<id>", following its "rules".
-   Do not open anything under skills/antheo-* or any other design skill.
-   Write the result to evals-out/without/<id>/index.html (or answer.md for an answer brief).
-   ```
+   **Without:** the printed prompt, with `<out>` set to `evals-out/without`, and one line more:
+   `Do not open anything under skills/antheo-* or any other design skill.`
 
-   **With:**
-
-   ```
-   Read skills/antheo-<skill>/SKILL.md and follow it, reading its references when it says to.
-   Then read evals/evals.json and do the brief with id "<id>", following its "rules".
-   Write the result to evals-out/with/<id>/index.html (or answer.md for an answer brief).
-   ```
+   **With:** first `Read skills/antheo-<skill>/SKILL.md and follow it, reading its references when it says to.`, then
+   the printed prompt with `<out>` set to `evals-out/with`.
 
    Use the `skill` field for `<skill>` (build, direction, tokens and so on). In Codex: `codex exec "<prompt>"`, one call per brief and side. In Claude Code: `claude -p "<prompt>"`.
 
    Codex can also run all of a side in one loop:
 
    ```sh
-   for id in $(node -e "require('./evals/evals.json').evals.forEach(e=>console.log(e.id))"); do
-     codex exec "Read evals/evals.json. Do the brief with id \"$id\", following its rules. Do not open anything under skills/antheo-*. Write the result to evals-out/without/$id/ (index.html, or answer.md for an answer brief)."
+   for id in $(node evals/run.mjs brief --list | cut -d' ' -f1); do
+     codex exec "$(node evals/run.mjs brief $id | sed 's#<out>#evals-out/without#')
+   Do not open anything under skills/antheo-* or any other design skill."
    done
    ```
 
@@ -50,7 +45,39 @@ Run the grader from the project root, where `playwright-core` and `axe-core` are
 
    It prints one line per brief and a total per side. The HTML report has every check with what was measured: green passed, red failed, grey couldn't be checked.
 
-4. Run each side three times if you can (`with-1`, `with-2` and so on). One run per side is noise: a brief that passes once and fails twice hasn't been learned.
+4. Run each side at least twice (`with-1`, `with-2` and so on) and grade them together:
+
+   ```sh
+   node evals/run.mjs evals-out/with-1,evals-out/with-2 --baseline evals-out/without-1,evals-out/without-2
+   ```
+
+   Each side then shows its mean, the spread between its runs, and the checks that pass in one run and fail in
+   another. One run per side is noise: a brief that passes once and fails twice hasn't been learned.
+
+5. Run it with two models: the one you use, and a smaller, faster one (Haiku, Flash, a mini). Strong models clear
+   many checks with or without a skill; the smaller model shows whether a skill's rules survive being read quickly.
+   Grade each model on its own.
+
+## Changing a skill from a result
+
+One change per round: sharpen or move up one rule, or turn one prose rule into a check in the gate. Keep it only
+when both hold:
+
+- the skill side's tuning score rises on both models by more than the spread between its own runs, and the held-out
+  score doesn't fall;
+- the skill's `SKILL.md` is no longer than before.
+
+Otherwise revert it. Write each round in one line (the change, the scores before and after on each model, kept or
+reverted) so the next round starts from the record, not from memory.
+
+## Held-out and regression briefs
+
+**Held out** (`"heldout": true`, marked by `brief --list`): totalled apart. Never read their results while changing a
+skill, and never change a skill to raise them; they show whether a change helps briefs it wasn't tuned on.
+
+**Regression** (`"source": "regression"`, with `"from"` saying where the miss happened): a real miss from a real
+project, kept for good. When a person corrects the same thing in a build twice, write it as a brief here with
+the checks that would have caught it.
 
 ## Beginner and senior wordings
 
@@ -76,6 +103,10 @@ want, and its defaults need to do that work instead.
 | `contrast`, `axe-clean` | axe-core in the page |
 | `focus-visible` | Tab through up to eight stops; each must show an outline or ring |
 | `one-left-edge` | left edges of the headings, fields and buttons |
+| `card-no-outline` | every container over 240×100 that holds a field or button: none with a visible border |
+| `tags-max` | short text in a pill (corner at least 40% of its height) with its own fill or edge, outside controls |
+| `no-italic`, `no-title-period` | italic text anywhere; a heading or legend that ends in a period |
+| `no-floating-column` | all the text together: under 70% of the window wide, centred, with empty sides fails |
 | `no-overflow` | no sideways scroll at the given widths |
 | `menu-opens`, `open-duration`, `no-linear-or-ease-in-open` | press the first button, find the menu holding "Newest first", read its computed transition |
 | `label-steps`, `no-layout-shift` | press the button and sample its label and size every 120ms |
@@ -91,4 +122,4 @@ Add an entry to `evals.json` with an `id`, the `skill` it tests, a `type` (`visu
 
 ## Results
 
-`results/2026-11-live-run/` holds a full run of the six briefs that have beginner and senior wordings, one run per side: `report.html` and `report.json` (every check with what was measured), `results.html`, the pages each side wrote (`with/`, `without/`) and screenshots of each in light and dark (`shots/`).
+`results/2026-11-live-run/` holds a full run of the six briefs that have beginner and senior wordings, one run per side: `report.html` and `report.json` (every check with what was measured), `results.html`, the pages each side wrote (`with/`, `without/`) and screenshots of each in light and dark (`shots/`). It was run before the briefs were hidden from the agents, so both sides could read the checks; treat it as a record, not a score.

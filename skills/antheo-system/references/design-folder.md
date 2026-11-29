@@ -53,7 +53,15 @@ Read before every build. Newest first. Each rule has a scope; newer rules replac
 Rule: <the rule, specific enough to apply>
 Why (their words): "<quote>"
 Scope: whole app | <section> | <screen>      Source: <correction | praise | review> on <where>
+Hits: <n> (<date of each>)
+
+## <date> · <short title>                      (graduated: a check carries it now)
+Enforced by: <lint rule | values ratchet | token | prop>, in <file>
+Why (their words): "<quote>"
 ```
+
+A hit is the same miss again (a repeat correction, a review or system eval finding). The third hit graduates a
+rule a machine can check into code; once the check has been seen failing, the entry shrinks to the second form.
 
 Examples of well-written entries:
 
@@ -62,6 +70,7 @@ Examples of well-written entries:
 Rule: cards and inputs use --radius-sm (6px); full pills only for badges and toggles.
 Why (their words): "everything looks like a toy"
 Scope: whole app      Source: correction on settings
+Hits: 2 (2026-11-14, 2026-11-20)
 
 ## 2026-11-12 · Drawn objects are welcome
 Rule: heroes and empty states may use a drawn object from the subject (flat fills, one stroke weight).
@@ -72,6 +81,10 @@ Scope: marketing pages and empty states      Source: praise on the landing page
 Rule: avoid the cream paper + dark brown band + orange accent combination; take field and signal from different nouns.
 Why (their words): "every page looks the same now"
 Scope: whole app      Source: review of five pages
+
+## 2026-11-03 · Muted text from the token, never a grey typed in
+Enforced by: lint rule no-raw-color in eslint.config.mjs, and the values ratchet in CI
+Why (their words): "why are there four greys on one card?"
 ```
 
 ## design/migration.md

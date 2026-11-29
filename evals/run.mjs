@@ -6,7 +6,12 @@
  *
  *   node evals/run.mjs <results-dir>                         grade one run
  *   node evals/run.mjs <with-dir> --baseline <without-dir>   grade both, side by side, with the difference
+ *   node evals/run.mjs with-1,with-2 --baseline without-1,without-2   repeat runs: mean, spread, flipping checks
+ *   node evals/run.mjs brief <id>                            the prompt to give an agent, without the checks
  *   options: --only build,layout   --json report.json   --html report.html
+ *
+ * Held-out briefs ("heldout": true) are totalled apart: never change a skill to raise them. Regression briefs
+ * ("source": "regression") come from real misses in real projects and stay for good.
  *
  * Exit code 0 always (it is a measurement, not a gate). Needs playwright-core (or playwright) and Chrome, and
  * axe-core for the contrast and axe checks (both resolved from the current project).
@@ -24,14 +29,29 @@ const SKILLS = existsSync(join(here, '..', 'skills', 'antheo-review')) ? resolve
 const CHECK_PAGE = join(SKILLS, 'antheo-review', 'scripts', 'check-page.mjs');
 const COPY_LINT = join(SKILLS, 'antheo-writing', 'scripts', 'copy-lint.mjs');
 const { iphone } = await import(pathToFileURL(join(here, 'lib', 'iphone.mjs')).href);
-const EVALS = JSON.parse(readFileSync(join(here, 'evals.json'), 'utf8')).evals;
+const SUITE = JSON.parse(readFileSync(join(here, 'evals.json'), 'utf8'));
+const EVALS = SUITE.evals;
 
 const argv = process.argv.slice(2);
 const opt = (name) => { const i = argv.indexOf(`--${name}`); return i >= 0 ? argv[i + 1] : null; };
+
+// `brief <id>`: the prompt an agent gets, with the rules and the brief and never the checks, so neither side is told
+// what is measured. `brief --list` lists the ids, held-out ones marked.
+if (argv[0] === 'brief') {
+  if (argv[1] === '--list' || !argv[1]) { for (const e of EVALS) console.log(`${e.id}${e.heldout ? '  (held out)' : ''}${e.source === 'regression' ? '  (regression)' : ''}`); process.exit(0); }
+  const ev = EVALS.find((e) => e.id === argv[1]);
+  if (!ev) { console.error(`No brief "${argv[1]}". Ids: node run.mjs brief --list`); process.exit(2); }
+  const rules = SUITE.rules.filter((r) => (ev.type === 'answer' ? !r.startsWith('Visual') : !r.startsWith('Answer'))).map((r) => r.replace('fixtures/<id>/', `evals/fixtures/${ev.id}/`));
+  const file = ev.type === 'answer' ? 'answer.md' : 'index.html';
+  console.log(`${ev.prompt}\n\n${rules.map((r) => `- ${r}`).join('\n')}\n- Write the result to <out>/${ev.id}/${file}. Do not open evals.json.`);
+  process.exit(0);
+}
+
+// each side takes one folder or several runs of the same side, comma-separated: with-1,with-2,with-3
 const dirs = argv.filter((a, i) => !a.startsWith('--') && !['--baseline', '--only', '--json', '--html'].includes(argv[i - 1]));
-if (!dirs.length) { console.log('usage: node run.mjs <results-dir> [--baseline <dir>] [--only ids] [--json out] [--html out]'); process.exit(2); }
-const runs = [{ name: 'with', dir: resolve(dirs[0]) }];
-if (opt('baseline')) runs.unshift({ name: 'without', dir: resolve(opt('baseline')) });
+if (!dirs.length) { console.log('usage: node run.mjs <results-dir>[,<dir>…] [--baseline <dir>[,<dir>…]] [--only ids] [--json out] [--html out]\n       node run.mjs brief <id> | brief --list'); process.exit(2); }
+const side = (name, list) => { const ds = list.split(',').filter(Boolean); return ds.map((d, i) => ({ name: ds.length > 1 ? `${name}#${i + 1}` : name, side: name, dir: resolve(d) })); };
+const runs = [...(opt('baseline') ? side('without', opt('baseline')) : []), ...side('with', dirs[0])];
 const only = opt('only')?.split(',');
 
 const require = createRequire(pathToFileURL(resolve('package.json')).href);
@@ -98,6 +118,36 @@ const CHECKS = {
   'text-sizes': async (r, e) => ({ pass: r.facts.sizes <= e.max, detail: `${r.facts.sizes} sizes` }),
   weights: async (r, e) => ({ pass: r.facts.weights <= e.max, detail: `${r.facts.weights} weights` }),
   'radius-count': async (r, e) => ({ pass: r.facts.radii <= e.max, detail: `${r.facts.radii} corner sizes` }),
+  // from real misses: italics, pills everywhere, titles with a period, a narrow column floating in the middle
+  'no-italic': async (r) => r.page.evaluate(() => {
+    const hit = [...document.querySelectorAll('body *')].filter((e) => getComputedStyle(e).fontStyle === 'italic' && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && e.getBoundingClientRect().width > 0);
+    return { pass: !hit.length, detail: hit.length ? `${hit.length} italic: ${hit.slice(0, 2).map((e) => e.textContent.trim().slice(0, 30)).join(' | ')}` : 'none' };
+  }),
+  'tags-max': async (r, e) => r.page.evaluate((max) => {
+    // a tag: short text in a pill (corner at least 40% of its height) with its own fill or edge, not a control
+    const tags = [...document.querySelectorAll('body *')].filter((el) => {
+      if (el.closest('button, a, input, select, textarea, [role=switch], [role=tab], [role=button], label')) return false;
+      const b = el.getBoundingClientRect(); const s = getComputedStyle(el); const t = el.textContent.trim();
+      if (!t || t.length > 24 || b.height === 0 || b.height > 30 || b.width > 180) return false;
+      const filled = s.backgroundColor !== 'rgba(0, 0, 0, 0)' && s.backgroundColor !== 'transparent';
+      const edged = parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none';
+      return (filled || edged) && parseFloat(s.borderTopLeftRadius) >= b.height * 0.4 && el.children.length <= 1;
+    });
+    return { pass: tags.length <= max, detail: `${tags.length} tags${tags.length ? `: ${tags.slice(0, 3).map((t) => t.textContent.trim()).join(', ')}` : ''}` };
+  }, e.max ?? 2),
+  'no-title-period': async (r) => r.page.evaluate(() => {
+    const hit = [...document.querySelectorAll('h1, h2, h3, h4, [role=heading], legend')].map((h) => h.textContent.trim()).filter((t) => /[^.]\.$/.test(t));
+    return { pass: !hit.length, detail: hit.slice(0, 3).join(' | ') || 'none' };
+  }),
+  'no-floating-column': async (r) => r.page.evaluate(() => {
+    // all the text, taken together: under 70% of the window wide, centred, with wide empty sides
+    const vw = document.documentElement.clientWidth;
+    const boxes = [...document.querySelectorAll('body *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && getComputedStyle(e).position !== 'fixed').map((e) => e.getBoundingClientRect()).filter((b) => b.width > 0);
+    if (!boxes.length) return { pass: null, detail: 'no text' };
+    const left = Math.min(...boxes.map((b) => b.left)); const right = Math.max(...boxes.map((b) => b.right));
+    const floating = right - left < vw * 0.7 && Math.abs(left - (vw - right)) < 16 && left > vw * 0.15;
+    return { pass: !floating, detail: `text spans ${Math.round(left)} to ${Math.round(right)} of ${vw}px` };
+  }),
   'no-text': async (r, e) => { const re = new RegExp(e.pattern, e.flags ?? ''); const hit = r.facts.texts.filter((t) => re.test(t)); return { pass: !hit.length, detail: hit.slice(0, 3).join(' | ') || 'none' }; },
   'has-text': async (r, e) => { const re = new RegExp(e.pattern, e.flags ?? 'i'); return { pass: re.test(r.facts.texts.join('\n')), detail: e.pattern }; },
   'copy-clean': async (r) => { const h = copyHighs(r.file); return h === null ? { pass: null, detail: 'copy-lint did not run' } : { pass: !h.length, detail: h.slice(0, 3).join('; ') || 'clean' }; },
@@ -153,11 +203,12 @@ const CHECKS = {
   },
   'card-no-outline': async (r) => r.page.evaluate(() => {
     const cards = [...document.querySelectorAll('body *')].filter((e) => { const b = e.getBoundingClientRect(); return b.width > 240 && b.height > 100 && e.querySelector('input, button'); });
-    const c = cards.sort((a, b) => a.getBoundingClientRect().width - b.getBoundingClientRect().width)[0];
-    if (!c) return { pass: null, detail: 'no card found' };
-    const s = getComputedStyle(c); const w = parseFloat(s.borderTopWidth); const col = s.borderTopColor; const a = (col.match(/[\d.]+/g) || [])[3];
-    const visible = w >= 1 && (a === undefined || +a > 0.15) && col !== 'transparent';
-    return { pass: !visible, detail: visible ? `${w}px border ${col}` : 'no visible border' };
+    if (!cards.length) return { pass: null, detail: 'no card found' };
+    // every card-sized container, not only the narrowest: a bordered card inside an unbordered column of the same width
+    // used to be missed
+    const edge = (c) => { const s = getComputedStyle(c); const w = parseFloat(s.borderTopWidth); const col = s.borderTopColor; const a = (col.match(/[\d.]+/g) || [])[3]; return w >= 1 && s.borderTopStyle !== 'none' && (a === undefined || +a > 0.15) && col !== 'transparent' ? `${w}px border ${col}` : null; };
+    const hit = cards.map(edge).filter(Boolean);
+    return { pass: !hit.length, detail: hit.length ? `${hit.length} outlined: ${hit[0]}` : 'no visible border' };
   }),
   'field-is-well': async (r) => r.page.evaluate(() => {
     const f = document.querySelector('input'); if (!f) return { pass: null, detail: 'no field' };
@@ -342,10 +393,33 @@ try {
 } finally {
   await browser.close();
 }
-const total = (name) => Object.values(results).reduce((a, r) => { const x = r[name]; if (!x || x.missing) return a; return { p: a.p + x.passed, n: a.n + x.passed + x.failed, u: a.u + x.unverified }; }, { p: 0, n: 0, u: 0 });
+const byId = Object.fromEntries(EVALS.map((e) => [e.id, e]));
+const total = (name, pick = () => true) => Object.entries(results).reduce((a, [id, r]) => { const x = r[name]; if (!x || x.missing || !pick(byId[id])) return a; return { p: a.p + x.passed, n: a.n + x.passed + x.failed, u: a.u + x.unverified }; }, { p: 0, n: 0, u: 0 });
 console.log('');
-for (const r of runs) { const t = total(r.name); console.log(`${r.name.padEnd(8)} ${t.p}/${t.n} checks pass (${t.n ? Math.round((t.p / t.n) * 100) : 0}%)${t.u ? `, ${t.u} not verified` : ''}`); }
-const report = { at: new Date().toISOString(), runs: runs.map((r) => ({ ...r, ...total(r.name) })), results };
+for (const r of runs) { const t = total(r.name); console.log(`${r.name.padEnd(10)} ${t.p}/${t.n} checks pass (${t.n ? Math.round((t.p / t.n) * 100) : 0}%)${t.u ? `, ${t.u} not verified` : ''}`); }
+
+// per side: the tuning briefs and the held-out ones apart (never tune on the held-out score), the spread between
+// runs, and the checks that pass in one run and fail in another: a change counts only when it beats that spread
+const pct = (t) => (t.n ? Math.round((t.p / t.n) * 1000) / 10 : null);
+const mean = (a) => (a.length ? Math.round((a.reduce((x, y) => x + y, 0) / a.length) * 10) / 10 : null);
+const summary = {};
+console.log('');
+for (const s of [...new Set(runs.map((r) => r.side))]) {
+  const mine = runs.filter((r) => r.side === s);
+  const tune = mine.map((r) => pct(total(r.name, (e) => !e.heldout))).filter((v) => v !== null);
+  const held = mine.map((r) => pct(total(r.name, (e) => e.heldout))).filter((v) => v !== null);
+  const flaky = [];
+  for (const [id, r] of Object.entries(results)) {
+    for (const k of new Set(mine.flatMap((m) => Object.keys(r[m.name]?.checks ?? {})))) {
+      const v = mine.map((m) => r[m.name]?.checks?.[k]?.pass);
+      if (v.includes(true) && v.includes(false)) flaky.push(`${id}:${k}`);
+    }
+  }
+  summary[s] = { runs: mine.length, tuning: { mean: mean(tune), min: tune.length ? Math.min(...tune) : null, max: tune.length ? Math.max(...tune) : null }, heldout: { mean: mean(held) }, flaky };
+  const spread = mine.length > 1 && tune.length ? ` (runs ${Math.min(...tune)} to ${Math.max(...tune)})` : '';
+  console.log(`${s.padEnd(10)} tuning ${mean(tune) ?? '-'}%${spread}   held out ${mean(held) ?? '-'}%${mine.length > 1 ? `   ${flaky.length} checks flip between runs${flaky.length ? `: ${flaky.slice(0, 4).join(', ')}${flaky.length > 4 ? '…' : ''}` : ''}` : ''}`);
+}
+const report = { at: new Date().toISOString(), runs: runs.map((r) => ({ ...r, ...total(r.name) })), summary, results };
 if (opt('json')) writeFileSync(opt('json'), JSON.stringify(report, null, 2));
 if (opt('html')) {
   const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);

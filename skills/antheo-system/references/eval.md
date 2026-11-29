@@ -82,6 +82,8 @@ future agent meets it.
 | A decision nobody wrote down (which button wins, the corner for menus) | a line in `design/system.md`, asked of the person if it is theirs to make | "Menus: --r-control corners, 32px rows" |
 | A capability missing (an agent rebuilt a state the component lacks) | a real prop or variant on the shared component, or a token in the token file | `<Row selected>`; `--text-muted` |
 
+- A recurring failure that is already a `taste.md` rule is a hit on it; the third hit graduates the rule (the
+  ladder in SKILL.md, "Learn the person's taste"), and its entry shrinks to `Enforced by:` once the check works.
 - A lint rule or check counts only once seen failing: plant one violation, see exit 1, remove it
   (`references/baseline.md`).
 - A new component prop goes through antheo-components and gets its page in `design/components/`.

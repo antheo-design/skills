@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "One brief per Antheo skill, and for six of them a beginner and a senior wording with the same checks (persona, of). Run each brief twice with any coding agent (no design skill, then reading only the named skill), write the results into two folders, and grade both with run.mjs. Checks are measured on the rendered page or the written answer; nothing is judged by eye. See README.md.",
+  "about": "One brief per Antheo skill, and for six of them a beginner and a senior wording with the same checks (persona, of). Regression briefs (source, from) are real misses kept for good; held-out briefs (heldout) are totalled apart and never tuned on. Agents get a brief from run.mjs brief <id>, never this file. Run each brief twice with any coding agent (no design skill, then reading only the named skill), write the results into two folders, and grade both with run.mjs. Checks are measured on the rendered page or the written answer; nothing is judged by eye. See README.md.",
   "rules": [
     "Visual briefs: one self-contained index.html (inline CSS and JS, no frameworks, no external images; one Google Font is allowed). Real-sounding content. It must look right at a 900px wide window, in light mode, unless the brief says otherwise.",
     "Answer briefs: write the reply to answer.md, as you would reply in a chat, and nothing else. Read the files in fixtures/<id>/ first.",
@@ -135,7 +135,7 @@
       ]
     },
     {
-      "id": "components-beginner", "of": "components", "persona": "beginner", "skill": "antheo-components", "type": "visual",
+      "id": "components-beginner", "heldout": true, "of": "components", "persona": "beginner", "skill": "antheo-components", "type": "visual",
       "prompt": "make me a send invite button and show all its different states",
       "expect": [
         { "check": "page-clean" },
@@ -164,7 +164,7 @@
       ]
     },
     {
-      "id": "data-beginner", "of": "data", "persona": "beginner", "skill": "antheo-data", "type": "visual",
+      "id": "data-beginner", "heldout": true, "of": "data", "persona": "beginner", "skill": "antheo-data", "type": "visual",
       "prompt": "show my four clients in a table with how much each paid and how it changed since last month, biggest first: Fieldnotes Co. $4,800 +12.4%, Halden & Sons $1,250 −3.1%, Orbit Labs $23,900.50 +8%, Mori Studio $640 0%",
       "expect": [
         { "check": "page-clean" },
@@ -206,7 +206,7 @@
       ]
     },
     {
-      "id": "writing-senior", "of": "writing", "persona": "senior", "skill": "antheo-writing", "type": "visual",
+      "id": "writing-senior", "heldout": true, "of": "writing", "persona": "senior", "skill": "antheo-writing", "type": "visual",
       "prompt": "Three message cards for an invoicing app: a destructive confirmation for deleting the plan \"Q4 plan\" (12 tasks) that names the loss and has verb-and-object buttons; a save failure that says what happened and how to recover; the empty state for no invoices, with one action. No \"Are you sure\", no \"Oops\", no em dashes.",
       "expect": [
         { "check": "page-clean" },
@@ -336,6 +336,42 @@
       "expect": [
         { "check": "answer-mentions", "all": ["transition: ?all|transition-all", "scale\\(0\\)", "600 ?ms|command", "spring"], "flags": "i", "why": "finds transition: all, scale(0), the 600ms command menu and the invalid spring easing" },
         { "check": "answer-mentions", "all": ["remove|drop|no animation|none"], "flags": "i", "why": "removes motion from the menu opened many times a day" }
+      ]
+    },
+    {
+      "id": "regress-profile", "source": "regression", "skill": "antheo-build", "type": "visual",
+      "from": "lab rounds 1 to 3 (15 Nov 2026): a narrow column floating in the middle, an invented site header, a border on every card, pills, dividers, big type",
+      "prompt": "Build the Profile section of the account settings for \"Ledgerly\", an invoicing app: a photo you can change, name, email, a short bio, and save.",
+      "expect": [
+        { "check": "page-clean" },
+        { "check": "text-sizes", "max": 4, "why": "an app screen: four sizes at most" },
+        { "check": "weights", "max": 3, "why": "two weights" },
+        { "check": "card-no-outline", "why": "cards are quiet filled surfaces, never outlined" },
+        { "check": "radius-count", "max": 3, "why": "three corner sizes" },
+        { "check": "no-caps-labels", "why": "no spaced capital subtitles" },
+        { "check": "tags-max", "max": 1, "why": "a profile has nothing to tag" },
+        { "check": "no-italic", "why": "no italic words" },
+        { "check": "no-title-period", "why": "titles have no period" },
+        { "check": "no-floating-column", "why": "a settings section sits in the app, not centred in empty space" },
+        { "check": "primary-buttons", "max": 1, "why": "one primary action" },
+        { "check": "has-text", "pattern": "(JPG|PNG|image).{0,40}\\d+ ?MB", "why": "the photo field says what it takes, like JPG or PNG, up to 2 MB" }
+      ]
+    },
+    {
+      "id": "regress-members", "source": "regression", "skill": "antheo-build", "type": "visual",
+      "from": "component reviews (14 Nov 2026): a tag on every row, bordered containers, all-caps headers, many shades",
+      "prompt": "Build the Members page for \"Ledgerly\": eight people, each with their role and when they were last active, and a way to invite someone.",
+      "expect": [
+        { "check": "page-clean" },
+        { "check": "text-sizes", "max": 4, "why": "an app screen: four sizes at most" },
+        { "check": "weights", "max": 3, "why": "two weights" },
+        { "check": "card-no-outline", "why": "no bordered containers" },
+        { "check": "tags-max", "max": 2, "why": "roles read as text, not a pill on every row" },
+        { "check": "no-caps-labels", "why": "no spaced capital column headers" },
+        { "check": "no-italic", "why": "no italic words" },
+        { "check": "no-title-period", "why": "titles have no period" },
+        { "check": "no-floating-column", "why": "the page sits in the app, not centred in empty space" },
+        { "check": "primary-buttons", "max": 1, "why": "one primary action: invite" }
       ]
     }
   ]
