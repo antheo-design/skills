@@ -1,0 +1,770 @@
+{
+  "at": "2026-11-29T17:49:59.616Z",
+  "runs": [
+    {
+      "name": "with#1",
+      "side": "with",
+      "dir": "pages/sonnet-b5-1",
+      "p": 48,
+      "n": 49,
+      "u": 0
+    },
+    {
+      "name": "with#2",
+      "side": "with",
+      "dir": "pages/sonnet-b5-2",
+      "p": 48,
+      "n": 49,
+      "u": 0
+    },
+    {
+      "name": "with#3",
+      "side": "with",
+      "dir": "pages/sonnet-b5-3",
+      "p": 49,
+      "n": 49,
+      "u": 0
+    }
+  ],
+  "summary": {
+    "with": {
+      "runs": 3,
+      "tuning": {
+        "mean": 98.3,
+        "min": 97.4,
+        "max": 100
+      },
+      "heldout": {
+        "mean": 100
+      },
+      "flaky": [
+        "regress-members:page-clean"
+      ]
+    }
+  },
+  "bar": null,
+  "results": {
+    "build-beginner": {
+      "with#1": {
+        "checks": {
+          "page-clean": {
+            "rules": [],
+            "pass": true,
+            "detail": "score 100"
+          },
+          "text-sizes": {
+            "pass": true,
+            "detail": "4 sizes"
+          },
+          "weights": {
+            "pass": true,
+            "detail": "2 weights"
+          },
+          "switches-named": {
+            "pass": true,
+            "detail": "3/3 named"
+          },
+          "no-text": {
+            "pass": true,
+            "detail": "none"
+          },
+          "primary-buttons": {
+            "pass": true,
+            "detail": "0 filled"
+          }
+        },
+        "passed": 6,
+        "failed": 0,
+        "unverified": 0
+      },
+      "with#2": {
+        "checks": {
+          "page-clean": {
+            "rules": [],
+            "pass": true,
+            "detail": "score 100"
+          },
+          "text-sizes": {
+            "pass": true,
+            "detail": "4 sizes"
+          },
+          "weights": {
+            "pass": true,
+            "detail": "2 weights"
+          },
+          "switches-named": {
+            "pass": true,
+            "detail": "3/3 named"
+          },
+          "no-text": {
+            "pass": true,
+            "detail": "none"
+          },
+          "primary-buttons": {
+            "pass": true,
+            "detail": "0 filled"
+          }
+        },
+        "passed": 6,
+        "failed": 0,
+        "unverified": 0
+      },
+      "with#3": {
+        "checks": {
+          "page-clean": {
+            "rules": [],
+            "pass": true,
+            "detail": "score 100"
+          },
+          "text-sizes": {
+            "pass": true,
+            "detail": "3 sizes"
+          },
+          "weights": {
+            "pass": true,
+            "detail": "2 weights"
+          },
+          "switches-named": {
+            "pass": true,
+            "detail": "3/3 named"
+          },
+          "no-text": {
+            "pass": true,
+            "detail": "none"
+          },
+          "primary-buttons": {
+            "pass": true,
+            "detail": "0 filled"
+          }
+        },
+        "passed": 6,
+        "failed": 0,
+        "unverified": 0
+      }
+    },
+    "regress-profile": {
+      "with#1": {
+        "checks": {
+          "page-clean": {
+            "rules": [],
+            "pass": true,
+            "detail": "score 99"
+          },
+          "text-sizes": {
+            "pass": true,
+            "detail": "3 sizes"
+          },
+          "weights": {
+            "pass": true,
+            "detail": "2 weights"
+          },
+          "card-no-outline": {
+            "pass": true,
+            "detail": "no visible border"
+          },
+          "radius-count": {
+            "pass": true,
+            "detail": "3 corner sizes"
+          },
+          "no-caps-labels": {
+            "pass": true,
+            "detail": "0 spaced capital labels"
+          },
+          "tags-max": {
+            "pass": true,
+            "detail": "0 tags"
+          },
+          "no-italic": {
+            "pass": true,
+            "detail": "none"
+          },
+          "no-title-period": {
+            "pass": true,
+            "detail": "none"
+          },
+          "no-floating-column": {
+            "pass": true,
+            "detail": "text spans 52 to 876 of 900px"
+          },
+          "primary-buttons": {
+            "pass": true,
+            "detail": "1 filled"
+          },
+          "has-text": {
+            "pass": true,
+            "detail": "(JPG|PNG|image).{0,40}\\d+ ?MB"
+          }
+        },
+        "passed": 12,
+        "failed": 0,
+        "unverified": 0
+      },
+      "with#2": {
+        "checks": {
+          "page-clean": {
+            "rules": [],
+            "pass": true,
+            "detail": "score 98"
+          },
+          "text-sizes": {
+            "pass": true,
+            "detail": "4 sizes"
+          },
+          "weights": {
+            "pass": true,
+            "detail": "2 weights"
+          },
+          "card-no-outline": {
+            "pass": true,
+            "detail": "no visible border"
+          },
+          "radius-count": {
+            "pass": true,
+            "detail": "3 corner sizes"
+          },
+          "no-caps-labels": {
+            "pass": true,
+            "detail": "0 spaced capital labels"
+          },
+          "tags-max": {
+            "pass": true,
+            "detail": "0 tags"
+          },
+          "no-italic": {
+            "pass": true,
+            "detail": "none"
+          },
+          "no-title-period": {
+            "pass": true,
+            "detail": "none"
+          },
+          "no-floating-column": {
+            "pass": true,
+            "detail": "text spans 52 to 876 of 900px"
+          },
+          "primary-buttons": {
+            "pass": true,
+            "detail": "1 filled"
+          },
+          "has-text": {
+            "pass": true,
+            "detail": "(JPG|PNG|image).{0,40}\\d+ ?MB"
+          }
+        },
+        "passed": 12,
+        "failed": 0,
+        "unverified": 0
+      },
+      "with#3": {
+        "checks": {
+          "page-clean": {
+            "rules": [],
+            "pass": true,
+            "detail": "score 100"
+          },
+          "text-sizes": {
+            "pass": true,
+            "detail": "3 sizes"
+          },
+          "weights": {
+            "pass": true,
+            "detail": "2 weights"
+          },
+          "card-no-outline": {
+            "pass": true,
+            "detail": "no visible border"
+          },
+          "radius-count": {
+            "pass": true,
+            "detail": "3 corner sizes"
+          },
+          "no-caps-labels": {
+            "pass": true,
+            "detail": "0 spaced capital labels"
+          },
+          "tags-max": {
+            "pass": true,
+            "detail": "0 tags"
+          },
+          "no-italic": {
+            "pass": true,
+            "detail": "none"
+          },
+          "no-title-period": {
+            "pass": true,
+            "detail": "none"
+          },
+          "no-floating-column": {
+            "pass": true,
+            "detail": "text spans 52 to 876 of 900px"
+          },
+          "primary-buttons": {
+            "pass": true,
+            "detail": "1 filled"
+          },
+          "has-text": {
+            "pass": true,
+            "detail": "(JPG|PNG|image).{0,40}\\d+ ?MB"
+          }
+        },
+        "passed": 12,
+        "failed": 0,
+        "unverified": 0
+      }
+    },
+    "regress-members": {
+      "with#1": {
+        "checks": {
+          "page-clean": {
+            "rules": [
+              "a field with no visible boundary: its edge and fill are under 3:1 (WCAG 1.4.11)"
+            ],
+            "pass": false,
+            "detail": "a field with no visible boundary: its edge and fill are under 3:1 (WCAG 1.4.11)"
+          },
+          "text-sizes": {
+            "pass": true,
+            "detail": "3 sizes"
+          },
+          "weights": {
+            "pass": true,
+            "detail": "2 weights"
+          },
+          "card-no-outline": {
+            "pass": true,
+            "detail": "no visible border"
+          },
+          "tags-max": {
+            "pass": true,
+            "detail": "0 tags"
+          },
+          "no-caps-labels": {
+            "pass": true,
+            "detail": "0 spaced capital labels"
+          },
+          "no-italic": {
+            "pass": true,
+            "detail": "none"
+          },
+          "no-title-period": {
+            "pass": true,
+            "detail": "none"
+          },
+          "no-floating-column": {
+            "pass": true,
+            "detail": "text spans 24 to 876 of 900px"
+          },
+          "primary-buttons": {
+            "pass": true,
+            "detail": "1 filled"
+          }
+        },
+        "passed": 9,
+        "failed": 1,
+        "unverified": 0
+      },
+      "with#2": {
+        "checks": {
+          "page-clean": {
+            "rules": [
+              "a field with no visible boundary: its edge and fill are under 3:1 (WCAG 1.4.11)"
+            ],
+            "pass": false,
+            "detail": "a field with no visible boundary: its edge and fill are under 3:1 (WCAG 1.4.11)"
+          },
+          "text-sizes": {
+            "pass": true,
+            "detail": "3 sizes"
+          },
+          "weights": {
+            "pass": true,
+            "detail": "2 weights"
+          },
+          "card-no-outline": {
+            "pass": true,
+            "detail": "no visible border"
+          },
+          "tags-max": {
+            "pass": true,
+            "detail": "0 tags"
+          },
+          "no-caps-labels": {
+            "pass": true,
+            "detail": "0 spaced capital labels"
+          },
+          "no-italic": {
+            "pass": true,
+            "detail": "none"
+          },
+          "no-title-period": {
+            "pass": true,
+            "detail": "none"
+          },
+          "no-floating-column": {
+            "pass": true,
+            "detail": "text spans 24 to 876 of 900px"
+          },
+          "primary-buttons": {
+            "pass": true,
+            "detail": "1 filled"
+          }
+        },
+        "passed": 9,
+        "failed": 1,
+        "unverified": 0
+      },
+      "with#3": {
+        "checks": {
+          "page-clean": {
+            "rules": [],
+            "pass": true,
+            "detail": "score 100"
+          },
+          "text-sizes": {
+            "pass": true,
+            "detail": "3 sizes"
+          },
+          "weights": {
+            "pass": true,
+            "detail": "2 weights"
+          },
+          "card-no-outline": {
+            "pass": true,
+            "detail": "no visible border"
+          },
+          "tags-max": {
+            "pass": true,
+            "detail": "0 tags"
+          },
+          "no-caps-labels": {
+            "pass": true,
+            "detail": "0 spaced capital labels"
+          },
+          "no-italic": {
+            "pass": true,
+            "detail": "none"
+          },
+          "no-title-period": {
+            "pass": true,
+            "detail": "none"
+          },
+          "no-floating-column": {
+            "pass": true,
+            "detail": "text spans 24 to 876 of 900px"
+          },
+          "primary-buttons": {
+            "pass": true,
+            "detail": "1 filled"
+          }
+        },
+        "passed": 10,
+        "failed": 0,
+        "unverified": 0
+      }
+    },
+    "build-billing": {
+      "with#1": {
+        "checks": {
+          "page-clean": {
+            "rules": [],
+            "pass": true,
+            "detail": "score 99"
+          },
+          "text-sizes": {
+            "pass": true,
+            "detail": "5 sizes"
+          },
+          "weights": {
+            "pass": true,
+            "detail": "2 weights"
+          },
+          "card-no-outline": {
+            "pass": true,
+            "detail": "no visible border"
+          },
+          "radius-count": {
+            "pass": true,
+            "detail": "3 corner sizes"
+          },
+          "tags-max": {
+            "pass": true,
+            "detail": "0 tags"
+          },
+          "no-caps-labels": {
+            "pass": true,
+            "detail": "0 spaced capital labels"
+          },
+          "tabular-numbers": {
+            "pass": true,
+            "detail": "8/8 figures tabular"
+          },
+          "primary-buttons": {
+            "pass": true,
+            "detail": "0 filled"
+          },
+          "no-title-period": {
+            "pass": true,
+            "detail": "none"
+          },
+          "no-floating-column": {
+            "pass": true,
+            "detail": "text spans 52 to 876 of 900px"
+          }
+        },
+        "passed": 11,
+        "failed": 0,
+        "unverified": 0
+      },
+      "with#2": {
+        "checks": {
+          "page-clean": {
+            "rules": [],
+            "pass": true,
+            "detail": "score 99"
+          },
+          "text-sizes": {
+            "pass": true,
+            "detail": "5 sizes"
+          },
+          "weights": {
+            "pass": true,
+            "detail": "2 weights"
+          },
+          "card-no-outline": {
+            "pass": true,
+            "detail": "no visible border"
+          },
+          "radius-count": {
+            "pass": true,
+            "detail": "3 corner sizes"
+          },
+          "tags-max": {
+            "pass": true,
+            "detail": "1 tags: VISA"
+          },
+          "no-caps-labels": {
+            "pass": true,
+            "detail": "0 spaced capital labels"
+          },
+          "tabular-numbers": {
+            "pass": true,
+            "detail": "14/14 figures tabular"
+          },
+          "primary-buttons": {
+            "pass": true,
+            "detail": "0 filled"
+          },
+          "no-title-period": {
+            "pass": true,
+            "detail": "none"
+          },
+          "no-floating-column": {
+            "pass": true,
+            "detail": "text spans 52 to 876 of 900px"
+          }
+        },
+        "passed": 11,
+        "failed": 0,
+        "unverified": 0
+      },
+      "with#3": {
+        "checks": {
+          "page-clean": {
+            "rules": [],
+            "pass": true,
+            "detail": "score 99"
+          },
+          "text-sizes": {
+            "pass": true,
+            "detail": "5 sizes"
+          },
+          "weights": {
+            "pass": true,
+            "detail": "2 weights"
+          },
+          "card-no-outline": {
+            "pass": true,
+            "detail": "no visible border"
+          },
+          "radius-count": {
+            "pass": true,
+            "detail": "3 corner sizes"
+          },
+          "tags-max": {
+            "pass": true,
+            "detail": "1 tags: VISA"
+          },
+          "no-caps-labels": {
+            "pass": true,
+            "detail": "0 spaced capital labels"
+          },
+          "tabular-numbers": {
+            "pass": true,
+            "detail": "14/14 figures tabular"
+          },
+          "primary-buttons": {
+            "pass": true,
+            "detail": "0 filled"
+          },
+          "no-title-period": {
+            "pass": true,
+            "detail": "none"
+          },
+          "no-floating-column": {
+            "pass": true,
+            "detail": "text spans 52 to 876 of 900px"
+          }
+        },
+        "passed": 11,
+        "failed": 0,
+        "unverified": 0
+      }
+    },
+    "build-invoice": {
+      "with#1": {
+        "checks": {
+          "page-clean": {
+            "rules": [],
+            "pass": true,
+            "detail": "score 99"
+          },
+          "text-sizes": {
+            "pass": true,
+            "detail": "4 sizes"
+          },
+          "weights": {
+            "pass": true,
+            "detail": "2 weights"
+          },
+          "card-no-outline": {
+            "pass": true,
+            "detail": "no visible border"
+          },
+          "tags-max": {
+            "pass": true,
+            "detail": "0 tags"
+          },
+          "numbers-end-aligned": {
+            "pass": true,
+            "detail": "6/6 amount cells end-aligned"
+          },
+          "tabular-numbers": {
+            "pass": true,
+            "detail": "9/9 figures tabular"
+          },
+          "primary-buttons": {
+            "pass": true,
+            "detail": "1 filled"
+          },
+          "no-caps-labels": {
+            "pass": true,
+            "detail": "0 spaced capital labels"
+          },
+          "no-floating-column": {
+            "pass": true,
+            "detail": "text spans 52 to 876 of 900px"
+          }
+        },
+        "passed": 10,
+        "failed": 0,
+        "unverified": 0
+      },
+      "with#2": {
+        "checks": {
+          "page-clean": {
+            "rules": [],
+            "pass": true,
+            "detail": "score 100"
+          },
+          "text-sizes": {
+            "pass": true,
+            "detail": "4 sizes"
+          },
+          "weights": {
+            "pass": true,
+            "detail": "2 weights"
+          },
+          "card-no-outline": {
+            "pass": true,
+            "detail": "no visible border"
+          },
+          "tags-max": {
+            "pass": true,
+            "detail": "0 tags"
+          },
+          "numbers-end-aligned": {
+            "pass": true,
+            "detail": "12/12 amount cells end-aligned"
+          },
+          "tabular-numbers": {
+            "pass": true,
+            "detail": "18/18 figures tabular"
+          },
+          "primary-buttons": {
+            "pass": true,
+            "detail": "1 filled"
+          },
+          "no-caps-labels": {
+            "pass": true,
+            "detail": "0 spaced capital labels"
+          },
+          "no-floating-column": {
+            "pass": true,
+            "detail": "text spans 52 to 876 of 900px"
+          }
+        },
+        "passed": 10,
+        "failed": 0,
+        "unverified": 0
+      },
+      "with#3": {
+        "checks": {
+          "page-clean": {
+            "rules": [],
+            "pass": true,
+            "detail": "score 99"
+          },
+          "text-sizes": {
+            "pass": true,
+            "detail": "4 sizes"
+          },
+          "weights": {
+            "pass": true,
+            "detail": "2 weights"
+          },
+          "card-no-outline": {
+            "pass": true,
+            "detail": "no visible border"
+          },
+          "tags-max": {
+            "pass": true,
+            "detail": "1 tags: Draft"
+          },
+          "numbers-end-aligned": {
+            "pass": true,
+            "detail": "12/12 amount cells end-aligned"
+          },
+          "tabular-numbers": {
+            "pass": true,
+            "detail": "18/18 figures tabular"
+          },
+          "primary-buttons": {
+            "pass": true,
+            "detail": "1 filled"
+          },
+          "no-caps-labels": {
+            "pass": true,
+            "detail": "0 spaced capital labels"
+          },
+          "no-floating-column": {
+            "pass": true,
+            "detail": "text spans 52 to 876 of 900px"
+          }
+        },
+        "passed": 10,
+        "failed": 0,
+        "unverified": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billing · Ledgerly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap">
+<style>
+
+:root {
+  color-scheme: light dark;
+  --bg:       oklch(0.976 0.002 80);
+  --surface:  oklch(1 0 0);
+  --raised:   oklch(1 0 0);
+  --well:     oklch(0.958 0.003 80);
+  --hover:    oklch(0.948 0.003 80);
+  --selected: oklch(0.928 0.004 80);
+  --line:     oklch(0.912 0.004 80);       
+  --text:     oklch(0.215 0.006 80);       
+  --text-2:   oklch(0.475 0.008 80);       
+  --text-3:   oklch(0.6 0.008 80);         
+  --primary:  var(--text);
+  --on-primary: var(--surface);
+  --accent:    oklch(0.55 0.12 160);
+  --on-accent: oklch(1 0 0);
+  --accent-soft: oklch(0.95 0.035 160);    
+  --accent-text: oklch(0.4 0.09 160);      
+  --danger:    oklch(0.53 0.17 27);
+  --success:   oklch(0.5 0.11 155);
+  --warning:   oklch(0.52 0.11 75);        
+  --focus:     var(--text-2);
+  --ink: 0.215 0.006 80;
+  --edge:       0 0 0 1px oklch(var(--ink) / 0.055);
+  --sh-control: 0 0 0 1px oklch(var(--ink) / 0.09), 0 1px 1px oklch(var(--ink) / 0.06);
+  --sh-card:    var(--edge), 0 1px 2px oklch(var(--ink) / 0.05), 0 2px 8px -2px oklch(var(--ink) / 0.06);
+  --sh-lift:    var(--edge), 0 2px 4px -1px oklch(var(--ink) / 0.06), 0 8px 16px -6px oklch(var(--ink) / 0.1);
+  --sh-dialog:  var(--edge), 0 4px 8px -2px oklch(var(--ink) / 0.08), 0 16px 32px -8px oklch(var(--ink) / 0.18);
+  --well-edge:  inset 0 0 0 1px oklch(var(--ink) / 0.06);
+  --backdrop:   oklch(0.2 0.006 80 / 0.32);
+  --wash:       oklch(var(--ink) / 0.05);  
+  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --w-text: 450;
+  --w-strong: 550;
+  --t-meta: 0.75rem;     --l-meta: 1rem;        --k-meta: 0em;         
+  --t-body: 0.8125rem;   --l-body: 1.25rem;     --k-body: 0em;         
+  --t-title: 0.9375rem;  --l-title: 1.375rem;   --k-title: -0.01em;    
+  --t-page: 1.25rem;     --l-page: 1.75rem;     --k-page: -0.015em;    
+  --t-num: 1.75rem;      --l-num: 2rem;         --k-num: -0.02em;      
+  --t-display: 2.25rem;  --l-display: 2.5rem;   --k-display: -0.025em; 
+  --t-field: var(--t-body);   
+  --r-tag: 4px; --r-control: 6px; --r-card: 10px; --r-sheet: 14px; --r-full: 999px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px;
+  --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px; --s-24: 96px;
+  --pad-card: 20px; --gap-section: 32px; --gutter: 24px;
+  --gap-label: 6px; --gap-inline: var(--s-2); --gap-item: var(--s-3); --gap-field: var(--s-4); --gap-group: var(--s-6);
+  --h-control: 2rem; --h-small: 1.75rem; --h-cta: 2.25rem; --h-row: 2.5rem; --h-tag: 1.25rem; --h-bar: 3rem;   
+  --sw-w: 2rem; --sw-h: 1.25rem; --sw-knob: 1rem; --sw-knob-fill: oklch(1 0 0);                                  
+  --w-form: 400px; --w-settings: 680px; --w-pricing: 1040px; --w-data: 1120px;
+  --measure: 32em;                           
+  --page-max: var(--w-data); --page-wide: 1440px; --section: clamp(64px, 8vw, 96px); --section-dense: var(--s-12);
+  --dur-instant: 100ms; --dur-fast: 150ms; --dur-base: 200ms; --dur-open: 250ms; --dur-slow: 300ms; --dur-page: 400ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);      
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);       
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);  
+  --ease-spring: linear(0, 0.0253, 0.0864, 0.1667, 0.2549, 0.344, 0.4294, 0.5085, 0.5801, 0.6437, 0.6995, 0.7478, 0.7892, 0.8245, 0.8544, 0.8796, 0.9007, 0.9183, 0.9329, 0.9451, 0.9551, 0.9633, 0.9701, 0.9757, 0.9802, 0.984, 0.987, 0.9895, 0.9915, 0.9931, 0.9944, 0.9955, 1);
+  --dur-spring: 400ms;
+  --ease-move: var(--ease-out);
+  --dist-xs: 4px; --dist-sm: 8px; --dist-md: 12px; --dist-lg: 24px;
+  --scale-press: 0.97; --scale-pop: 0.96; --scale-tip: 0.98; --scale-leave: 0.98;
+  --blur-xs: 2px; --blur-sm: 4px; --blur-md: 8px;
+  --z-sticky: 10; --z-dropdown: 20; --z-overlay: 30; --z-modal: 40; --z-toast: 50;   
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: oklch(0.145 0.003 80); --surface: oklch(0.19 0.004 80); --raised: oklch(0.235 0.004 80);
+    --well: oklch(0.225 0.004 80); --hover: oklch(0.235 0.004 80); --selected: oklch(0.265 0.005 80);
+    --line: oklch(0.27 0.004 80); --text: oklch(0.95 0.003 80); --text-2: oklch(0.73 0.006 80);
+    --text-3: oklch(0.58 0.006 80); --on-primary: oklch(0.17 0.004 80);
+    --accent: oklch(0.72 0.12 160); --on-accent: oklch(0.17 0.004 80);
+    --accent-soft: oklch(0.27 0.045 160); --accent-text: oklch(0.84 0.1 160);
+    --danger: oklch(0.72 0.14 27); --success: oklch(0.74 0.11 155); --warning: oklch(0.78 0.12 80);
+    --edge: 0 0 0 1px oklch(1 0 0 / 0.06);
+    --sh-control: 0 0 0 1px oklch(1 0 0 / 0.08), 0 1px 1px oklch(0 0 0 / 0.4);
+    --sh-card: var(--edge);
+    --sh-lift: 0 0 0 1px oklch(1 0 0 / 0.09), 0 8px 20px -8px oklch(0 0 0 / 0.6);
+    --sh-dialog: 0 0 0 1px oklch(1 0 0 / 0.09), 0 16px 40px -8px oklch(0 0 0 / 0.7);
+    --well-edge: inset 0 0 0 1px oklch(1 0 0 / 0.05);
+    --backdrop: oklch(0 0 0 / 0.6); --wash: oklch(1 0 0 / 0.06);
+  }
+}
+@media (max-width: 47.99rem) {
+  :root { --t-display: 1.75rem; --l-display: 2rem; --pad-card: 16px; --gutter: 16px; }   
+}
+@media (max-width: 47.99rem), (pointer: coarse) {
+  :root {
+    --t-meta: 0.8125rem; --l-meta: 1.125rem; --t-body: 0.9375rem; --l-body: 1.375rem;   
+    --t-title: 1.0625rem; --l-title: 1.5rem; --t-page: 1.375rem; --l-page: 1.75rem;     
+    --h-control: 2.75rem; --h-small: 2.25rem; --h-cta: 2.75rem; --h-row: 3.25rem;       
+    --sw-w: 2.75rem; --sw-h: 1.625rem; --sw-knob: 1.375rem;                             
+  }
+}
+@media (pointer: coarse) { :root { --t-field: 1rem; } }   
+[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: var(--text); --focus: var(--text-2);
+  --bg: oklch(0.145 0.003 80); --surface: oklch(0.19 0.004 80); --raised: oklch(0.235 0.004 80);
+  --well: oklch(0.225 0.004 80); --hover: oklch(0.235 0.004 80); --selected: oklch(0.265 0.005 80);
+  --line: oklch(0.27 0.004 80); --text: oklch(0.95 0.003 80); --text-2: oklch(0.73 0.006 80);
+  --text-3: oklch(0.58 0.006 80); --on-primary: oklch(0.17 0.004 80);
+  --accent: oklch(0.72 0.12 160); --on-accent: oklch(0.17 0.004 80);
+  --accent-soft: oklch(0.27 0.045 160); --accent-text: oklch(0.84 0.1 160);
+  --danger: oklch(0.72 0.14 27); --success: oklch(0.74 0.11 155); --warning: oklch(0.78 0.12 80);
+  --edge: 0 0 0 1px oklch(1 0 0 / 0.06);
+  --sh-control: 0 0 0 1px oklch(1 0 0 / 0.08), 0 1px 1px oklch(0 0 0 / 0.4);
+  --sh-card: var(--edge);
+  --sh-lift: 0 0 0 1px oklch(1 0 0 / 0.09), 0 8px 20px -8px oklch(0 0 0 / 0.6);
+  --sh-dialog: 0 0 0 1px oklch(1 0 0 / 0.09), 0 16px 40px -8px oklch(0 0 0 / 0.7);
+  --well-edge: inset 0 0 0 1px oklch(1 0 0 / 0.05);
+  --backdrop: oklch(0 0 0 / 0.6); --wash: oklch(1 0 0 / 0.06);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --primary: var(--text); --focus: var(--text-2);
+  --bg: oklch(0.976 0.002 80); --surface: oklch(1 0 0); --raised: oklch(1 0 0);
+  --well: oklch(0.958 0.003 80); --hover: oklch(0.948 0.003 80); --selected: oklch(0.928 0.004 80);
+  --line: oklch(0.912 0.004 80); --text: oklch(0.215 0.006 80); --text-2: oklch(0.475 0.008 80);
+  --text-3: oklch(0.6 0.008 80); --on-primary: oklch(1 0 0);
+  --accent: oklch(0.55 0.12 160); --on-accent: oklch(1 0 0);
+  --accent-soft: oklch(0.95 0.035 160); --accent-text: oklch(0.4 0.09 160);
+  --danger: oklch(0.53 0.17 27); --success: oklch(0.5 0.11 155); --warning: oklch(0.52 0.11 75);
+  --edge: 0 0 0 1px oklch(var(--ink) / 0.055);
+  --sh-control: 0 0 0 1px oklch(var(--ink) / 0.09), 0 1px 1px oklch(var(--ink) / 0.06);
+  --sh-card: var(--edge), 0 1px 2px oklch(var(--ink) / 0.05), 0 2px 8px -2px oklch(var(--ink) / 0.06);
+  --sh-lift: var(--edge), 0 2px 4px -1px oklch(var(--ink) / 0.06), 0 8px 16px -6px oklch(var(--ink) / 0.1);
+  --sh-dialog: var(--edge), 0 4px 8px -2px oklch(var(--ink) / 0.08), 0 16px 32px -8px oklch(var(--ink) / 0.18);
+  --well-edge: inset 0 0 0 1px oklch(var(--ink) / 0.06);
+  --backdrop: oklch(0.2 0.006 80 / 0.32); --wash: oklch(var(--ink) / 0.05);
+}
+:where([data-theme]):not(html) { background: var(--bg); color: var(--text); }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-size-adjust: 0.53; accent-color: var(--accent); }
+::selection { background: color-mix(in oklch, var(--accent) 22%, transparent); }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: var(--w-text) var(--t-body) / var(--l-body) var(--font); letter-spacing: var(--k-body);
+  -webkit-font-smoothing: antialiased; font-synthesis: style;   
+}
+h1, h2, h3 { margin: 0; font-weight: var(--w-strong); text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--text-3); transition: text-decoration-color var(--dur-fast) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { a:hover { text-decoration-color: currentColor; } }
+.t-meta    { font-size: var(--t-meta); line-height: var(--l-meta); letter-spacing: var(--k-meta); }
+.t-title   { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-weight: var(--w-strong); }
+.t-page    { font-size: var(--t-page); line-height: var(--l-page); letter-spacing: var(--k-page); font-weight: var(--w-strong); }
+.t-num     { font-size: var(--t-num); line-height: var(--l-num); letter-spacing: var(--k-num); font-variant-numeric: tabular-nums; }
+.t-display { font-size: var(--t-display); line-height: var(--l-display); letter-spacing: var(--k-display); font-weight: var(--w-strong); }
+.muted { color: var(--text-2); }
+.card { background: var(--surface); border: 1px solid transparent; border-radius: var(--r-card); box-shadow: var(--sh-card); padding: var(--pad-card); }
+.field {
+  height: var(--h-control); width: 100%; padding: 0 var(--s-3); border: 1px solid transparent; border-radius: var(--r-control);
+  --field-edge: var(--well-edge), inset 0 -1px 0 var(--text-3);
+  background: var(--well); box-shadow: var(--field-edge); font-size: var(--t-field);
+}
+.field::placeholder { color: var(--text-2); opacity: 1; } 
+.field:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--field-edge), 0 0 0 2px var(--focus); } 
+.field[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--danger); }
+.field[aria-invalid="true"]:focus-visible { box-shadow: inset 0 0 0 1px var(--danger), 0 0 0 2px var(--focus); } 
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  height: var(--h-control); padding: 0 var(--s-3); border: 1px solid transparent; border-radius: var(--r-control);
+  background: var(--raised); box-shadow: var(--sh-control); font-weight: var(--w-strong); white-space: nowrap; cursor: pointer;
+  transition: scale var(--dur-instant) var(--ease-out), background-color var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--hover); } .btn-primary:hover { background: var(--primary); opacity: 0.9; } }
+.btn:active { scale: var(--scale-press); }
+.btn:disabled, .btn[aria-disabled="true"] { cursor: not-allowed; scale: 1; }
+.btn:disabled { background: var(--well); color: var(--text-2); box-shadow: none; }
+.btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+.tag {
+  display: inline-flex; align-items: center; height: var(--h-tag); padding: 0 6px; border-radius: var(--r-tag);
+  background: var(--well); color: var(--text-2); font-size: var(--t-meta); line-height: var(--l-meta);
+}
+.tag-accent { background: var(--accent-soft); color: var(--accent-text); font-weight: var(--w-strong); } 
+.chip {
+  display: inline-flex; align-items: center; gap: var(--s-1); height: var(--h-control); padding: 0 var(--s-3); border: 1px solid transparent;
+  border-radius: var(--r-control); background: var(--well); box-shadow: var(--well-edge); color: var(--text-2); font-weight: var(--w-strong);
+  white-space: nowrap; cursor: pointer;
+  transition: scale var(--dur-instant) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .chip:hover { color: var(--text); } }
+.chip:active { scale: var(--scale-press); }
+.chip:is([aria-pressed="true"], [aria-checked="true"]) { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.btn-quiet { background: transparent; box-shadow: none; color: var(--text-2); }
+.btn-quiet.icon { width: var(--h-small); height: var(--h-small); padding: 0; color: var(--text-3); }
+.switch {
+  position: relative; flex: none; width: var(--sw-w); height: var(--sw-h); padding: 0; border: 0; border-radius: var(--r-full);
+  background: var(--text-3); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out);
+}
+.switch::after {
+  content: ""; position: absolute; inset-block-start: 2px; inset-inline-start: 2px; width: var(--sw-knob); height: var(--sw-knob);
+  border-radius: var(--r-full); background: var(--sw-knob-fill); box-shadow: 0 1px 2px oklch(0 0 0 / 0.2);
+  transition: translate var(--dur-fast) var(--ease-out), scale var(--dur-instant) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .switch:hover { background-image: linear-gradient(var(--wash), var(--wash)); } }
+.switch:active::after { scale: 0.9; }
+.switch[aria-checked="true"] { background-color: var(--accent); } 
+.switch:not(:focus-visible), .seg > button:not(:focus-visible) { outline: 1px solid transparent; outline-offset: -1px; }
+@media (forced-colors: active) {
+  .switch[aria-checked="true"], .seg > button[aria-checked="true"], .chip:is([aria-pressed="true"], [aria-checked="true"]) { background-color: Highlight; color: HighlightText; }
+  .switch::after { background: CanvasText; }
+  .switch[aria-checked="true"]::after { background: HighlightText; }
+}
+.switch[aria-checked="true"]::after { translate: calc(var(--sw-w) - var(--sw-knob) - 4px) 0; }
+.switch[aria-checked="true"]:dir(rtl)::after { translate: calc(-1 * (var(--sw-w) - var(--sw-knob) - 4px)) 0; }
+@media (max-width: 47.99rem), (pointer: coarse) {
+  .btn-quiet.icon, .seg > button { position: relative; }
+  .switch::before, .btn-quiet.icon::before { content: ""; position: absolute; top: 50%; left: 50%; width: max(100%, 2.75rem); height: max(100%, 2.75rem); translate: -50% -50%; }
+  .seg > button::before { content: ""; position: absolute; inset: -2px 0; }
+}
+.seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 2px; border-radius: var(--r-full); background: var(--well); box-shadow: var(--well-edge); }
+.seg > button {
+  height: calc(var(--h-control) - 4px); padding: 0 var(--s-4); border: 0; border-radius: var(--r-full); background: transparent;
+  color: var(--text-2); font-weight: var(--w-strong); white-space: nowrap; cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), scale var(--dur-instant) var(--ease-out);
+}
+.seg > button[aria-checked="true"] { background: var(--raised); color: var(--text); box-shadow: var(--sh-control); }
+@media (hover: hover) and (pointer: fine) { .seg > button:hover { color: var(--text); } }
+.seg > button:active { scale: var(--scale-press); }
+dialog {
+  width: min(var(--w-form), 100% - 2 * var(--gutter)); max-height: calc(100dvh - 2 * var(--gutter)); overflow: auto; padding: var(--s-6);
+  border: 1px solid transparent; border-radius: var(--r-card); background: var(--surface); color: var(--text); box-shadow: var(--sh-dialog);
+  opacity: 0; scale: var(--scale-pop);
+  transition: opacity var(--dur-fast) var(--ease-out), scale var(--dur-fast) var(--ease-out), translate var(--dur-fast) var(--ease-out),
+    overlay var(--dur-fast) allow-discrete, display var(--dur-fast) allow-discrete;
+}
+dialog[open] { opacity: 1; scale: 1; transition-duration: var(--dur-base); }
+@starting-style { dialog[open] { opacity: 0; scale: var(--scale-pop); } }
+dialog::backdrop { background: var(--backdrop); opacity: 0; transition: opacity var(--dur-base) var(--ease-out), overlay var(--dur-base) allow-discrete, display var(--dur-base) allow-discrete; }
+dialog[open]::backdrop { opacity: 1; }
+@starting-style { dialog[open]::backdrop { opacity: 0; } }
+@media (max-width: 47.99rem) {
+  dialog {
+    width: 100%; max-width: 100%; margin: auto 0 0; border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+    padding-block-end: max(var(--s-6), env(safe-area-inset-bottom));
+    opacity: 1; scale: 1; translate: 0 100%; transition-duration: var(--dur-base);
+  }
+  dialog[open] { translate: 0 0; transition-duration: var(--dur-slow); }
+  @starting-style { dialog[open] { opacity: 1; scale: 1; translate: 0 100%; } }
+}
+@media (prefers-contrast: more) {
+  :root:root, [data-theme][data-theme] { --well-edge: inset 0 0 0 1px var(--text-2); --line: var(--text-3); --edge: 0 0 0 1px var(--text-3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dist-xs: 0px; --dist-sm: 0px; --dist-md: 0px; --dist-lg: 0px; --scale-press: 1; --scale-pop: 1; --scale-tip: 1; --scale-leave: 1; --ease-spring: var(--ease-out); }
+  .btn { transition: background-color var(--dur-fast) var(--ease-out); }
+  @media (max-width: 47.99rem) {
+    dialog { opacity: 0; translate: none; }
+    dialog[open] { opacity: 1; translate: none; transition-duration: var(--dur-base); }
+    @starting-style { dialog[open] { opacity: 0; translate: none; } }
+  }
+}
+
+.bar { display: flex; align-items: center; gap: var(--s-2); height: var(--h-bar); padding-inline: var(--gutter); background: var(--surface); }
+.logo { display: grid; place-items: center; width: var(--s-5); height: var(--s-5); border-radius: var(--r-tag); background: var(--primary); color: var(--on-primary); }
+.logo svg { width: var(--s-3); height: var(--s-3); }
+.product, strong { font-weight: var(--w-strong); }
+.context { color: var(--text-2); margin-inline-start: auto; }
+main { width: min(var(--w-settings), 100% - 2 * var(--gutter)); margin: var(--s-12) auto var(--s-16); display: grid; gap: var(--gap-section); }
+main.wide { width: min(var(--w-data), 100% - 2 * var(--gutter)); }
+.page { display: grid; gap: var(--s-8); }
+section { display: grid; gap: var(--s-3); }
+h1 + p, .sub { color: var(--text-2); }
+label, .label { display: block; margin-block-end: var(--gap-label); font-weight: var(--w-strong); }
+.help { margin-block-start: var(--s-1); color: var(--text-2); font-size: var(--t-meta); line-height: var(--l-meta); }
+.actions { display: flex; align-items: center; gap: var(--s-3); }
+.actions .status { color: var(--text-2); font-size: var(--t-meta); line-height: var(--l-meta); }
+.end { justify-content: flex-end; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-4); }
+.head p { color: var(--text-2); }
+.rows { padding-block: 0; }
+.row-item { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: var(--h-row); padding-block: var(--s-3); }
+.row-item + .row-item { border-block-start: 1px solid var(--line); }
+.row-item p { color: var(--text-2); font-size: var(--t-meta); line-height: var(--l-meta); }
+.avatar { display: grid; place-items: center; flex: none; width: var(--h-control); height: var(--h-control); border-radius: var(--r-full); background: var(--well); color: var(--text-2); font-size: var(--t-meta); font-weight: var(--w-strong); overflow: hidden; }
+.avatar.lg { width: var(--s-12); height: var(--s-12); font-size: var(--t-body); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.table { padding: 0; overflow: clip; }
+.table .th, .table .tr { display: grid; align-items: center; gap: var(--s-3); padding-inline: var(--s-4); }
+.table .th { height: var(--h-cta); color: var(--text-2); font-size: var(--t-meta); line-height: var(--l-meta); font-weight: var(--w-strong); border-block-end: 1px solid var(--line); }
+.table .tr { min-height: var(--h-row); padding-block: var(--s-2); }
+.table .tr + .tr { border-block-start: 1px solid var(--line); }
+.num { font-variant-numeric: tabular-nums; text-align: end; }
+.muted-cell { color: var(--text-2); }
+select.btn { appearance: none; padding-inline: var(--s-3); cursor: pointer; }
+.toast { position: fixed; inset-block-end: var(--s-6); inset-inline: 0; margin-inline: auto; width: max-content; max-width: calc(100% - 2 * var(--gutter)); display: flex; align-items: center; gap: var(--s-3); padding: var(--s-2) var(--s-3) var(--s-2) var(--s-4); border-radius: var(--r-control); background: var(--primary); color: var(--on-primary); box-shadow: var(--sh-lift); z-index: var(--z-toast); opacity: 0; translate: 0 var(--dist-sm); pointer-events: none; transition: opacity var(--dur-base) var(--ease-out), translate var(--dur-base) var(--ease-out); }
+.toast.show { opacity: 1; translate: 0 0; pointer-events: auto; }
+.toast .btn { background: transparent; box-shadow: none; color: var(--on-primary); height: var(--h-small); }
+textarea.field { height: auto; min-height: 5.5rem; padding-block: var(--s-2); resize: vertical; display: block; }
+.stack { display: grid; gap: var(--gap-field); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-field); }
+dialog form { display: grid; gap: var(--gap-field); }
+dialog h2 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 47.99rem) { .cols { grid-template-columns: 1fr; } }
+
+.plan { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.plan .price { display: flex; align-items: baseline; gap: 6px; margin-inline-start: auto; }
+.plan .price span { color: var(--text-2); }
+.plan .price .t-num { color: var(--text); }
+.plan p, .usage p, .pay p { color: var(--text-2); }
+.usage-top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); margin-block-end: var(--s-3); }
+.usage-top .t-num small { font-size: var(--t-body); color: var(--text-2); margin-inline-start: 6px; }
+.meter { height: var(--s-2); border-radius: var(--r-full); background: var(--well); box-shadow: var(--well-edge); overflow: clip; }
+.meter > div { height: 100%; border-radius: var(--r-full); background: var(--primary); transition: width var(--dur-slow) var(--ease-out); }
+.pay { display: flex; align-items: center; gap: var(--s-4); }
+.pay > div:nth-child(2) { flex: 1; min-width: 0; }
+.card-obj { --c-body: var(--primary); --c-ink: var(--on-primary); --c-chip: oklch(0.8 0.02 80 / 0.55); position: relative; flex: none; width: 3.25rem; height: 2.125rem; border-radius: var(--r-control); background: var(--c-body); color: var(--c-ink); box-shadow: var(--sh-control); }
+.card-obj::before { content: ""; position: absolute; inset-block-start: 7px; inset-inline-start: 7px; width: 10px; height: 8px; border-radius: 2px; background: var(--c-chip); }
+.card-obj::after { content: ""; position: absolute; inset-block-end: 6px; inset-inline: 7px; height: 2px; border-radius: 1px; background: var(--c-chip); }
+.table .th, .table .tr { grid-template-columns: 7.5rem minmax(0, 1fr) 6rem 6rem; }
+.table .tr .dl { justify-self: end; }
+.plans { display: grid; gap: var(--s-2); border: 0; padding: 0; margin: 0; }
+.opt { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3); border-radius: var(--r-control); background: var(--well); box-shadow: var(--well-edge); cursor: pointer; margin: 0; font-weight: var(--w-text); }
+.opt:has(input:checked) { background: var(--surface); box-shadow: var(--sh-control); }
+.opt input { accent-color: var(--accent); margin: 0; }
+.opt .o-text { flex: 1; min-width: 0; }
+.opt .o-text strong { display: block; }
+.opt .o-text span { color: var(--text-2); font-size: var(--t-meta); line-height: var(--l-meta); }
+.opt .o-price { font-variant-numeric: tabular-nums; }
+@media (max-width: 47.99rem) {
+  .plan { flex-wrap: wrap; }
+  .table .th { display: none; }
+  .table .tr { grid-template-columns: 1fr auto; row-gap: 2px; }
+}
+
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="logo" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10V2l8 8V2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span class="product">Ledgerly</span>
+  <span class="context">Northwind Studio</span>
+</header>
+<main>
+  <div class="page">
+    <h1 class="t-page">Billing</h1>
+    <section aria-labelledby="h-plan">
+      <h2 class="t-title" id="h-plan">Plan</h2>
+      <div class="card plan">
+        <div><strong id="pname">Team</strong><p id="pdesc">500 invoices a month. Renews on 14 December 2026.</p></div>
+        <div class="price"><span class="t-num" id="pprice">$29</span><span>per month</span></div>
+        <button class="btn" type="button" id="change">Change plan</button>
+      </div>
+    </section>
+    <section aria-labelledby="h-use">
+      <h2 class="t-title" id="h-use">Usage this month</h2>
+      <div class="card usage">
+        <div class="usage-top"><span class="t-num" id="used">312<small id="limit">of 500 invoices</small></span><p id="left">188 left. Resets on 1 December.</p></div>
+        <div class="meter" role="progressbar" aria-label="Invoices used this month" aria-valuemin="0" aria-valuemax="500" aria-valuenow="312" id="meter"><div style="width:62.4%"></div></div>
+      </div>
+    </section>
+    <section aria-labelledby="h-pay">
+      <h2 class="t-title" id="h-pay">Payment method</h2>
+      <div class="card pay">
+        <span class="card-obj" data-object aria-hidden="true"></span>
+        <div><strong id="cardname">Visa ending 4242</strong><p id="cardexp">Expires 08/2028</p></div>
+        <button class="btn" type="button" id="upd">Update card</button>
+      </div>
+    </section>
+    <section aria-labelledby="h-inv">
+      <h2 class="t-title" id="h-inv">Invoices</h2>
+      <div class="card table" role="table" aria-label="Past invoices">
+        <div class="th" role="row"><span role="columnheader">Date</span><span role="columnheader">Invoice</span><span role="columnheader" class="num">Amount</span><span role="columnheader"><span class="sr">Download</span></span></div>
+        <div id="hist"></div>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog id="dlg" aria-labelledby="dt">
+  <form id="pf">
+    <h2 id="dt">Change plan</h2>
+    <fieldset class="plans"><legend class="sr">Plan</legend>
+      <label class="opt"><input type="radio" name="p" value="Starter" data-price="12" data-n="100"><span class="o-text"><strong>Starter</strong><span>100 invoices a month</span></span><span class="o-price">$12</span></label>
+      <label class="opt"><input type="radio" name="p" value="Team" data-price="29" data-n="500" checked><span class="o-text"><strong>Team</strong><span>500 invoices a month</span></span><span class="o-price">$29</span></label>
+      <label class="opt"><input type="radio" name="p" value="Business" data-price="79" data-n="2000"><span class="o-text"><strong>Business</strong><span>2,000 invoices a month</span></span><span class="o-price">$79</span></label>
+    </fieldset>
+    <p class="help">Changes apply from your next renewal on 14 December.</p>
+    <div class="actions end"><button class="btn" type="button" id="cancel">Cancel</button><button class="btn btn-primary" type="submit">Switch plan</button></div>
+  </form>
+</dialog>
+<dialog id="cdlg" aria-labelledby="ct">
+  <form id="cf" novalidate>
+    <h2 id="ct">Update card</h2>
+    <div><label for="cn">Card number</label><input class="field" id="cn" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456"></div>
+    <div class="cols"><div><label for="ce">Expires</label><input class="field" id="ce" autocomplete="cc-exp" placeholder="MM/YY"></div><div><label for="cc">CVC</label><input class="field" id="cc" inputmode="numeric" autocomplete="cc-csc" placeholder="123"></div></div>
+    <p class="help" id="cerr" role="alert"></p>
+    <div class="actions end"><button class="btn" type="button" id="ccancel">Cancel</button><button class="btn btn-primary" type="submit">Save card</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button class="btn" type="button" id="tx">Dismiss</button></div>
+<script>
+var invoices = [['1 Nov 2026', 'LDG-2026-011', 29], ['1 Oct 2026', 'LDG-2026-010', 29], ['1 Sep 2026', 'LDG-2026-009', 29], ['1 Aug 2026', 'LDG-2026-008', 29], ['1 Jul 2026', 'LDG-2026-007', 12], ['1 Jun 2026', 'LDG-2026-006', 12]];
+var hist = document.getElementById('hist');
+invoices.forEach(function (v) {
+  var r = document.createElement('div'); r.className = 'tr'; r.setAttribute('role', 'row');
+  r.innerHTML = '<span class="muted-cell" role="cell">' + v[0] + '</span><span role="cell">' + v[1] + '</span><span class="num" role="cell">$' + v[2].toFixed(2) + '</span><span class="dl" role="cell"><button class="btn btn-quiet" type="button" aria-label="Download ' + v[1] + '">Download</button></span>';
+  r.querySelector('button').addEventListener('click', function () {
+    var t = 'Ledgerly invoice ' + v[1] + '\nDate: ' + v[0] + '\nBilled to: Northwind Studio\nPlan: Team\nTotal: $' + v[2].toFixed(2) + '\nPaid with Visa ending 4242\n';
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain' })); a.download = v[1] + '.txt'; a.click(); URL.revokeObjectURL(a.href);
+    say('Downloaded ' + v[1]);
+  });
+  hist.appendChild(r);
+});
+var toast = document.getElementById('toast'), timer;
+function say(m) { document.getElementById('tmsg').textContent = m; toast.classList.add('show'); clearTimeout(timer); timer = setTimeout(hide, 5000); }
+function hide() { toast.classList.remove('show'); }
+document.getElementById('tx').addEventListener('click', hide);
+var dlg = document.getElementById('dlg'), cdlg = document.getElementById('cdlg');
+[dlg, cdlg].forEach(function (d) { d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); });
+document.getElementById('change').addEventListener('click', function () { dlg.showModal(); });
+document.getElementById('cancel').addEventListener('click', function () { dlg.close(); });
+document.getElementById('pf').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var c = document.querySelector('input[name=p]:checked'), n = +c.dataset.n, used = 312;
+  document.getElementById('pname').textContent = c.value;
+  document.getElementById('pprice').textContent = '$' + c.dataset.price;
+  document.getElementById('pdesc').textContent = n.toLocaleString('en-US') + ' invoices a month. Renews on 14 December 2026.';
+  document.getElementById('limit').textContent = 'of ' + n.toLocaleString('en-US') + ' invoices';
+  document.getElementById('left').textContent = Math.max(n - used, 0).toLocaleString('en-US') + ' left. Resets on 1 December.';
+  var m = document.getElementById('meter'); m.setAttribute('aria-valuemax', n); m.firstElementChild.style.width = Math.min(used / n * 100, 100) + '%';
+  dlg.close(); say('Switched to ' + c.value);
+});
+document.getElementById('upd').addEventListener('click', function () { document.getElementById('cerr').textContent = ''; cdlg.showModal(); document.getElementById('cn').focus(); });
+document.getElementById('ccancel').addEventListener('click', function () { cdlg.close(); });
+document.getElementById('cf').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var d = document.getElementById('cn').value.replace(/\D/g, ''), err = document.getElementById('cerr'), x = document.getElementById('ce').value, k = document.getElementById('cc').value;
+  err.style.color = 'var(--danger)';
+  if (d.length < 13 || d.length > 19) { err.textContent = 'Enter the 16 digits on the front of the card'; return; }
+  if (!/^\d{2}\s*\/\s*\d{2}$/.test(x)) { err.textContent = 'Enter the expiry as MM/YY'; return; }
+  if (!/^\d{3,4}$/.test(k)) { err.textContent = 'Enter the 3 digits on the back'; return; }
+  document.getElementById('cardname').textContent = 'Card ending ' + d.slice(-4);
+  document.getElementById('cardexp').textContent = 'Expires ' + x.replace(/\s/g, '').replace('/', '/20');
+  cdlg.close(); say('Card updated');
+});
+</script>
+
+</body>
+</html>

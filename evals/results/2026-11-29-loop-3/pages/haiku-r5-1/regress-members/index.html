@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerly members</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:oklch(0.976 0.002 80);--surface:oklch(1 0 0);--raised:oklch(1 0 0);--well:oklch(0.958 0.003 80);--hover:oklch(0.948 0.003 80);--line:oklch(0.912 0.004 80);--text:oklch(0.215 0.006 80);--text-2:oklch(0.475 0.008 80);--text-3:oklch(0.6 0.008 80);--primary:var(--text);--on-primary:oklch(1 0 0);--danger:oklch(0.53 0.17 27);--focus:oklch(0.475 0.008 80);--ink:0.215 0.006 80;--edge:0 0 0 1px oklch(var(--ink)/0.055);--sh-control:0 0 0 1px oklch(var(--ink)/0.09),0 1px 1px oklch(var(--ink)/0.06);--sh-card:var(--edge),0 1px 2px oklch(var(--ink)/0.05),0 2px 8px -2px oklch(var(--ink)/0.06);--sh-dialog:var(--edge),0 4px 8px -2px oklch(var(--ink)/0.08),0 16px 32px -8px oklch(var(--ink)/0.18);--well-edge:inset 0 0 0 1px oklch(var(--ink)/0.06);--font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--w-text:450;--w-strong:550;--t-meta:.75rem;--l-meta:1rem;--t-body:.8125rem;--l-body:1.25rem;--t-title:.9375rem;--l-title:1.375rem;--k-title:-.01em;--t-page:1.25rem;--l-page:1.75rem;--k-page:-.015em;--r-tag:4px;--r-control:6px;--r-card:10px;--r-full:999px;--s-2:8px;--s-3:12px;--s-4:16px;--s-6:24px;--s-8:32px;--pad-card:20px;--gutter:24px;--h-control:2rem;--h-row:2.5rem;--h-bar:3rem;--w-form:400px;--w-data:1120px;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(.23,1,.32,1);--scale-press:.97}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--w-text) var(--t-body)/var(--l-body) var(--font);-webkit-font-smoothing:antialiased}
+h1,h2{margin:0;font-weight:var(--w-strong)}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.t-meta{font-size:var(--t-meta);line-height:var(--l-meta)}
+.t-title{font-size:var(--t-title);line-height:var(--l-title);letter-spacing:var(--k-title);font-weight:var(--w-strong)}
+.t-page{font-size:var(--t-page);line-height:var(--l-page);letter-spacing:var(--k-page);font-weight:var(--w-strong)}
+.muted{color:var(--text-2)}
+.card{background:var(--surface);border-radius:var(--r-card);box-shadow:var(--sh-card);padding:var(--pad-card)}
+.bar{height:var(--h-bar);display:flex;align-items:center;gap:var(--s-2);padding:0 var(--gutter);background:var(--surface)}
+.logo{width:1.25rem;height:1.25rem;border-radius:var(--r-tag);background:var(--primary);display:grid;place-items:center;flex:none}
+.logo svg{width:12px;height:12px}
+.bar-name{font-weight:var(--w-strong)}
+.bar-ctx{color:var(--text-2)}
+.page{max-width:var(--w-data);margin:0 auto;padding:var(--s-8) var(--gutter)}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s-4);margin-bottom:var(--s-6)}
+.page-head p{margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);height:var(--h-control);padding:0 12px;border:1px solid transparent;border-radius:var(--r-control);background:var(--raised);box-shadow:var(--sh-control);font-weight:var(--w-strong);white-space:nowrap;cursor:pointer;transition:scale var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--hover)}.btn-primary:hover{opacity:.9}}
+.btn:active{scale:var(--scale-press)}
+.btn-primary{background:var(--primary);color:var(--on-primary);box-shadow:none}
+.field{display:block;width:100%;height:var(--h-control);padding:0 12px;border:1px solid transparent;border-radius:var(--r-control);background:var(--well);box-shadow:var(--well-edge),inset 0 -1px 0 var(--text-3);font-size:var(--t-body)}
+.field::placeholder{color:var(--text-2);opacity:1}
+.field:focus-visible{outline:2px solid transparent;box-shadow:var(--well-edge),0 0 0 2px var(--focus)}
+.field[aria-invalid="true"]{box-shadow:inset 0 0 0 1px var(--danger)}
+.lbl{display:block;font-weight:var(--w-strong);margin-bottom:6px}
+.err{font-size:var(--t-meta);line-height:var(--l-meta);color:var(--danger)}
+.table-wrap{overflow-x:auto}
+.table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.table th{font-size:var(--t-meta);line-height:var(--l-meta);font-weight:var(--w-strong);color:var(--text-2);text-align:left;padding:0 var(--s-3) var(--s-2)}
+.table td{padding:var(--s-2) var(--s-3);height:var(--h-row);vertical-align:middle}
+.table tbody tr+tr td{border-top:1px solid var(--line)}
+.table th:first-child,.table td:first-child{padding-left:0}
+.table th:last-child,.table td:last-child{padding-right:0;text-align:right}
+.person{display:flex;align-items:center;gap:var(--s-3);min-width:0}
+.avatar{width:2rem;height:2rem;border-radius:var(--r-full);background:var(--well);box-shadow:var(--well-edge);display:grid;place-items:center;flex:none;font-size:var(--t-meta);font-weight:var(--w-strong);color:var(--text-2)}
+.person-text{display:grid;min-width:0}
+.person-mail{font-size:var(--t-meta);line-height:var(--l-meta);color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.count{color:var(--text-2)}
+dialog{width:min(var(--w-form),100% - 2 * var(--gutter));padding:var(--s-6);border:0;border-radius:var(--r-card);background:var(--surface);color:var(--text);box-shadow:var(--sh-dialog)}
+dialog::backdrop{background:oklch(0.2 0.006 80/.32)}
+dialog[open]{animation:pop var(--dur-base) var(--ease-out)}
+@keyframes pop{from{opacity:0;scale:.96}}
+.form{display:grid;gap:var(--s-4)}
+.field-wrap{display:grid;min-width:0}
+.help{font-size:var(--t-meta);line-height:var(--l-meta);color:var(--text-2);margin-top:4px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:var(--s-2);margin-top:var(--s-2)}
+.status{min-height:1.25rem;margin-top:var(--s-4)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+@media (max-width:47.99rem){:root{--gutter:16px}.page-head{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="logo" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 2v8h8" stroke="oklch(1 0 0)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+  <span class="bar-name">Ledgerly</span>
+  <span class="bar-ctx">Workspace</span>
+</header>
+<main class="page">
+  <div class="page-head">
+    <div>
+      <h1 class="t-page">Members</h1>
+      <p class="muted t-meta" id="summary">8 people can see and edit this workspace.</p>
+    </div>
+    <button class="btn btn-primary" type="button" id="open-invite" aria-haspopup="dialog">Invite member</button>
+  </div>
+
+  <section class="card" aria-label="Members">
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th scope="col">Person</th><th scope="col">Role</th><th scope="col">Last active</th></tr>
+        </thead>
+        <tbody id="rows">
+          <tr><td><div class="person"><span class="avatar" aria-hidden="true">MO</span><div class="person-text"><span>Maya Okafor</span><span class="person-mail">maya.okafor@mail.com</span></div></div></td><td>Owner</td><td>Today, 09:12</td></tr>
+          <tr><td><div class="person"><span class="avatar" aria-hidden="true">DR</span><div class="person-text"><span>Daniel Reyes</span><span class="person-mail">daniel.reyes@mail.com</span></div></div></td><td>Admin</td><td>Today, 08:40</td></tr>
+          <tr><td><div class="person"><span class="avatar" aria-hidden="true">PR</span><div class="person-text"><span>Priya Raman</span><span class="person-mail">priya.raman@mail.com</span></div></div></td><td>Admin</td><td>Yesterday, 17:05</td></tr>
+          <tr><td><div class="person"><span class="avatar" aria-hidden="true">TW</span><div class="person-text"><span>Tom Whitfield</span><span class="person-mail">tom.whitfield@mail.com</span></div></div></td><td>Member</td><td>Yesterday, 11:30</td></tr>
+          <tr><td><div class="person"><span class="avatar" aria-hidden="true">AB</span><div class="person-text"><span>Aisha Bello</span><span class="person-mail">aisha.bello@mail.com</span></div></div></td><td>Member</td><td>26 Nov, 16:48</td></tr>
+          <tr><td><div class="person"><span class="avatar" aria-hidden="true">LB</span><div class="person-text"><span>Lukas Berger</span><span class="person-mail">lukas.berger@mail.com</span></div></div></td><td>Member</td><td>24 Nov, 10:02</td></tr>
+          <tr><td><div class="person"><span class="avatar" aria-hidden="true">HC</span><div class="person-text"><span>Hannah Cole</span><span class="person-mail">hannah.cole@mail.com</span></div></div></td><td>Viewer</td><td>3 Nov, 13:27</td></tr>
+          <tr><td><div class="person"><span class="avatar" aria-hidden="true">SO</span><div class="person-text"><span>Sam Ortiz</span><span class="person-mail">sam.ortiz@mail.com</span></div></div></td><td>Viewer</td><td>18 Oct, 09:55</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <p class="status t-meta muted" id="status" role="status" aria-live="polite"></p>
+</main>
+
+<dialog id="invite" aria-labelledby="invite-title">
+  <h2 class="t-title" id="invite-title">Invite a member</h2>
+  <form class="form" id="invite-form" method="dialog" novalidate style="margin-top:var(--s-4)">
+    <div class="field-wrap">
+      <label class="lbl" for="invite-email">Email</label>
+      <input class="field" id="invite-email" type="email" autocomplete="off" placeholder="name@example.com" aria-describedby="invite-help invite-err">
+      <span class="help" id="invite-help">They get a link that works for 7 days.</span>
+      <span class="err" id="invite-err" role="alert" style="margin-top:4px"></span>
+    </div>
+    <div class="field-wrap">
+      <label class="lbl" for="invite-role">Role</label>
+      <select class="field" id="invite-role">
+        <option value="Admin">Admin</option>
+        <option value="Member" selected>Member</option>
+        <option value="Viewer">Viewer</option>
+      </select>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn" type="button" id="cancel-invite">Cancel</button>
+      <button class="btn btn-primary" type="submit">Send invite</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  var rows = document.getElementById('rows');
+  var dialog = document.getElementById('invite');
+  var openBtn = document.getElementById('open-invite');
+  var form = document.getElementById('invite-form');
+  var email = document.getElementById('invite-email');
+  var role = document.getElementById('invite-role');
+  var err = document.getElementById('invite-err');
+  var status = document.getElementById('status');
+  var summary = document.getElementById('summary');
+
+  function initialsFor(address) {
+    var name = address.split('@')[0].split(/[._-]/).filter(Boolean);
+    return ((name[0] || '?')[0] + (name[1] ? name[1][0] : '')).toUpperCase();
+  }
+  function countPeople() {
+    var n = rows.querySelectorAll('tr').length;
+    summary.textContent = n + ' people can see and edit this workspace.';
+  }
+  openBtn.addEventListener('click', function () {
+    err.textContent = '';
+    email.removeAttribute('aria-invalid');
+    dialog.showModal();
+    email.focus();
+  });
+  document.getElementById('cancel-invite').addEventListener('click', function () {
+    dialog.close();
+    openBtn.focus();
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var address = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
+      err.textContent = 'Enter an email address like name@example.com.';
+      email.setAttribute('aria-invalid', 'true');
+      email.focus();
+      return;
+    }
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td><div class="person"><span class="avatar" aria-hidden="true"></span><div class="person-text"><span></span><span class="person-mail"></span></div></div></td><td></td><td>Not yet</td>';
+    tr.querySelector('.avatar').textContent = initialsFor(address);
+    tr.querySelector('.person-text > span').textContent = address.split('@')[0];
+    tr.querySelector('.person-mail').textContent = address;
+    tr.children[1].textContent = role.value;
+    rows.appendChild(tr);
+    countPeople();
+    status.textContent = 'Invite sent to ' + address + ' as ' + role.value + '.';
+    email.value = '';
+    dialog.close();
+    openBtn.focus();
+  });
+})();
+</script>
+</body>
+</html>

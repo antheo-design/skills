@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerly billing</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:oklch(0.976 0.002 80);--surface:oklch(1 0 0);--raised:oklch(1 0 0);--well:oklch(0.958 0.003 80);--hover:oklch(0.948 0.003 80);--line:oklch(0.912 0.004 80);--text:oklch(0.215 0.006 80);--text-2:oklch(0.475 0.008 80);--text-3:oklch(0.6 0.008 80);--primary:var(--text);--on-primary:oklch(1 0 0);--danger:oklch(0.53 0.17 27);--focus:oklch(0.475 0.008 80);--ink:0.215 0.006 80;--edge:0 0 0 1px oklch(var(--ink)/0.055);--sh-control:0 0 0 1px oklch(var(--ink)/0.09),0 1px 1px oklch(var(--ink)/0.06);--sh-card:var(--edge),0 1px 2px oklch(var(--ink)/0.05),0 2px 8px -2px oklch(var(--ink)/0.06);--sh-dialog:var(--edge),0 4px 8px -2px oklch(var(--ink)/0.08),0 16px 32px -8px oklch(var(--ink)/0.18);--well-edge:inset 0 0 0 1px oklch(var(--ink)/0.06);--font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--w-text:450;--w-strong:550;--t-meta:.75rem;--l-meta:1rem;--t-body:.8125rem;--l-body:1.25rem;--t-title:.9375rem;--l-title:1.375rem;--k-title:-.01em;--t-page:1.25rem;--l-page:1.75rem;--k-page:-.015em;--t-num:1.75rem;--l-num:2rem;--k-num:-.02em;--r-tag:4px;--r-control:6px;--r-card:10px;--r-full:999px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-8:32px;--pad-card:20px;--gutter:24px;--h-control:2rem;--h-row:2.5rem;--h-bar:3rem;--w-form:400px;--w-settings:680px;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(.23,1,.32,1);--scale-press:.97}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--w-text) var(--t-body)/var(--l-body) var(--font);-webkit-font-smoothing:antialiased}
+h1,h2{margin:0;font-weight:var(--w-strong)}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:var(--text-3)}
+.t-meta{font-size:var(--t-meta);line-height:var(--l-meta)}
+.t-title{font-size:var(--t-title);line-height:var(--l-title);letter-spacing:var(--k-title);font-weight:var(--w-strong)}
+.t-page{font-size:var(--t-page);line-height:var(--l-page);letter-spacing:var(--k-page);font-weight:var(--w-strong)}
+.t-num{font-size:var(--t-num);line-height:var(--l-num);letter-spacing:var(--k-num);font-variant-numeric:tabular-nums;font-weight:var(--w-strong)}
+.muted{color:var(--text-2)}
+.card{background:var(--surface);border-radius:var(--r-card);box-shadow:var(--sh-card);padding:var(--pad-card)}
+.bar{height:var(--h-bar);display:flex;align-items:center;gap:var(--s-2);padding:0 var(--gutter);background:var(--surface)}
+.logo{width:1.25rem;height:1.25rem;border-radius:var(--r-tag);background:var(--primary);display:grid;place-items:center;flex:none}
+.logo svg{width:12px;height:12px}
+.bar-name{font-weight:var(--w-strong)}
+.bar-ctx{color:var(--text-2)}
+.page{max-width:var(--w-settings);margin:0 auto;padding:var(--s-8) var(--gutter)}
+.page-head{margin-bottom:var(--s-6)}
+.page-head p{margin-top:4px}
+.stack{display:grid;gap:var(--s-6)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);margin-bottom:var(--s-4)}
+.plan-row{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap}
+.unit{font-size:var(--t-body);line-height:var(--l-body);color:var(--text-2);margin-left:6px;white-space:nowrap}
+.price{display:flex;align-items:baseline;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);height:var(--h-control);padding:0 12px;border:1px solid transparent;border-radius:var(--r-control);background:var(--raised);box-shadow:var(--sh-control);font-weight:var(--w-strong);white-space:nowrap;cursor:pointer;transition:scale var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--hover)}.btn-primary:hover{opacity:.9}}
+.btn:active{scale:var(--scale-press)}
+.btn-primary{background:var(--primary);color:var(--on-primary);box-shadow:none}
+.btn-quiet{background:transparent;box-shadow:none;color:var(--text-2)}
+.tag{display:inline-flex;align-items:center;height:1.25rem;padding:0 6px;border-radius:var(--r-tag);background:var(--well);color:var(--text-2);font-size:var(--t-meta)}
+.bar-meter{height:8px;border-radius:var(--r-full);background:var(--well);box-shadow:var(--well-edge);overflow:hidden;margin:var(--s-4) 0 var(--s-2)}
+.bar-meter span{display:block;height:100%;background:var(--text);border-radius:var(--r-full);transition:width var(--dur-base) var(--ease-out)}
+.meta-line{display:flex;justify-content:space-between;gap:var(--s-4);font-size:var(--t-meta);line-height:var(--l-meta);color:var(--text-2)}
+.kv{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);min-height:var(--h-row)}
+.kv-text{display:grid;gap:2px;min-width:0}
+.table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.table th{font-size:var(--t-meta);line-height:var(--l-meta);font-weight:var(--w-strong);color:var(--text-2);text-align:left;padding:0 var(--s-3) var(--s-2)}
+.table td{padding:var(--s-2) var(--s-3);height:var(--h-row);vertical-align:middle}
+.table tbody tr+tr td{border-top:1px solid var(--line)}
+.table th:first-child,.table td:first-child{padding-left:0}
+.table th:last-child,.table td:last-child{padding-right:0}
+.table .num{text-align:right}
+.table .act{text-align:right}
+.table-wrap{overflow-x:auto}
+dialog{width:min(var(--w-form),100% - 2 * var(--gutter));padding:var(--s-6);border:0;border-radius:var(--r-card);background:var(--surface);color:var(--text);box-shadow:var(--sh-dialog)}
+dialog::backdrop{background:oklch(0.2 0.006 80/.32)}
+dialog[open]{animation:pop var(--dur-base) var(--ease-out)}
+@keyframes pop{from{opacity:0;scale:.96}}
+.plans{display:grid;gap:var(--s-2);margin:var(--s-4) 0 0;padding:0;border:0}
+.plan-option{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-3);border-radius:var(--r-control);background:var(--well);box-shadow:var(--well-edge);cursor:pointer}
+.plan-option input{margin:0;width:16px;height:16px;accent-color:var(--text)}
+.plan-option .kv-text{flex:1}
+.plan-option .t-num{font-size:var(--t-title);line-height:var(--l-title)}
+.dialog-actions{display:flex;justify-content:flex-end;gap:var(--s-2);margin-top:var(--s-6)}
+.status{min-height:1.25rem}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}.bar-meter span{transition:none}}
+@media (max-width:47.99rem){:root{--gutter:16px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="logo" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 2v8h8" stroke="oklch(1 0 0)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+  <span class="bar-name">Ledgerly</span>
+  <span class="bar-ctx">Billing</span>
+</header>
+<main class="page">
+  <div class="page-head">
+    <h1 class="t-page">Billing</h1>
+    <p class="muted t-meta" id="status-line">Your plan, card and past invoices.</p>
+  </div>
+
+  <div class="stack">
+    <section class="card" aria-labelledby="plan-title">
+      <div class="plan-row">
+        <div class="kv-text">
+          <h2 class="t-title" id="plan-title"><span id="plan-name">Studio</span> <span class="tag" id="plan-tag">Current</span></h2>
+          <p class="muted t-meta" id="plan-desc">500 invoices a month, five team members.</p>
+        </div>
+        <div class="price"><span class="t-num" id="plan-price">$29</span><span class="unit" id="plan-unit">per month</span></div>
+      </div>
+      <div class="meta-line" style="margin-top:var(--s-4)">
+        <span id="renew">Billed monthly. Renews 1 December 2026.</span>
+        <button class="btn" type="button" id="open-plan" aria-haspopup="dialog">Change plan</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="usage-title">
+      <div class="card-head">
+        <h2 class="t-title" id="usage-title">Invoices this month</h2>
+        <span class="t-meta muted" id="usage-count">312 of 500 used</span>
+      </div>
+      <div class="bar-meter" role="progressbar" aria-labelledby="usage-title" aria-valuemin="0" aria-valuemax="500" aria-valuenow="312" id="meter"><span id="meter-fill" style="width:62.4%"></span></div>
+      <div class="meta-line"><span id="usage-left">188 left</span><span>Resets 1 December</span></div>
+    </section>
+
+    <section class="card" aria-labelledby="card-title">
+      <div class="kv">
+        <div class="kv-text">
+          <h2 class="t-title" id="card-title">Card on file</h2>
+          <p class="muted t-meta">Card ending 4242, expires 08/28, Maya Okafor</p>
+        </div>
+        <button class="btn" type="button" id="update-card">Update card</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="invoices-title">
+      <div class="card-head">
+        <h2 class="t-title" id="invoices-title">Past invoices</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th scope="col">Invoice</th><th scope="col">Date</th><th scope="col" class="num">Amount</th><th scope="col">Status</th><th scope="col" class="act"><span class="visually-hidden">Download</span></th></tr></thead>
+          <tbody id="invoice-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <p class="status t-meta muted" id="status" role="status" aria-live="polite" style="margin-top:var(--s-4)"></p>
+</main>
+
+<dialog id="plan-dialog" aria-labelledby="plan-dialog-title">
+  <h2 class="t-title" id="plan-dialog-title">Change plan</h2>
+  <p class="muted t-meta" style="margin-top:4px">New prices start on 1 December 2026.</p>
+  <form method="dialog" id="plan-form">
+    <fieldset class="plans">
+      <legend class="visually-hidden">Plan</legend>
+      <label class="plan-option"><input type="radio" name="plan" value="starter"><span class="kv-text"><span style="font-weight:var(--w-strong)">Starter</span><span class="t-meta muted">100 invoices a month, one member</span></span><span class="t-num">$9</span></label>
+      <label class="plan-option"><input type="radio" name="plan" value="studio" checked><span class="kv-text"><span style="font-weight:var(--w-strong)">Studio</span><span class="t-meta muted">500 invoices a month, five members</span></span><span class="t-num">$29</span></label>
+      <label class="plan-option"><input type="radio" name="plan" value="business"><span class="kv-text"><span style="font-weight:var(--w-strong)">Business</span><span class="t-meta muted">2,000 invoices a month, unlimited members</span></span><span class="t-num">$79</span></label>
+    </fieldset>
+    <div class="dialog-actions">
+      <button class="btn" type="button" id="cancel-plan">Cancel</button>
+      <button class="btn btn-primary" type="submit">Confirm plan</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  var PLANS = {
+    starter:  { name: 'Starter',  price: '$9',  limit: 100,  desc: '100 invoices a month, one member.' },
+    studio:   { name: 'Studio',   price: '$29', limit: 500,  desc: '500 invoices a month, five team members.' },
+    business: { name: 'Business', price: '$79', limit: 2000, desc: '2,000 invoices a month, unlimited members.' }
+  };
+  var current = 'studio';
+  var used = 312;
+  var INVOICES = [
+    { no: 'INV-2026-0038', date: '1 Nov 2026', amount: 29 },
+    { no: 'INV-2026-0031', date: '1 Oct 2026', amount: 29 },
+    { no: 'INV-2026-0024', date: '1 Sep 2026', amount: 29 },
+    { no: 'INV-2026-0017', date: '1 Aug 2026', amount: 29 },
+    { no: 'INV-2026-0009', date: '1 Jul 2026', amount: 29 }
+  ];
+  var money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  var status = document.getElementById('status');
+  var dialog = document.getElementById('plan-dialog');
+  var openBtn = document.getElementById('open-plan');
+  var form = document.getElementById('plan-form');
+
+  function renderInvoices() {
+    var tbody = document.getElementById('invoice-rows');
+    tbody.innerHTML = '';
+    INVOICES.forEach(function (inv) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td></td><td></td><td class="num"></td><td><span class="muted">Paid</span></td><td class="act"><button class="btn btn-quiet" type="button"></button></td>';
+      tr.children[0].textContent = inv.no;
+      tr.children[1].textContent = inv.date;
+      tr.children[2].textContent = money.format(inv.amount);
+      var btn = tr.querySelector('button');
+      btn.textContent = 'Download';
+      btn.setAttribute('aria-label', 'Download ' + inv.no);
+      btn.addEventListener('click', function () {
+        var text = 'Ledgerly invoice ' + inv.no + '\nDate: ' + inv.date + '\nAmount: ' + money.format(inv.amount) + '\nStatus: Paid\n';
+        var blob = new Blob([text], { type: 'text/plain' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = inv.no + '.txt';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        status.textContent = 'Downloaded ' + inv.no + '.';
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderUsage() {
+    var p = PLANS[current];
+    var pct = Math.min(100, (used / p.limit) * 100);
+    document.getElementById('meter-fill').style.width = pct.toFixed(1) + '%';
+    var meter = document.getElementById('meter');
+    meter.setAttribute('aria-valuemax', String(p.limit));
+    meter.setAttribute('aria-valuenow', String(used));
+    document.getElementById('usage-count').textContent = used + ' of ' + p.limit.toLocaleString('en-US') + ' used';
+    document.getElementById('usage-left').textContent = (p.limit - used).toLocaleString('en-US') + ' left';
+  }
+
+  openBtn.addEventListener('click', function () {
+    form.querySelector('input[value="' + current + '"]').checked = true;
+    dialog.showModal();
+  });
+  document.getElementById('cancel-plan').addEventListener('click', function () {
+    dialog.close();
+    openBtn.focus();
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var chosen = form.querySelector('input[name="plan"]:checked');
+    if (!chosen) return;
+    current = chosen.value;
+    var p = PLANS[current];
+    document.getElementById('plan-name').textContent = p.name;
+    document.getElementById('plan-price').textContent = p.price;
+    document.getElementById('plan-desc').textContent = p.desc;
+    document.getElementById('renew').textContent = 'Billed monthly. Renews 1 December 2026.';
+    document.getElementById('plan-tag').textContent = 'Current';
+    renderUsage();
+    status.textContent = 'Plan changed to ' + p.name + '. The new price starts 1 December.';
+    dialog.close();
+    openBtn.focus();
+  });
+  document.getElementById('update-card').addEventListener('click', function () {
+    status.textContent = 'Card update opens in the secure payment form.';
+  });
+
+  renderInvoices();
+  renderUsage();
+})();
+</script>
+</body>
+</html>

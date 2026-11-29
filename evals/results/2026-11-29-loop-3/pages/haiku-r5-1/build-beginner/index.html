@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally notifications</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:oklch(0.976 0.002 80);--surface:oklch(1 0 0);--raised:oklch(1 0 0);--well:oklch(0.958 0.003 80);--hover:oklch(0.948 0.003 80);--line:oklch(0.912 0.004 80);--text:oklch(0.215 0.006 80);--text-2:oklch(0.475 0.008 80);--text-3:oklch(0.6 0.008 80);--primary:var(--text);--on-primary:oklch(1 0 0);--accent:oklch(0.55 0.12 160);--danger:oklch(0.53 0.17 27);--focus:oklch(0.475 0.008 80);--ink:0.215 0.006 80;--edge:0 0 0 1px oklch(var(--ink)/0.055);--sh-control:0 0 0 1px oklch(var(--ink)/0.09),0 1px 1px oklch(var(--ink)/0.06);--sh-card:var(--edge),0 1px 2px oklch(var(--ink)/0.05),0 2px 8px -2px oklch(var(--ink)/0.06);--sh-dialog:var(--edge),0 4px 8px -2px oklch(var(--ink)/0.08),0 16px 32px -8px oklch(var(--ink)/0.18);--well-edge:inset 0 0 0 1px oklch(var(--ink)/0.06);--font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--w-text:450;--w-strong:550;--t-meta:.75rem;--l-meta:1rem;--t-body:.8125rem;--l-body:1.25rem;--t-title:.9375rem;--l-title:1.375rem;--k-title:-.01em;--t-page:1.25rem;--l-page:1.75rem;--k-page:-.015em;--r-tag:4px;--r-control:6px;--r-card:10px;--r-full:999px;--s-2:8px;--s-3:12px;--s-4:16px;--s-6:24px;--s-8:32px;--pad-card:20px;--gutter:24px;--h-control:2rem;--h-row:2.5rem;--h-bar:3rem;--w-settings:680px;--sw-w:2rem;--sw-h:1.25rem;--sw-knob:1rem;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(.23,1,.32,1);--scale-press:.97}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--w-text) var(--t-body)/var(--l-body) var(--font);-webkit-font-smoothing:antialiased}
+h1{margin:0;font-weight:var(--w-strong)}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.t-meta{font-size:var(--t-meta);line-height:var(--l-meta)}
+.t-title{font-size:var(--t-title);line-height:var(--l-title);letter-spacing:var(--k-title);font-weight:var(--w-strong)}
+.t-page{font-size:var(--t-page);line-height:var(--l-page);letter-spacing:var(--k-page);font-weight:var(--w-strong)}
+.muted{color:var(--text-2)}
+.card{background:var(--surface);border-radius:var(--r-card);box-shadow:var(--sh-card);padding:var(--pad-card)}
+.bar{height:var(--h-bar);display:flex;align-items:center;gap:var(--s-2);padding:0 var(--gutter);background:var(--surface)}
+.logo{width:1.25rem;height:1.25rem;border-radius:var(--r-tag);background:var(--primary);display:grid;place-items:center;flex:none}
+.logo svg{width:12px;height:12px}
+.bar-name{font-weight:var(--w-strong)}
+.bar-ctx{color:var(--text-2)}
+.page{max-width:var(--w-settings);margin:0 auto;padding:var(--s-8) var(--gutter) var(--s-8)}
+.page-head{margin-bottom:var(--s-6)}
+.page-head p{margin-top:4px}
+.stack{display:grid;gap:var(--s-6)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);min-height:var(--h-row);padding:12px 0}
+.row+.row{border-top:1px solid var(--line)}
+.row-text{display:grid;gap:2px;min-width:0}
+.row-title{font-weight:var(--w-strong)}
+.row-desc{font-size:var(--t-meta);line-height:var(--l-meta);color:var(--text-2)}
+.switch{position:relative;flex:none;width:var(--sw-w);height:var(--sw-h);padding:0;border:0;border-radius:var(--r-full);background:var(--text-3);cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out)}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:var(--sw-knob);height:var(--sw-knob);border-radius:var(--r-full);background:oklch(1 0 0);box-shadow:0 1px 2px oklch(0 0 0/.2);transition:translate var(--dur-fast) var(--ease-out)}
+.switch[aria-checked="true"]{background:var(--accent)}
+.switch[aria-checked="true"]::after{translate:calc(var(--sw-w) - var(--sw-knob) - 4px) 0}
+.status{min-height:1.25rem}
+@media (prefers-reduced-motion:reduce){.switch,.switch::after{transition:none}}
+@media (max-width:47.99rem){:root{--gutter:16px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="logo" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 3h8M6 3v7" stroke="oklch(1 0 0)" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></span>
+  <span class="bar-name">Tally</span>
+  <span class="bar-ctx">Settings</span>
+</header>
+<main class="page">
+  <div class="page-head">
+    <h1 class="t-page">Notifications</h1>
+    <p class="muted t-meta">Choose what Tally sends you. Changes save as you make them.</p>
+  </div>
+  <section class="card" aria-label="Notification types">
+    <div class="row">
+      <div class="row-text">
+        <span class="row-title" id="n1">Mentions</span>
+        <span class="row-desc">Email me when someone mentions me in a task or comment.</span>
+      </div>
+      <button class="switch" role="switch" aria-checked="true" aria-labelledby="n1" data-name="Mention emails"></button>
+    </div>
+    <div class="row">
+      <div class="row-text">
+        <span class="row-title" id="n2">Task assigned</span>
+        <span class="row-desc">Send a push notification to my phone when a task is assigned to me.</span>
+      </div>
+      <button class="switch" role="switch" aria-checked="true" aria-labelledby="n2" data-name="Push for assigned tasks"></button>
+    </div>
+    <div class="row">
+      <div class="row-text">
+        <span class="row-title" id="n3">Weekly digest</span>
+        <span class="row-desc">An email every Monday at 9:00 with what changed in your projects.</span>
+      </div>
+      <button class="switch" role="switch" aria-checked="false" aria-labelledby="n3" data-name="Weekly digest"></button>
+    </div>
+  </section>
+  <p class="status t-meta muted" id="status" role="status" aria-live="polite" style="margin-top:var(--s-4)"></p>
+</main>
+<script>
+(function () {
+  var status = document.getElementById('status');
+  document.querySelectorAll('.switch').forEach(function (sw) {
+    sw.addEventListener('click', function () {
+      var on = sw.getAttribute('aria-checked') !== 'true';
+      sw.setAttribute('aria-checked', String(on));
+      status.textContent = 'Saved. ' + sw.dataset.name + ' ' + (on ? 'on.' : 'off.');
+    });
+  });
+})();
+</script>
+</body>
+</html>

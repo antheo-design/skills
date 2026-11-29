@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerly invoice</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:oklch(0.976 0.002 80);--surface:oklch(1 0 0);--raised:oklch(1 0 0);--well:oklch(0.958 0.003 80);--hover:oklch(0.948 0.003 80);--line:oklch(0.912 0.004 80);--text:oklch(0.215 0.006 80);--text-2:oklch(0.475 0.008 80);--text-3:oklch(0.6 0.008 80);--primary:var(--text);--on-primary:oklch(1 0 0);--danger:oklch(0.53 0.17 27);--focus:oklch(0.475 0.008 80);--ink:0.215 0.006 80;--edge:0 0 0 1px oklch(var(--ink)/0.055);--sh-control:0 0 0 1px oklch(var(--ink)/0.09),0 1px 1px oklch(var(--ink)/0.06);--sh-card:var(--edge),0 1px 2px oklch(var(--ink)/0.05),0 2px 8px -2px oklch(var(--ink)/0.06);--sh-dialog:var(--edge),0 4px 8px -2px oklch(var(--ink)/0.08),0 16px 32px -8px oklch(var(--ink)/0.18);--well-edge:inset 0 0 0 1px oklch(var(--ink)/0.06);--font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--w-text:450;--w-strong:550;--t-meta:.75rem;--l-meta:1rem;--t-body:.8125rem;--l-body:1.25rem;--t-title:.9375rem;--l-title:1.375rem;--k-title:-.01em;--t-page:1.25rem;--l-page:1.75rem;--k-page:-.015em;--t-num:1.75rem;--l-num:2rem;--k-num:-.02em;--r-tag:4px;--r-control:6px;--r-card:10px;--r-full:999px;--s-2:8px;--s-3:12px;--s-4:16px;--s-6:24px;--s-8:32px;--pad-card:24px;--gutter:24px;--h-control:2rem;--h-row:2.5rem;--h-bar:3rem;--w-form:400px;--w-invoice:720px;--dur-fast:150ms;--dur-base:200ms;--ease-out:cubic-bezier(.23,1,.32,1);--scale-press:.97}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--w-text) var(--t-body)/var(--l-body) var(--font);-webkit-font-smoothing:antialiased}
+h1,h2{margin:0;font-weight:var(--w-strong)}
+p,dl,dd{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.t-meta{font-size:var(--t-meta);line-height:var(--l-meta)}
+.t-title{font-size:var(--t-title);line-height:var(--l-title);letter-spacing:var(--k-title);font-weight:var(--w-strong)}
+.t-page{font-size:var(--t-page);line-height:var(--l-page);letter-spacing:var(--k-page);font-weight:var(--w-strong)}
+.t-num{font-size:var(--t-num);line-height:var(--l-num);letter-spacing:var(--k-num);font-variant-numeric:tabular-nums;font-weight:var(--w-strong)}
+.muted{color:var(--text-2)}
+.card{background:var(--surface);border-radius:var(--r-card);box-shadow:var(--sh-card);padding:var(--pad-card)}
+.bar{height:var(--h-bar);display:flex;align-items:center;gap:var(--s-2);padding:0 var(--gutter);background:var(--surface)}
+.logo{width:1.25rem;height:1.25rem;border-radius:var(--r-tag);background:var(--primary);display:grid;place-items:center;flex:none}
+.logo svg{width:12px;height:12px}
+.bar-name{font-weight:var(--w-strong)}
+.bar-ctx{color:var(--text-2)}
+.page{max-width:var(--w-invoice);margin:0 auto;padding:var(--s-8) var(--gutter)}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap;margin-bottom:var(--s-6)}
+.page-head p{margin-top:4px}
+.actions{display:flex;gap:var(--s-2);align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);height:var(--h-control);padding:0 12px;border:1px solid transparent;border-radius:var(--r-control);background:var(--raised);box-shadow:var(--sh-control);font-weight:var(--w-strong);white-space:nowrap;cursor:pointer;transition:scale var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--hover)}.btn-primary:hover{opacity:.9}}
+.btn:active{scale:var(--scale-press)}
+.btn-primary{background:var(--primary);color:var(--on-primary);box-shadow:none}
+.tag{display:inline-flex;align-items:center;height:1.25rem;padding:0 6px;border-radius:var(--r-tag);background:var(--well);color:var(--text-2);font-size:var(--t-meta)}
+.field{display:block;width:100%;height:var(--h-control);padding:0 12px;border:1px solid transparent;border-radius:var(--r-control);background:var(--well);box-shadow:var(--well-edge),inset 0 -1px 0 var(--text-3);font-size:var(--t-body)}
+textarea.field{height:auto;min-height:4.5rem;padding:8px 12px;line-height:var(--l-body);resize:vertical}
+.field:focus-visible{outline:2px solid transparent;box-shadow:var(--well-edge),0 0 0 2px var(--focus)}
+.lbl{display:block;font-weight:var(--w-strong);margin-bottom:6px}
+.field-wrap{display:grid;min-width:0}
+.doc-top{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-6);margin-bottom:var(--s-8)}
+.label{font-size:var(--t-meta);line-height:var(--l-meta);color:var(--text-2);margin-bottom:4px}
+.addr{display:grid;gap:2px}
+.dates{display:grid;grid-template-columns:auto 1fr;gap:6px var(--s-4);justify-content:end;align-content:start}
+.dates dt{color:var(--text-2)}
+.dates dd{font-variant-numeric:tabular-nums}
+.table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.table th{font-size:var(--t-meta);line-height:var(--l-meta);font-weight:var(--w-strong);color:var(--text-2);text-align:left;padding:0 var(--s-2) var(--s-2)}
+.table td{padding:var(--s-2);height:var(--h-row);vertical-align:middle}
+.table tbody tr+tr td{border-top:1px solid var(--line)}
+.table th:first-child,.table td:first-child{padding-left:0}
+.table th:last-child,.table td:last-child{padding-right:0}
+.table .r{text-align:right;white-space:nowrap}
+.desc-sub{display:block;font-size:var(--t-meta);line-height:var(--l-meta);color:var(--text-2)}
+.totals{display:grid;grid-template-columns:auto auto;justify-content:end;gap:6px var(--s-8);margin-top:var(--s-6);font-variant-numeric:tabular-nums}
+.totals dt{color:var(--text-2);text-align:right}
+.totals dd{text-align:right}
+.totals .grand{align-items:baseline}
+.totals .grand dt{color:var(--text);font-weight:var(--w-strong);align-self:end}
+.totals .grand dd{align-self:end}
+dialog{width:min(var(--w-form),100% - 2 * var(--gutter));padding:var(--s-6);border:0;border-radius:var(--r-card);background:var(--surface);color:var(--text);box-shadow:var(--sh-dialog);width:min(440px,100% - 2 * var(--gutter))}
+dialog::backdrop{background:oklch(0.2 0.006 80/.32)}
+dialog[open]{animation:pop var(--dur-base) var(--ease-out)}
+@keyframes pop{from{opacity:0;scale:.96}}
+.form{display:grid;gap:var(--s-4);margin-top:var(--s-4)}
+.help{font-size:var(--t-meta);line-height:var(--l-meta);color:var(--text-2);margin-top:4px}
+.err{font-size:var(--t-meta);line-height:var(--l-meta);color:var(--danger);margin-top:4px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:var(--s-2);margin-top:var(--s-2)}
+.status{min-height:1.25rem;margin-top:var(--s-4)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+@media (max-width:47.99rem){:root{--gutter:16px}.doc-top{grid-template-columns:1fr}.dates{justify-content:start}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="logo" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 2v8h8" stroke="oklch(1 0 0)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+  <span class="bar-name">Ledgerly</span>
+  <span class="bar-ctx">Invoices</span>
+</header>
+<main class="page">
+  <div class="page-head">
+    <div>
+      <h1 class="t-page">Invoice INV-2026-0043</h1>
+      <p class="muted t-meta"><span class="tag" id="state">Draft</span> <span id="state-text">Not sent yet</span></p>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" id="print">Print</button>
+      <button class="btn btn-primary" type="button" id="open-send" aria-haspopup="dialog">Send invoice</button>
+    </div>
+  </div>
+
+  <section class="card" aria-label="Invoice">
+    <div class="doc-top">
+      <div class="addr">
+        <span class="label">From</span>
+        <span class="t-title">Okafor Design Studio</span>
+        <span class="muted t-meta">Unit 4, 22 Mill Street</span>
+        <span class="muted t-meta">Bristol BS1 4DJ, United Kingdom</span>
+        <span class="muted t-meta">maya.okafor@mail.com</span>
+      </div>
+      <div class="addr">
+        <span class="label">Bill to</span>
+        <span class="t-title">Lark Street Coffee</span>
+        <span class="muted t-meta">Attn: Jonah Pierce</span>
+        <span class="muted t-meta">41 Lark Street, Leeds LS2 7BH</span>
+        <span class="muted t-meta">accounts@larkstreet.example</span>
+      </div>
+    </div>
+    <dl class="dates" style="margin-bottom:var(--s-6)">
+      <dt class="t-meta">Issued</dt><dd class="t-meta">29 Nov 2026</dd>
+      <dt class="t-meta">Due</dt><dd class="t-meta">13 Dec 2026</dd>
+      <dt class="t-meta">Terms</dt><dd class="t-meta">Payment due within 14 days</dd>
+    </dl>
+
+    <table class="table">
+      <caption class="visually-hidden">Line items</caption>
+      <thead><tr><th scope="col">Description</th><th scope="col" class="r">Qty</th><th scope="col" class="r">Price</th><th scope="col" class="r">Amount</th></tr></thead>
+      <tbody id="items"></tbody>
+    </table>
+
+    <dl class="totals">
+      <dt>Subtotal</dt><dd id="subtotal"></dd>
+      <dt>Tax (10%)</dt><dd id="tax"></dd>
+      <div class="grand" style="display:contents"><dt class="t-title">Total</dt><dd class="t-num" id="total"></dd></div>
+    </dl>
+  </section>
+  <p class="status t-meta muted" id="status" role="status" aria-live="polite"></p>
+</main>
+
+<dialog id="send-dialog" aria-labelledby="send-title">
+  <h2 class="t-title" id="send-title">Send invoice</h2>
+  <form class="form" id="send-form" method="dialog" novalidate>
+    <div class="field-wrap">
+      <label class="lbl" for="to">To</label>
+      <input class="field" id="to" type="email" value="accounts@larkstreet.example" aria-describedby="to-err">
+      <span class="err" id="to-err" role="alert"></span>
+    </div>
+    <div class="field-wrap">
+      <label class="lbl" for="subject">Subject</label>
+      <input class="field" id="subject" type="text" value="Invoice INV-2026-0043 from Okafor Design Studio">
+    </div>
+    <div class="field-wrap">
+      <label class="lbl" for="message">Message</label>
+      <textarea class="field" id="message">Hi Jonah, here is the invoice for logo, menu and print work. Payment is due by 13 December.</textarea>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn" type="button" id="cancel-send">Cancel</button>
+      <button class="btn btn-primary" type="submit">Send invoice</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  var money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  var ITEMS = [
+    { d: 'Logo design, primary mark', sub: 'Three colourways and a one-colour version', q: 1, p: 1200 },
+    { d: 'Brand guidelines', sub: 'PDF, 24 pages', q: 1, p: 850 },
+    { d: 'Business card set', sub: 'Two-sided, 350 gsm', q: 2, p: 95 },
+    { d: 'Menu design, A4 print', sub: 'Front and back, final artwork', q: 3, p: 120 },
+    { d: 'Social media templates', sub: 'Instagram and story sizes', q: 6, p: 45 },
+    { d: 'Photo retouching', sub: 'Product shots, per image', q: 12, p: 18 }
+  ];
+  var TAX_RATE = 0.10;
+  var items = document.getElementById('items');
+  var subtotal = 0;
+
+  ITEMS.forEach(function (it) {
+    var amount = it.q * it.p;
+    subtotal += amount;
+    var tr = document.createElement('tr');
+    var td1 = document.createElement('td');
+    var strong = document.createElement('span');
+    strong.textContent = it.d;
+    var sub = document.createElement('span');
+    sub.className = 'desc-sub';
+    sub.textContent = it.sub;
+    td1.appendChild(strong);
+    td1.appendChild(sub);
+    tr.appendChild(td1);
+    [String(it.q), money.format(it.p), money.format(amount)].forEach(function (text) {
+      var td = document.createElement('td');
+      td.className = 'r';
+      td.textContent = text;
+      tr.appendChild(td);
+    });
+    items.appendChild(tr);
+  });
+
+  var tax = Math.round(subtotal * TAX_RATE * 100) / 100;
+  document.getElementById('subtotal').textContent = money.format(subtotal);
+  document.getElementById('tax').textContent = money.format(tax);
+  document.getElementById('total').textContent = money.format(subtotal + tax);
+
+  var dialog = document.getElementById('send-dialog');
+  var openBtn = document.getElementById('open-send');
+  var form = document.getElementById('send-form');
+  var to = document.getElementById('to');
+  var toErr = document.getElementById('to-err');
+  var status = document.getElementById('status');
+
+  document.getElementById('print').addEventListener('click', function () {
+    window.print();
+  });
+  openBtn.addEventListener('click', function () {
+    toErr.textContent = '';
+    to.removeAttribute('aria-invalid');
+    dialog.showModal();
+    to.focus();
+  });
+  document.getElementById('cancel-send').addEventListener('click', function () {
+    dialog.close();
+    openBtn.focus();
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var address = to.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
+      toErr.textContent = 'Enter an email address like name@example.com.';
+      to.setAttribute('aria-invalid', 'true');
+      to.focus();
+      return;
+    }
+    document.getElementById('state').textContent = 'Sent';
+    document.getElementById('state-text').textContent = 'Sent 29 Nov 2026 to ' + address;
+    status.textContent = 'Invoice sent to ' + address + '. Due 13 December 2026.';
+    dialog.close();
+    openBtn.focus();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerly profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:oklch(0.976 0.002 80);--surface:oklch(1 0 0);--raised:oklch(1 0 0);--well:oklch(0.958 0.003 80);--hover:oklch(0.948 0.003 80);--line:oklch(0.912 0.004 80);--text:oklch(0.215 0.006 80);--text-2:oklch(0.475 0.008 80);--text-3:oklch(0.6 0.008 80);--primary:var(--text);--on-primary:oklch(1 0 0);--danger:oklch(0.53 0.17 27);--focus:oklch(0.475 0.008 80);--ink:0.215 0.006 80;--edge:0 0 0 1px oklch(var(--ink)/0.055);--sh-control:0 0 0 1px oklch(var(--ink)/0.09),0 1px 1px oklch(var(--ink)/0.06);--sh-card:var(--edge),0 1px 2px oklch(var(--ink)/0.05),0 2px 8px -2px oklch(var(--ink)/0.06);--well-edge:inset 0 0 0 1px oklch(var(--ink)/0.06);--font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--w-text:450;--w-strong:550;--t-meta:.75rem;--l-meta:1rem;--t-body:.8125rem;--l-body:1.25rem;--t-title:.9375rem;--l-title:1.375rem;--k-title:-.01em;--t-page:1.25rem;--l-page:1.75rem;--k-page:-.015em;--r-tag:4px;--r-control:6px;--r-card:10px;--r-full:999px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-8:32px;--pad-card:20px;--gutter:24px;--h-control:2rem;--h-bar:3rem;--w-settings:680px;--dur-fast:150ms;--ease-out:cubic-bezier(.23,1,.32,1);--scale-press:.97}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--w-text) var(--t-body)/var(--l-body) var(--font);-webkit-font-smoothing:antialiased}
+h1{margin:0;font-weight:var(--w-strong)}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.t-meta{font-size:var(--t-meta);line-height:var(--l-meta)}
+.t-title{font-size:var(--t-title);line-height:var(--l-title);letter-spacing:var(--k-title);font-weight:var(--w-strong)}
+.t-page{font-size:var(--t-page);line-height:var(--l-page);letter-spacing:var(--k-page);font-weight:var(--w-strong)}
+.muted{color:var(--text-2)}
+.card{background:var(--surface);border-radius:var(--r-card);box-shadow:var(--sh-card);padding:var(--pad-card)}
+.bar{height:var(--h-bar);display:flex;align-items:center;gap:var(--s-2);padding:0 var(--gutter);background:var(--surface)}
+.logo{width:1.25rem;height:1.25rem;border-radius:var(--r-tag);background:var(--primary);display:grid;place-items:center;flex:none}
+.logo svg{width:12px;height:12px}
+.bar-name{font-weight:var(--w-strong)}
+.bar-ctx{color:var(--text-2)}
+.page{max-width:var(--w-settings);margin:0 auto;padding:var(--s-8) var(--gutter)}
+.page-head{margin-bottom:var(--s-6)}
+.page-head p{margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);height:var(--h-control);padding:0 12px;border:1px solid transparent;border-radius:var(--r-control);background:var(--raised);box-shadow:var(--sh-control);font-weight:var(--w-strong);white-space:nowrap;cursor:pointer;transition:scale var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--hover)}.btn-primary:hover{opacity:.9}}
+.btn:active{scale:var(--scale-press)}
+.btn[aria-disabled="true"]{cursor:progress}
+.btn-primary{background:var(--primary);color:var(--on-primary);box-shadow:none}
+.btn-quiet{background:transparent;box-shadow:none;color:var(--text-2)}
+.field{display:block;width:100%;height:var(--h-control);padding:0 12px;border:1px solid transparent;border-radius:var(--r-control);background:var(--well);box-shadow:var(--well-edge),inset 0 -1px 0 var(--text-3);font-size:var(--t-body)}
+.field::placeholder{color:var(--text-2);opacity:1}
+.field:focus-visible{outline:2px solid transparent;box-shadow:var(--well-edge),0 0 0 2px var(--focus)}
+.field[aria-invalid="true"]{box-shadow:inset 0 0 0 1px var(--danger)}
+textarea.field{height:auto;min-height:5rem;padding:8px 12px;line-height:var(--l-body);resize:vertical}
+.lbl{display:block;font-weight:var(--w-strong);margin-bottom:6px}
+.field-wrap{display:grid;gap:6px;min-width:0}
+.err{font-size:var(--t-meta);line-height:var(--l-meta);color:var(--danger)}
+.help{display:flex;justify-content:space-between;gap:var(--s-4);font-size:var(--t-meta);line-height:var(--l-meta);color:var(--text-2)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4)}
+.form{display:grid;gap:var(--s-4)}
+.photo{display:flex;align-items:center;gap:var(--s-4);margin-bottom:var(--s-6)}
+.avatar{width:4rem;height:4rem;border-radius:var(--r-full);background:var(--well);box-shadow:var(--well-edge);display:grid;place-items:center;overflow:hidden;flex:none;font-size:var(--t-title);font-weight:var(--w-strong);color:var(--text-2)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.photo-actions{display:grid;gap:6px;justify-items:start}
+.actions{display:flex;align-items:center;gap:var(--s-3);margin-top:var(--s-2)}
+.status{min-height:1.25rem}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:47.99rem){:root{--gutter:16px}.grid-2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="logo" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 2v8h8" stroke="oklch(1 0 0)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+  <span class="bar-name">Ledgerly</span>
+  <span class="bar-ctx">Account settings</span>
+</header>
+<main class="page">
+  <div class="page-head">
+    <h1 class="t-page">Profile</h1>
+    <p class="muted t-meta">Clients see your name, photo and bio on every invoice you send.</p>
+  </div>
+  <section class="card" aria-labelledby="photo-title">
+    <h2 class="t-title visually-hidden" id="photo-title">Photo</h2>
+    <div class="photo">
+      <div class="avatar" id="avatar" aria-hidden="true"><span id="initials">MO</span></div>
+      <div class="photo-actions">
+        <label class="btn" for="photo-input">Change photo</label>
+        <input class="visually-hidden" type="file" id="photo-input" accept="image/png,image/jpeg">
+        <button class="btn btn-quiet" type="button" id="photo-remove">Remove</button>
+        <span class="t-meta muted" id="photo-help">JPG or PNG, up to 2 MB.</span>
+        <span class="t-meta err" id="photo-err" role="alert"></span>
+      </div>
+    </div>
+
+    <form class="form" id="profile-form" novalidate>
+      <div class="grid-2">
+        <div class="field-wrap">
+          <label class="lbl" for="name">Full name</label>
+          <input class="field" id="name" name="name" type="text" autocomplete="name" value="Maya Okafor" aria-describedby="name-err">
+          <span class="err" id="name-err" role="alert"></span>
+        </div>
+        <div class="field-wrap">
+          <label class="lbl" for="email">Email</label>
+          <input class="field" id="email" name="email" type="email" autocomplete="email" value="maya.okafor@mail.com" aria-describedby="email-err">
+          <span class="err" id="email-err" role="alert"></span>
+        </div>
+      </div>
+      <div class="field-wrap">
+        <label class="lbl" for="bio">Bio</label>
+        <textarea class="field" id="bio" name="bio" maxlength="160" aria-describedby="bio-help">Freelance brand designer. I invoice clients for logo, packaging and print work, mostly in USD and GBP.</textarea>
+        <div class="help" id="bio-help"><span>Shown under your name on invoices.</span><span id="bio-count">0 of 160</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" type="submit" id="save">Save changes</button>
+        <span class="t-meta muted" id="status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+  </section>
+</main>
+<script>
+(function () {
+  var MAX_BYTES = 2 * 1024 * 1024;
+  var avatar = document.getElementById('avatar');
+  var initials = document.getElementById('initials');
+  var input = document.getElementById('photo-input');
+  var photoErr = document.getElementById('photo-err');
+  var photoHelp = document.getElementById('photo-help');
+  var form = document.getElementById('profile-form');
+  var nameEl = document.getElementById('name');
+  var emailEl = document.getElementById('email');
+  var nameErr = document.getElementById('name-err');
+  var emailErr = document.getElementById('email-err');
+  var bio = document.getElementById('bio');
+  var bioCount = document.getElementById('bio-count');
+  var status = document.getElementById('status');
+  var save = document.getElementById('save');
+
+  function computeInitials(name) {
+    var parts = name.trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return '';
+    return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
+  }
+  function setPhoto(src) {
+    var img = avatar.querySelector('img');
+    if (src) {
+      if (!img) { img = document.createElement('img'); img.alt = 'Your profile photo'; avatar.appendChild(img); }
+      img.src = src;
+      initials.hidden = true;
+    } else {
+      if (img) img.remove();
+      initials.hidden = false;
+    }
+  }
+  input.addEventListener('change', function () {
+    var file = input.files && input.files[0];
+    photoErr.textContent = '';
+    if (!file) return;
+    if (file.size > MAX_BYTES || !/^image\/(png|jpeg)$/.test(file.type)) {
+      photoErr.textContent = 'Choose a JPG or PNG under 2 MB.';
+      input.value = '';
+      return;
+    }
+    setPhoto(URL.createObjectURL(file));
+    photoHelp.textContent = 'Photo updated. Save to keep it.';
+    input.value = '';
+  });
+  document.getElementById('photo-remove').addEventListener('click', function () {
+    setPhoto(null);
+    photoErr.textContent = '';
+    photoHelp.textContent = 'JPG or PNG, up to 2 MB.';
+  });
+  nameEl.addEventListener('input', function () {
+    initials.textContent = computeInitials(nameEl.value) || '?';
+  });
+  bio.addEventListener('input', function () {
+    bioCount.textContent = bio.value.length + ' of 160';
+  });
+  bioCount.textContent = bio.value.length + ' of 160';
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (save.getAttribute('aria-disabled') === 'true') return;
+    var ok = true;
+    nameErr.textContent = '';
+    emailErr.textContent = '';
+    nameEl.removeAttribute('aria-invalid');
+    emailEl.removeAttribute('aria-invalid');
+    if (!nameEl.value.trim()) {
+      nameErr.textContent = 'Enter the name your clients should see.';
+      nameEl.setAttribute('aria-invalid', 'true');
+      ok = false;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) {
+      emailErr.textContent = 'Enter an email address like name@example.com.';
+      emailEl.setAttribute('aria-invalid', 'true');
+      ok = false;
+    }
+    if (!ok) { status.textContent = ''; return; }
+    save.setAttribute('aria-disabled', 'true');
+    status.textContent = 'Saving...';
+    setTimeout(function () {
+      save.removeAttribute('aria-disabled');
+      status.textContent = 'Saved. New invoices use this profile.';
+    }, 600);
+  });
+  initials.textContent = computeInitials(nameEl.value);
+})();
+</script>
+</body>
+</html>
