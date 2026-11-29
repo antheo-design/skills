@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notifications</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: oklch(0.976 0.002 80);
+  --surface: oklch(1 0 0);
+  --raised: oklch(1 0 0);
+  --well: oklch(0.958 0.003 80);
+  --hover: oklch(0.948 0.003 80);
+  --selected: oklch(0.928 0.004 80);
+  --line: oklch(0.912 0.004 80);
+  --text: oklch(0.215 0.006 80);
+  --text-2: oklch(0.475 0.008 80);
+  --text-3: oklch(0.6 0.008 80);
+  --primary: var(--text);
+  --on-primary: var(--surface);
+  --accent: oklch(0.55 0.12 160);
+  --on-accent: oklch(1 0 0);
+  --accent-soft: oklch(0.95 0.035 160);
+  --accent-text: oklch(0.4 0.09 160);
+  --danger: oklch(0.53 0.17 27);
+  --focus: var(--text-2);
+  --ink: 0.215 0.006 80;
+  --edge: 0 0 0 1px oklch(var(--ink) / 0.055);
+  --sh-control: 0 0 0 1px oklch(var(--ink) / 0.09), 0 1px 1px oklch(var(--ink) / 0.06);
+  --sh-card: var(--edge), 0 1px 2px oklch(var(--ink) / 0.05), 0 2px 8px -2px oklch(var(--ink) / 0.06);
+  --sh-dialog: var(--edge), 0 4px 8px -2px oklch(var(--ink) / 0.08), 0 16px 32px -8px oklch(var(--ink) / 0.18);
+  --well-edge: inset 0 0 0 1px oklch(var(--ink) / 0.06);
+  --backdrop: oklch(0.2 0.006 80 / 0.32);
+  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --w-text: 450;
+  --w-strong: 550;
+  --t-meta: 0.75rem;     --l-meta: 1rem;
+  --t-body: 0.8125rem;   --l-body: 1.25rem;
+  --t-title: 0.9375rem;  --l-title: 1.375rem;  --k-title: -0.01em;
+  --t-page: 1.25rem;     --l-page: 1.75rem;    --k-page: -0.015em;
+  --r-tag: 4px; --r-control: 6px; --r-card: 10px; --r-full: 999px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-12: 48px;
+  --pad-card: 20px; --gap-section: 32px; --gutter: 24px; --gap-label: 6px;
+  --h-control: 2rem; --h-row: 2.5rem; --h-bar: 3rem;
+  --sw-w: 2rem; --sw-h: 1.25rem; --sw-knob: 1rem;
+  --w-form: 400px; --w-settings: 680px; --w-data: 1120px;
+  --dur-instant: 100ms; --dur-fast: 150ms; --dur-base: 200ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --scale-press: 0.97;
+}
+@media (max-width: 47.99rem) {
+  :root { --pad-card: 16px; --gutter: 16px; }
+}
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); font-size-adjust: 0.53; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: var(--w-text) var(--t-body) / var(--l-body) var(--font);
+  -webkit-font-smoothing: antialiased; font-synthesis: style;
+}
+h1, h2, h3 { margin: 0; font-weight: var(--w-strong); text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.t-meta { font-size: var(--t-meta); line-height: var(--l-meta); }
+.t-title { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-weight: var(--w-strong); }
+.t-page { font-size: var(--t-page); line-height: var(--l-page); letter-spacing: var(--k-page); font-weight: var(--w-strong); }
+.muted { color: var(--text-2); }
+.card {
+  background: var(--surface); border: 1px solid transparent; border-radius: var(--r-card);
+  box-shadow: var(--sh-card); padding: var(--pad-card);
+}
+.field {
+  height: var(--h-control); width: 100%; padding: 0 var(--s-3); border: 1px solid transparent;
+  border-radius: var(--r-control); background: var(--well); color: var(--text); font-size: var(--t-body);
+  box-shadow: var(--well-edge), inset 0 -1px 0 var(--text-3);
+}
+.field::placeholder { color: var(--text-2); opacity: 1; }
+.field:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--well-edge), 0 0 0 2px var(--focus); }
+.field[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--danger); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  height: var(--h-control); padding: 0 var(--s-3); border: 1px solid transparent; border-radius: var(--r-control);
+  background: var(--raised); box-shadow: var(--sh-control); font-weight: var(--w-strong); white-space: nowrap; cursor: pointer;
+  transition: scale var(--dur-instant) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.btn:hover { background: var(--hover); }
+.btn:active { scale: var(--scale-press); }
+.btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+.btn-primary:hover { background: var(--primary); opacity: 0.9; }
+.btn-quiet { background: transparent; box-shadow: none; color: var(--text-2); }
+.btn-quiet:hover { background: var(--hover); }
+.btn[aria-disabled="true"] { cursor: progress; scale: 1; }
+dialog {
+  width: min(var(--w-form), 100% - 2 * var(--gutter)); max-height: calc(100dvh - 2 * var(--gutter)); overflow: auto;
+  padding: var(--s-6); border: 1px solid transparent; border-radius: var(--r-card);
+  background: var(--surface); color: var(--text); box-shadow: var(--sh-dialog);
+}
+dialog::backdrop { background: var(--backdrop); }
+.bar {
+  height: var(--h-bar); display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  padding: 0 var(--gutter); background: var(--surface);
+}
+.brand { display: flex; align-items: center; gap: var(--s-2); font-weight: var(--w-strong); }
+.logo { width: 20px; height: 20px; border-radius: var(--r-tag); background: var(--primary); display: grid; place-items: center; }
+.logo svg { width: 12px; height: 12px; }
+.logo path { stroke: var(--on-primary); stroke-width: 1.6; stroke-linecap: round; fill: none; }
+.ws { color: var(--text-2); }
+main { max-width: var(--w-settings); margin: 0 auto; padding: var(--s-12) var(--gutter); }
+.lede { margin-top: var(--s-1); color: var(--text-2); }
+.group { margin-top: var(--s-8); }
+.group h2 { margin-bottom: var(--s-3); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); padding: var(--s-4) 0; }
+.row:first-child { padding-top: 0; }
+.row:last-child { padding-bottom: 0; }
+.row + .row { border-top: 1px solid var(--line); }
+.label { font-weight: var(--w-strong); }
+.desc { margin-top: 2px; font-size: var(--t-meta); line-height: var(--l-meta); color: var(--text-2); }
+.switch {
+  position: relative; flex: none; width: var(--sw-w); height: var(--sw-h); padding: 0; border: 0;
+  border-radius: var(--r-full); background: var(--text-3); cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: var(--sw-knob); height: var(--sw-knob);
+  border-radius: var(--r-full); background: var(--surface); box-shadow: var(--sh-control);
+  transition: translate var(--dur-fast) var(--ease-out), scale var(--dur-instant) var(--ease-out);
+}
+.switch:hover { background-image: linear-gradient(oklch(0.215 0.006 80 / 0.05), oklch(0.215 0.006 80 / 0.05)); }
+.switch:active::after { scale: 0.9; }
+.switch[aria-checked="true"] { background-color: var(--accent); }
+.switch[aria-checked="true"]::after { translate: calc(var(--sw-w) - var(--sw-knob) - 4px) 0; }
+.switch:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.live { margin-top: var(--s-3); min-height: var(--l-meta); font-size: var(--t-meta); line-height: var(--l-meta); color: var(--text-2); }
+@media (max-width: 47.99rem) {
+  main { padding: var(--s-8) var(--gutter); }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 2v8M6 2v8M9 2v8"/></svg></span>Tally</div>
+  <span class="ws">Northwind Studio</span>
+</header>
+<main>
+  <h1 class="t-page">Notifications</h1>
+  <p class="lede">Choose what reaches your inbox and your phone.</p>
+  <section class="group">
+    <h2 class="t-title">Activity</h2>
+    <div class="card">
+      <div class="row">
+        <div>
+          <div class="label" id="l-mention">Someone mentions me</div>
+          <div class="desc">Email, as soon as it happens</div>
+        </div>
+        <button class="switch" role="switch" aria-checked="true" aria-labelledby="l-mention" data-name="Mention emails"></button>
+      </div>
+      <div class="row">
+        <div>
+          <div class="label" id="l-task">A task is assigned to me</div>
+          <div class="desc">Push to my phone and desktop</div>
+        </div>
+        <button class="switch" role="switch" aria-checked="true" aria-labelledby="l-task" data-name="Task push alerts"></button>
+      </div>
+      <div class="row">
+        <div>
+          <div class="label" id="l-digest">Weekly digest</div>
+          <div class="desc">Email every Monday at 9:00 with last week's activity</div>
+        </div>
+        <button class="switch" role="switch" aria-checked="false" aria-labelledby="l-digest" data-name="Weekly digest"></button>
+      </div>
+    </div>
+    <p class="live" id="live" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<script>
+(function () {
+  var live = document.getElementById('live');
+  document.querySelectorAll('.switch').forEach(function (s) {
+    s.addEventListener('click', function () {
+      var on = s.getAttribute('aria-checked') !== 'true';
+      s.setAttribute('aria-checked', String(on));
+      live.textContent = 'Saved. ' + s.dataset.name + ' is ' + (on ? 'on' : 'off') + '.';
+    });
+  });
+})();
+</script>
+</body>
+</html>

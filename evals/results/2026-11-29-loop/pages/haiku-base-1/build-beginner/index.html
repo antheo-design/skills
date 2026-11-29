@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notifications, Tally</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: oklch(0.976 0.002 80);
+  --surface: oklch(1 0 0);
+  --well: oklch(0.958 0.003 80);
+  --hover: oklch(0.948 0.003 80);
+  --line: oklch(0.912 0.004 80);
+  --text: oklch(0.215 0.006 80);
+  --text-2: oklch(0.475 0.008 80);
+  --text-3: oklch(0.6 0.008 80);
+  --primary: var(--text);
+  --on-primary: oklch(1 0 0);
+  --accent: oklch(0.55 0.12 160);
+  --ink: 0.215 0.006 80;
+  --sh-card: 0 0 0 1px oklch(var(--ink) / 0.055), 0 1px 2px oklch(var(--ink) / 0.05), 0 2px 8px -2px oklch(var(--ink) / 0.06);
+  --sh-control: 0 0 0 1px oklch(var(--ink) / 0.09), 0 1px 1px oklch(var(--ink) / 0.06);
+  --focus: var(--text-2);
+  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --w-text: 450;
+  --w-strong: 550;
+  --t-meta: 0.75rem;     --l-meta: 1rem;
+  --t-body: 0.8125rem;   --l-body: 1.25rem;
+  --t-title: 0.9375rem;  --l-title: 1.375rem; --k-title: -0.01em;
+  --t-page: 1.25rem;     --l-page: 1.75rem;   --k-page: -0.015em;
+  --r-tag: 4px; --r-control: 6px; --r-card: 10px; --r-full: 999px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-12: 48px;
+  --pad-card: 20px; --gap-section: 32px; --gutter: 24px;
+  --h-control: 2rem; --h-row: 2.5rem; --h-bar: 3rem; --h-tag: 1.25rem;
+  --sw-w: 2rem; --sw-h: 1.25rem; --sw-knob: 1rem;
+  --w-settings: 680px;
+  --dur-fast: 150ms; --dur-base: 200ms; --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; font-size-adjust: 0.53; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: var(--w-text) var(--t-body) / var(--l-body) var(--font);
+  -webkit-font-smoothing: antialiased; font-synthesis: style;
+}
+h1, h2 { margin: 0; font-weight: var(--w-strong); }
+p { margin: 0; text-wrap: pretty; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.t-title { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-weight: var(--w-strong); }
+.t-page { font-size: var(--t-page); line-height: var(--l-page); letter-spacing: var(--k-page); font-weight: var(--w-strong); }
+.t-meta { font-size: var(--t-meta); line-height: var(--l-meta); }
+.strong { font-weight: var(--w-strong); }
+.muted { color: var(--text-2); }
+
+.bar {
+  height: var(--h-bar); display: flex; align-items: center; gap: var(--s-3);
+  padding: 0 var(--gutter); background: var(--surface);
+}
+.logo {
+  width: 20px; height: 20px; border-radius: var(--r-tag); background: var(--primary);
+  display: grid; place-items: center; flex: none;
+}
+.logo svg { width: 12px; height: 12px; }
+.ctx { color: var(--text-2); }
+.bar .saved { margin-inline-start: auto; color: var(--text-2); opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
+.bar .saved.show { opacity: 1; }
+
+.col { width: min(var(--w-settings), 100% - 2 * var(--gutter)); margin: 0 auto; padding: var(--s-12) 0 var(--s-8); }
+.page-head { margin-bottom: var(--s-8); }
+.page-head p { margin-top: var(--s-1); }
+.section + .section { margin-top: var(--gap-section); }
+.section > h2 { margin-bottom: var(--s-3); }
+
+.card {
+  background: var(--surface); border-radius: var(--r-card); box-shadow: var(--sh-card);
+  padding: var(--s-1) var(--pad-card);
+}
+.row {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  min-height: var(--h-row); padding: var(--s-3) 0;
+}
+.row + .row { border-top: 1px solid var(--line); }
+.row .text { display: grid; gap: 2px; min-width: 0; }
+
+.switch {
+  position: relative; flex: none; width: var(--sw-w); height: var(--sw-h); padding: 0; border: 0;
+  border-radius: var(--r-full); background: var(--text-3); cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: var(--sw-knob); height: var(--sw-knob);
+  border-radius: var(--r-full); background: oklch(1 0 0); box-shadow: 0 1px 2px oklch(0 0 0 / 0.2);
+  transition: translate var(--dur-fast) var(--ease-out);
+}
+.switch[aria-checked="true"] { background: var(--accent); }
+.switch[aria-checked="true"]::after { translate: calc(var(--sw-w) - var(--sw-knob) - 4px) 0; }
+@media (hover: hover) and (pointer: fine) { .switch:hover { background-image: linear-gradient(oklch(0.215 0.006 80 / 0.05), oklch(0.215 0.006 80 / 0.05)); } }
+.switch:active::after { scale: 0.9; }
+@media (forced-colors: active) {
+  .switch[aria-checked="true"] { background-color: Highlight; }
+  .switch::after { background: CanvasText; }
+}
+
+@media (max-width: 47.99rem) {
+  :root { --t-body: 0.9375rem; --l-body: 1.375rem; --t-title: 1.0625rem; --l-title: 1.5rem; --t-meta: 0.8125rem; --l-meta: 1.125rem; --gutter: 16px; --pad-card: 16px; }
+  .col { padding-top: var(--s-8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .switch, .switch::after, .bar .saved { transition: none; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="logo" aria-hidden="true">
+    <svg viewBox="0 0 12 12"><path d="M2 3h8M6 3v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" style="color:var(--on-primary)"/></svg>
+  </span>
+  <span class="strong">Tally</span>
+  <span class="ctx">Settings</span>
+  <span class="saved" id="saved" role="status">Saved</span>
+</header>
+
+<main class="col">
+  <div class="page-head">
+    <h1 class="t-page">Notifications</h1>
+    <p class="muted t-body">Choose what Tally sends you and where it lands.</p>
+  </div>
+
+  <section class="section" aria-labelledby="h-mentions">
+    <h2 class="t-title" id="h-mentions">Mentions</h2>
+    <div class="card">
+      <div class="row">
+        <div class="text">
+          <span class="strong" id="l-mention">Email when someone mentions you</span>
+          <span class="t-meta muted">Sent to your work inbox within a minute</span>
+        </div>
+        <button class="switch" role="switch" aria-checked="true" aria-labelledby="l-mention" data-note="Mention emails"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-tasks">
+    <h2 class="t-title" id="h-tasks">Tasks</h2>
+    <div class="card">
+      <div class="row">
+        <div class="text">
+          <span class="strong" id="l-task">Push when a task is assigned to you</span>
+          <span class="t-meta muted">On your phone and in the desktop app, straight away</span>
+        </div>
+        <button class="switch" role="switch" aria-checked="true" aria-labelledby="l-task" data-note="Task alerts"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-digest">
+    <h2 class="t-title" id="h-digest">Digest</h2>
+    <div class="card">
+      <div class="row">
+        <div class="text">
+          <span class="strong" id="l-digest">Weekly digest</span>
+          <span class="t-meta muted">Mondays at 9:00: your open tasks and what you missed</span>
+        </div>
+        <button class="switch" role="switch" aria-checked="false" aria-labelledby="l-digest" data-note="Weekly digest"></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var saved = document.getElementById('saved');
+  var timer = null;
+  document.querySelectorAll('.switch').forEach(function (sw) {
+    sw.addEventListener('click', function () {
+      var on = sw.getAttribute('aria-checked') !== 'true';
+      sw.setAttribute('aria-checked', String(on));
+      saved.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function () { saved.classList.remove('show'); }, 2000);
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Members, Ledgerly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: oklch(0.976 0.002 80);
+  --surface: oklch(1 0 0);
+  --raised: oklch(1 0 0);
+  --well: oklch(0.958 0.003 80);
+  --hover: oklch(0.948 0.003 80);
+  --selected: oklch(0.928 0.004 80);
+  --line: oklch(0.912 0.004 80);
+  --text: oklch(0.215 0.006 80);
+  --text-2: oklch(0.475 0.008 80);
+  --text-3: oklch(0.6 0.008 80);
+  --primary: var(--text);
+  --on-primary: oklch(1 0 0);
+  --accent: oklch(0.55 0.12 160);
+  --accent-soft: oklch(0.95 0.035 160);
+  --accent-text: oklch(0.4 0.09 160);
+  --danger: oklch(0.53 0.17 27);
+  --ink: 0.215 0.006 80;
+  --edge: 0 0 0 1px oklch(var(--ink) / 0.055);
+  --sh-control: 0 0 0 1px oklch(var(--ink) / 0.09), 0 1px 1px oklch(var(--ink) / 0.06);
+  --sh-card: var(--edge), 0 1px 2px oklch(var(--ink) / 0.05), 0 2px 8px -2px oklch(var(--ink) / 0.06);
+  --sh-dialog: var(--edge), 0 4px 8px -2px oklch(var(--ink) / 0.08), 0 16px 32px -8px oklch(var(--ink) / 0.18);
+  --well-edge: inset 0 0 0 1px oklch(var(--ink) / 0.06);
+  --backdrop: oklch(0.2 0.006 80 / 0.32);
+  --focus: var(--text-2);
+  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --w-text: 450;
+  --w-strong: 550;
+  --t-meta: 0.75rem;     --l-meta: 1rem;
+  --t-body: 0.8125rem;   --l-body: 1.25rem;
+  --t-title: 0.9375rem;  --l-title: 1.375rem; --k-title: -0.01em;
+  --t-page: 1.25rem;     --l-page: 1.75rem;   --k-page: -0.015em;
+  --t-field: var(--t-body);
+  --r-tag: 4px; --r-control: 6px; --r-card: 10px; --r-full: 999px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-12: 48px;
+  --pad-card: 20px; --gap-section: 32px; --gutter: 24px;
+  --gap-label: 6px;
+  --h-control: 2rem; --h-small: 1.75rem; --h-row: 2.5rem; --h-bar: 3rem; --h-tag: 1.25rem;
+  --w-form: 400px; --w-data: 1120px;
+  --dur-instant: 100ms; --dur-fast: 150ms; --dur-base: 200ms; --dur-open: 250ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --scale-press: 0.97; --scale-pop: 0.96;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; font-size-adjust: 0.53; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: var(--w-text) var(--t-body) / var(--l-body) var(--font);
+  -webkit-font-smoothing: antialiased; font-synthesis: style;
+}
+h1, h2, h3 { margin: 0; font-weight: var(--w-strong); }
+p { margin: 0; text-wrap: pretty; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.t-title { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-weight: var(--w-strong); }
+.t-page { font-size: var(--t-page); line-height: var(--l-page); letter-spacing: var(--k-page); font-weight: var(--w-strong); }
+.t-meta { font-size: var(--t-meta); line-height: var(--l-meta); }
+.muted { color: var(--text-2); }
+.strong { font-weight: var(--w-strong); }
+.num { font-variant-numeric: tabular-nums; }
+
+.bar {
+  height: var(--h-bar); display: flex; align-items: center; gap: var(--s-3);
+  padding: 0 var(--gutter); background: var(--surface);
+}
+.logo {
+  width: 20px; height: 20px; border-radius: var(--r-tag); background: var(--primary);
+  display: grid; place-items: center; flex: none;
+}
+.logo svg { width: 12px; height: 12px; }
+.ctx { color: var(--text-2); }
+
+.page {
+  width: min(var(--w-data), 100% - 2 * var(--gutter)); margin: 0 auto; padding: var(--s-12) 0 var(--s-8);
+}
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-6); }
+.page-head p { margin-top: var(--s-1); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  height: var(--h-control); padding: 0 var(--s-3); border: 1px solid transparent; border-radius: var(--r-control);
+  background: var(--raised); box-shadow: var(--sh-control); font-weight: var(--w-strong); white-space: nowrap; cursor: pointer;
+  transition: scale var(--dur-instant) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--hover); } .btn-primary:hover { opacity: 0.9; } }
+.btn:active { scale: var(--scale-press); }
+.btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+.btn-primary[aria-disabled="true"] { cursor: progress; }
+.btn-primary[aria-disabled="true"]:hover { opacity: 1; }
+
+.card { background: var(--surface); border-radius: var(--r-card); box-shadow: var(--sh-card); padding: var(--s-1) var(--pad-card); overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 560px; }
+th, td { text-align: start; padding: 0 var(--s-3); height: var(--h-row); vertical-align: middle; }
+th {
+  font-size: var(--t-meta); line-height: var(--l-meta); font-weight: var(--w-strong); color: var(--text-2);
+  height: 2.25rem;
+}
+tbody tr + tr td { border-top: 1px solid var(--line); }
+th:first-child, td:first-child { padding-inline-start: 0; }
+th:last-child, td:last-child { padding-inline-end: 0; }
+td.when, th.when { text-align: end; white-space: nowrap; }
+.person { display: flex; align-items: center; gap: var(--s-3); min-width: 0; }
+.initials {
+  width: 28px; height: 28px; border-radius: var(--r-full); background: var(--well); color: var(--text-2);
+  display: grid; place-items: center; flex: none; font-size: var(--t-meta); font-weight: var(--w-strong);
+}
+.person .who { display: grid; gap: 2px; min-width: 0; }
+.person .who span:first-child { font-weight: var(--w-strong); white-space: nowrap; }
+.person .who span + span { font-size: var(--t-meta); line-height: var(--l-meta); color: var(--text-2); }
+.state { color: var(--text-2); font-size: var(--t-meta); }
+.role { white-space: nowrap; }
+
+.dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-4); }
+dialog {
+  width: min(var(--w-form), 100% - 2 * var(--gutter)); max-height: calc(100dvh - 2 * var(--gutter)); overflow: auto; padding: var(--s-6);
+  border: 1px solid transparent; border-radius: var(--r-card); background: var(--surface); color: var(--text); box-shadow: var(--sh-dialog);
+  opacity: 0; scale: var(--scale-pop);
+  transition: opacity var(--dur-fast) var(--ease-out), scale var(--dur-fast) var(--ease-out),
+    overlay var(--dur-fast) allow-discrete, display var(--dur-fast) allow-discrete;
+}
+dialog[open] { opacity: 1; scale: 1; transition-duration: var(--dur-base); }
+@starting-style { dialog[open] { opacity: 0; scale: var(--scale-pop); } }
+dialog::backdrop { background: var(--backdrop); opacity: 0; transition: opacity var(--dur-base) var(--ease-out), overlay var(--dur-base) allow-discrete, display var(--dur-base) allow-discrete; }
+dialog[open]::backdrop { opacity: 1; }
+@starting-style { dialog[open]::backdrop { opacity: 0; } }
+
+.form { display: grid; gap: var(--s-5); margin-top: var(--s-5); }
+.group { display: grid; gap: var(--gap-label); align-content: start; }
+.group > label, .group > .label { font-size: var(--t-body); line-height: var(--l-body); font-weight: var(--w-strong); }
+.help { font-size: var(--t-meta); line-height: var(--l-meta); color: var(--text-2); }
+.field {
+  height: var(--h-control); width: 100%; padding: 0 var(--s-3); border: 1px solid transparent; border-radius: var(--r-control);
+  background: var(--well); box-shadow: var(--well-edge), inset 0 -1px 0 var(--text-3); font-size: var(--t-field);
+}
+.field::placeholder { color: var(--text-2); opacity: 1; }
+.field:focus-visible { outline: 2px solid transparent; box-shadow: var(--well-edge), 0 0 0 2px var(--focus); }
+.field[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--danger); }
+.error { font-size: var(--t-meta); line-height: var(--l-meta); color: var(--danger); }
+
+.seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 2px; border-radius: var(--r-full); background: var(--well); box-shadow: var(--well-edge); }
+.seg > button {
+  height: calc(var(--h-control) - 4px); padding: 0 var(--s-4); border: 0; border-radius: var(--r-full); background: transparent;
+  color: var(--text-2); font-weight: var(--w-strong); white-space: nowrap; cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.seg > button[aria-checked="true"] { background: var(--raised); color: var(--text); box-shadow: var(--sh-control); }
+@media (hover: hover) and (pointer: fine) { .seg > button:hover { color: var(--text); } }
+.seg > button:focus-visible { outline-offset: 0; }
+
+.actions { display: flex; justify-content: flex-end; gap: var(--s-2); margin-top: var(--s-2); }
+
+.toast {
+  position: fixed; left: 50%; bottom: var(--s-6); translate: -50% 0; padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-control); background: var(--text); color: var(--on-primary); box-shadow: var(--sh-dialog);
+  font-size: var(--t-body); opacity: 0; transition: opacity var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+.toast.show { opacity: 1; }
+
+@media (max-width: 47.99rem) {
+  :root { --t-body: 0.9375rem; --l-body: 1.375rem; --t-title: 1.0625rem; --l-title: 1.5rem; --t-meta: 0.8125rem; --l-meta: 1.125rem; --gutter: 16px; --pad-card: 16px; }
+  .page { padding-top: var(--s-8); }
+  .btn { height: 2.75rem; }
+}
+@media (prefers-reduced-motion: reduce) { .btn, .toast, dialog { transition: none; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="logo" aria-hidden="true">
+    <svg viewBox="0 0 12 12"><path d="M2 3h8M6 3v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" style="color:var(--on-primary)"/></svg>
+  </span>
+  <span class="strong">Ledgerly</span>
+  <span class="ctx">Members</span>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <div>
+      <h1 class="t-page">Members</h1>
+      <p class="muted t-body" id="count">8 people have access to this workspace</p>
+    </div>
+    <button class="btn btn-primary" type="button" id="open-invite" aria-haspopup="dialog">Invite member</button>
+  </div>
+
+  <div class="card">
+    <table>
+      <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">People with access to Ledgerly</caption>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Role</th>
+          <th scope="col" class="when">Last active</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+
+<dialog id="invite" aria-labelledby="invite-title">
+  <form id="invite-form" novalidate>
+    <div class="dialog-head">
+      <h2 class="t-title" id="invite-title">Invite someone</h2>
+    </div>
+    <div class="form">
+      <div class="group">
+        <label for="invite-email">Email address</label>
+        <input class="field" id="invite-email" name="email" type="email" autocomplete="off" placeholder="name@example.com" aria-describedby="invite-help invite-error">
+        <span class="help" id="invite-help">They get a link that works for 7 days</span>
+        <span class="error" id="invite-error" role="alert" hidden></span>
+      </div>
+      <div class="group">
+        <span class="label" id="role-label">Role</span>
+        <div class="seg" role="radiogroup" aria-labelledby="role-label" id="role-seg">
+          <button type="button" role="radio" aria-checked="false" data-role="Admin">Admin</button>
+          <button type="button" role="radio" aria-checked="true" data-role="Member">Member</button>
+          <button type="button" role="radio" aria-checked="false" data-role="Viewer">Viewer</button>
+        </div>
+        <span class="help" id="role-help">Members create and edit invoices</span>
+      </div>
+      <div class="actions">
+        <button class="btn" type="button" id="cancel">Cancel</button>
+        <button class="btn btn-primary" type="submit">Send invite</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var people = [
+    { name: 'Maya Okafor', email: 'maya.okafor@northfield.io', role: 'Owner', when: 'Today, 9:41', initials: 'MO' },
+    { name: 'Daniel Reyes', email: 'daniel.reyes@northfield.io', role: 'Admin', when: 'Today, 8:12', initials: 'DR' },
+    { name: 'Priya Nair', email: 'priya.nair@northfield.io', role: 'Admin', when: 'Yesterday, 17:30', initials: 'PN' },
+    { name: 'Tom Whitfield', email: 'tom.whitfield@northfield.io', role: 'Member', when: 'Yesterday, 10:05', initials: 'TW' },
+    { name: 'Sofia Lindqvist', email: 'sofia.lindqvist@northfield.io', role: 'Member', when: '27 Nov, 15:48', initials: 'SL' },
+    { name: 'Kwame Mensah', email: 'kwame.mensah@northfield.io', role: 'Viewer', when: '24 Nov, 11:20', initials: 'KM' },
+    { name: 'Hannah Brooks', email: 'hannah.brooks@northfield.io', role: 'Member', when: '19 Nov, 9:02', initials: 'HB' },
+    { name: 'Luca Moretti', email: 'luca.moretti@northfield.io', role: 'Viewer', when: '3 Nov, 14:37', initials: 'LM' }
+  ];
+
+  var rows = document.getElementById('rows');
+  var count = document.getElementById('count');
+  var dialog = document.getElementById('invite');
+  var openBtn = document.getElementById('open-invite');
+  var cancel = document.getElementById('cancel');
+  var form = document.getElementById('invite-form');
+  var email = document.getElementById('invite-email');
+  var err = document.getElementById('invite-error');
+  var help = document.getElementById('role-help');
+  var seg = document.getElementById('role-seg');
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  var role = 'Member';
+
+  var roleHelp = {
+    Admin: 'Admins invite people and manage billing',
+    Member: 'Members create and edit invoices',
+    Viewer: 'Viewers see invoices and reports, and cannot change them'
+  };
+
+  function rowFor(p, pending) {
+    var tr = document.createElement('tr');
+    var td1 = document.createElement('td');
+    var person = document.createElement('div');
+    person.className = 'person';
+    var ini = document.createElement('span');
+    ini.className = 'initials';
+    ini.setAttribute('aria-hidden', 'true');
+    ini.textContent = p.initials;
+    var who = document.createElement('div');
+    who.className = 'who';
+    var n = document.createElement('span');
+    n.textContent = p.name;
+    var e = document.createElement('span');
+    e.textContent = p.email;
+    who.appendChild(n);
+    who.appendChild(e);
+    person.appendChild(ini);
+    person.appendChild(who);
+    td1.appendChild(person);
+
+    var td2 = document.createElement('td');
+    td2.className = 'role';
+    td2.textContent = p.role;
+
+    var td3 = document.createElement('td');
+    td3.className = 'when';
+    if (pending) {
+      td3.innerHTML = '';
+      var s = document.createElement('span');
+      s.className = 'state';
+      s.textContent = 'Invited';
+      td3.appendChild(s);
+    } else {
+      td3.textContent = p.when;
+    }
+
+    tr.appendChild(td1);
+    tr.appendChild(td2);
+    tr.appendChild(td3);
+    return tr;
+  }
+
+  function render() {
+    rows.innerHTML = '';
+    people.forEach(function (p) { rows.appendChild(rowFor(p, false)); });
+    count.textContent = people.length + ' people have access to this workspace';
+  }
+
+  function setRole(btn) {
+    seg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-checked', String(b === btn)); });
+    role = btn.getAttribute('data-role');
+    help.textContent = roleHelp[role];
+  }
+
+  seg.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () { setRole(b); });
+  });
+  seg.addEventListener('keydown', function (ev) {
+    var items = Array.prototype.slice.call(seg.querySelectorAll('button'));
+    var i = items.indexOf(document.activeElement);
+    if (i < 0) return;
+    var next = null;
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') next = items[(i + 1) % items.length];
+    if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') next = items[(i - 1 + items.length) % items.length];
+    if (next) { ev.preventDefault(); next.focus(); setRole(next); }
+  });
+
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 3000);
+  }
+
+  openBtn.addEventListener('click', function () {
+    err.hidden = true;
+    email.removeAttribute('aria-invalid');
+    dialog.showModal();
+    email.focus();
+  });
+  cancel.addEventListener('click', function () { dialog.close(); });
+
+  email.addEventListener('input', function () {
+    if (email.getAttribute('aria-invalid') === 'true' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+      email.removeAttribute('aria-invalid');
+      err.hidden = true;
+    }
+  });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var value = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      err.textContent = 'Enter an email like name@example.com';
+      err.hidden = false;
+      email.setAttribute('aria-invalid', 'true');
+      email.focus();
+      return;
+    }
+    var local = value.split('@')[0].split(/[._-]+/).filter(Boolean)
+      .map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
+    var initials = local.split(' ').map(function (w) { return w.charAt(0); }).slice(0, 2).join('').toUpperCase();
+    people.push({ name: local, email: value, role: role, when: '', initials: initials, pending: true });
+    rows.appendChild(rowFor(people[people.length - 1], true));
+    count.textContent = people.length + ' people have access to this workspace';
+    dialog.close();
+    showToast('Invitation sent to ' + value);
+    form.reset();
+    setRole(seg.querySelector('[data-role="Member"]'));
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

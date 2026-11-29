@@ -124,6 +124,8 @@ Add an entry to `evals.json` with an `id`, the `skill` it tests, a `type` (`visu
 
 `results/2026-11-live-run/` holds a full run of the six briefs that have beginner and senior wordings, one run per side: `report.html` and `report.json` (every check with what was measured), `results.html`, the pages each side wrote (`with/`, `without/`) and screenshots of each in light and dark (`shots/`). It was run before the briefs were hidden from the agents, so both sides could read the checks; treat it as a record, not a score.
 
+`results/2026-11-29-loop/` holds the four improvement-loop rounds logged below: every page the agents wrote, the grader's report for each model and round, screenshots, and a results page (`index.html`) with the baseline and round 3 side by side.
+
 ## Rounds
 
 One line per round: the change, each model's tuning score before and after (mean, with the spread between runs), and

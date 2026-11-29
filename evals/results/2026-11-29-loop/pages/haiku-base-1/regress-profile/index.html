@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile, Ledgerly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: oklch(0.976 0.002 80);
+  --surface: oklch(1 0 0);
+  --raised: oklch(1 0 0);
+  --well: oklch(0.958 0.003 80);
+  --hover: oklch(0.948 0.003 80);
+  --line: oklch(0.912 0.004 80);
+  --text: oklch(0.215 0.006 80);
+  --text-2: oklch(0.475 0.008 80);
+  --text-3: oklch(0.6 0.008 80);
+  --primary: var(--text);
+  --on-primary: oklch(1 0 0);
+  --danger: oklch(0.53 0.17 27);
+  --ink: 0.215 0.006 80;
+  --edge: 0 0 0 1px oklch(var(--ink) / 0.055);
+  --sh-control: 0 0 0 1px oklch(var(--ink) / 0.09), 0 1px 1px oklch(var(--ink) / 0.06);
+  --sh-card: var(--edge), 0 1px 2px oklch(var(--ink) / 0.05), 0 2px 8px -2px oklch(var(--ink) / 0.06);
+  --well-edge: inset 0 0 0 1px oklch(var(--ink) / 0.06);
+  --focus: var(--text-2);
+  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --w-text: 450;
+  --w-strong: 550;
+  --t-meta: 0.75rem;     --l-meta: 1rem;
+  --t-body: 0.8125rem;   --l-body: 1.25rem;
+  --t-title: 0.9375rem;  --l-title: 1.375rem; --k-title: -0.01em;
+  --t-page: 1.25rem;     --l-page: 1.75rem;   --k-page: -0.015em;
+  --t-field: var(--t-body);
+  --r-tag: 4px; --r-control: 6px; --r-card: 10px; --r-full: 999px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-12: 48px;
+  --pad-card: 20px; --gap-section: 32px; --gutter: 24px;
+  --gap-label: 6px;
+  --h-control: 2rem; --h-cta: 2.25rem; --h-bar: 3rem;
+  --w-settings: 680px;
+  --dur-instant: 100ms; --dur-fast: 150ms; --dur-base: 200ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --scale-press: 0.97;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; font-size-adjust: 0.53; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: var(--w-text) var(--t-body) / var(--l-body) var(--font);
+  -webkit-font-smoothing: antialiased; font-synthesis: style;
+}
+h1, h2, h3 { margin: 0; font-weight: var(--w-strong); }
+p { margin: 0; text-wrap: pretty; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--text-3); }
+.t-title { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-weight: var(--w-strong); }
+.t-page { font-size: var(--t-page); line-height: var(--l-page); letter-spacing: var(--k-page); font-weight: var(--w-strong); }
+.t-meta { font-size: var(--t-meta); line-height: var(--l-meta); }
+.muted { color: var(--text-2); }
+.strong { font-weight: var(--w-strong); }
+
+.bar {
+  height: var(--h-bar); display: flex; align-items: center; gap: var(--s-3);
+  padding: 0 var(--gutter); background: var(--surface);
+}
+.logo {
+  width: 20px; height: 20px; border-radius: var(--r-tag); background: var(--primary);
+  display: grid; place-items: center; flex: none;
+}
+.logo svg { width: 12px; height: 12px; }
+.ctx { color: var(--text-2); }
+
+.col { width: min(var(--w-settings), 100% - 2 * var(--gutter)); margin: 0 auto; padding: var(--s-12) 0 var(--s-8); }
+.page-head { margin-bottom: var(--s-8); }
+.page-head p { margin-top: var(--s-1); }
+
+.card { background: var(--surface); border-radius: var(--r-card); box-shadow: var(--sh-card); padding: var(--pad-card); }
+.card > h2 { margin-bottom: var(--s-5); }
+
+.avatar-row { display: flex; align-items: center; gap: var(--s-4); }
+.avatar {
+  width: 48px; height: 48px; border-radius: var(--r-full); overflow: hidden; flex: none;
+  background: var(--well); color: var(--text-2); display: grid; place-items: center;
+  font-weight: var(--w-strong); font-size: var(--t-title); letter-spacing: var(--k-title);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar-meta { display: grid; gap: var(--s-2); justify-items: start; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  height: var(--h-control); padding: 0 var(--s-3); border: 1px solid transparent; border-radius: var(--r-control);
+  background: var(--raised); box-shadow: var(--sh-control); font-weight: var(--w-strong); white-space: nowrap; cursor: pointer;
+  transition: scale var(--dur-instant) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--hover); } .btn-primary:hover { opacity: 0.9; } }
+.btn:active { scale: var(--scale-press); }
+.btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+.btn-primary[aria-disabled="true"] { cursor: progress; }
+.btn-primary[aria-disabled="true"]:hover { opacity: 1; }
+
+.form { display: grid; gap: var(--s-5); margin-top: 0; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+.group { display: grid; gap: var(--gap-label); align-content: start; }
+.group > label { font-size: var(--t-body); line-height: var(--l-body); font-weight: var(--w-strong); }
+.help { font-size: var(--t-meta); line-height: var(--l-meta); color: var(--text-2); }
+.field {
+  height: var(--h-control); width: 100%; padding: 0 var(--s-3); border: 1px solid transparent; border-radius: var(--r-control);
+  background: var(--well); box-shadow: var(--well-edge), inset 0 -1px 0 var(--text-3); font-size: var(--t-field);
+}
+.field::placeholder { color: var(--text-2); opacity: 1; }
+.field:focus-visible { outline: 2px solid transparent; box-shadow: var(--well-edge), 0 0 0 2px var(--focus); }
+.field[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--danger); }
+textarea.field { height: auto; min-height: 5.5rem; padding: var(--s-2) var(--s-3); resize: vertical; line-height: var(--l-body); }
+.error { font-size: var(--t-meta); line-height: var(--l-meta); color: var(--danger); }
+.counter { display: flex; justify-content: flex-end; }
+
+.actions { display: flex; align-items: center; gap: var(--s-3); }
+.actions .note { font-size: var(--t-meta); line-height: var(--l-meta); color: var(--text-2); }
+
+@media (max-width: 47.99rem) {
+  :root { --t-body: 0.9375rem; --l-body: 1.375rem; --t-title: 1.0625rem; --l-title: 1.5rem; --t-meta: 0.8125rem; --l-meta: 1.125rem; --gutter: 16px; --pad-card: 16px; }
+  .fields { grid-template-columns: 1fr; }
+  .col { padding-top: var(--s-8); }
+  .btn-primary { height: 2.75rem; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="logo" aria-hidden="true">
+    <svg viewBox="0 0 12 12"><path d="M2 3h8M6 3v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" style="color:var(--on-primary)"/></svg>
+  </span>
+  <span class="strong">Ledgerly</span>
+  <span class="ctx">Account settings</span>
+</header>
+
+<main class="col">
+  <div class="page-head">
+    <h1 class="t-page">Profile</h1>
+    <p class="muted t-body">How you appear to clients and to your team.</p>
+  </div>
+
+  <section class="card" aria-labelledby="profile-title">
+    <form id="profile" class="form" novalidate>
+      <div class="avatar-row">
+        <div class="avatar" id="avatar" aria-hidden="true"><span id="initials">MO</span></div>
+        <div class="avatar-meta">
+          <label class="btn" for="photo">Change photo</label>
+          <input id="photo" type="file" accept="image/png, image/jpeg" hidden>
+          <span class="t-meta muted" id="photo-help">JPG or PNG, up to 2 MB</span>
+          <span class="error" id="photo-error" role="alert" hidden></span>
+        </div>
+      </div>
+
+      <div class="fields">
+        <div class="group">
+          <label for="name">Full name</label>
+          <input class="field" id="name" name="name" type="text" value="Maya Okafor" autocomplete="name" aria-describedby="name-error">
+          <span class="error" id="name-error" hidden></span>
+        </div>
+        <div class="group">
+          <label for="email">Email</label>
+          <input class="field" id="email" name="email" type="email" value="maya.okafor@northfield.io" autocomplete="email" aria-describedby="email-help email-error">
+          <span class="help" id="email-help">Used for sign-in and invoice receipts</span>
+          <span class="error" id="email-error" hidden></span>
+        </div>
+      </div>
+
+      <div class="group">
+        <label for="bio">Bio</label>
+        <textarea class="field" id="bio" name="bio" maxlength="160" aria-describedby="bio-help bio-count">Freelance bookkeeper for small studios and makers. I send invoices every Friday and answer within a day.</textarea>
+        <div class="counter"><span class="help" id="bio-count" aria-live="off">0 of 160</span></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="submit" id="save">Save changes</button>
+        <span class="note" id="status" role="status"></span>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script>
+(function () {
+  var form = document.getElementById('profile');
+  var name = document.getElementById('name');
+  var email = document.getElementById('email');
+  var bio = document.getElementById('bio');
+  var count = document.getElementById('bio-count');
+  var save = document.getElementById('save');
+  var status = document.getElementById('status');
+  var photo = document.getElementById('photo');
+  var photoError = document.getElementById('photo-error');
+  var avatar = document.getElementById('avatar');
+  var initials = document.getElementById('initials');
+  var timer = null;
+  var busy = false;
+
+  function setError(input, box, msg) {
+    if (msg) {
+      box.textContent = msg;
+      box.hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+    } else {
+      box.textContent = '';
+      box.hidden = true;
+      input.removeAttribute('aria-invalid');
+    }
+  }
+
+  function validate() {
+    var ok = true;
+    var n = name.value.trim();
+    if (!n) { setError(name, document.getElementById('name-error'), 'Enter your name as clients should see it'); ok = false; }
+    else setError(name, document.getElementById('name-error'), '');
+    var e = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { setError(email, document.getElementById('email-error'), 'Enter an email like name@example.com'); ok = false; }
+    else setError(email, document.getElementById('email-error'), '');
+    return ok;
+  }
+
+  function updateCount() {
+    count.textContent = bio.value.length + ' of 160';
+  }
+
+  function initialsOf(text) {
+    var parts = text.trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return '';
+    var first = parts[0].charAt(0);
+    var last = parts.length > 1 ? parts[parts.length - 1].charAt(0) : '';
+    return (first + last).toUpperCase();
+  }
+
+  name.addEventListener('input', function () {
+    initials.textContent = initialsOf(name.value) || '?';
+    if (name.getAttribute('aria-invalid') === 'true') validate();
+  });
+  email.addEventListener('input', function () { if (email.getAttribute('aria-invalid') === 'true') validate(); });
+  bio.addEventListener('input', updateCount);
+
+  photo.addEventListener('change', function () {
+    var file = photo.files && photo.files[0];
+    if (!file) return;
+    if (!/^image\/(png|jpeg)$/.test(file.type)) {
+      photoError.textContent = 'Choose a JPG or PNG file';
+      photoError.hidden = false;
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      photoError.textContent = 'This photo is over 2 MB. Choose a smaller file';
+      photoError.hidden = false;
+      return;
+    }
+    photoError.hidden = true;
+    var url = URL.createObjectURL(file);
+    avatar.innerHTML = '';
+    var img = document.createElement('img');
+    img.alt = '';
+    img.src = url;
+    avatar.appendChild(img);
+  });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    if (!validate()) {
+      status.textContent = '';
+      (name.getAttribute('aria-invalid') === 'true' ? name : email).focus();
+      return;
+    }
+    busy = true;
+    save.setAttribute('aria-disabled', 'true');
+    save.textContent = 'Saving';
+    setTimeout(function () {
+      busy = false;
+      save.removeAttribute('aria-disabled');
+      save.textContent = 'Saved';
+      status.textContent = 'Name, email and bio are up to date';
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        save.textContent = 'Save changes';
+        status.textContent = '';
+      }, 2000);
+    }, 600);
+  });
+
+  updateCount();
+})();
+</script>
+</body>
+</html>
